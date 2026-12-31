@@ -1,0 +1,23 @@
+{
+  "skill_used": "salem-3d-kinetic-master + salem-documentary-vox-3d",
+  "concept_metaphors": [
+    "extruded Yemen relief map",
+    "encrypted external drive",
+    "offline vault",
+    "3D battery",
+    "recovery paper scroll"
+  ],
+  "asset_sources": [
+    "threejs_3d",
+    "local: assets/maps/yemen.geojson (Natural Earth)",
+    "local: assets/textures/editorial-grain.png"
+  ],
+  "uniqueness_note": "Warm ivory/sand + slate teal + burnished amber; brand-new Yemen resilience topic; zero envelope/seal/door/chain phishing props.",
+  "visual_objects": [
+    "ExtrudeGeometry Yemen GeoJSON relief",
+    "CylinderGeometry drive platter + lock",
+    "vault door wheel",
+    "battery cells + bolt tube",
+    "paper scroll cylinders"
+  ]
+}
