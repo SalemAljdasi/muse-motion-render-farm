@@ -87,7 +87,7 @@ function makeDoor() {
 
 export function makeFilm(L) {
   return film({
-    size: [1080, 1920], duration: L.end, fps: 30, shutter: .3, dot: 10,
+    size: [1080, 1920], duration: L.end, fps: 30, shutter: .3, samplesCap: 3, dot: 10,
     build(F) {
       makePal('amber', '#f06414');           // kill black-gold default
       makePal('phishing', '#f06414');
