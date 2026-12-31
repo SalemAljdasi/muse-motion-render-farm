@@ -1,0 +1,19 @@
+{
+  "skill_used": "salem-3d-kinetic-master",
+  "concept_metaphors": [
+    "glossy 3D envelope",
+    "broken chain link",
+    "official app door"
+  ],
+  "asset_sources": [
+    "threejs_3d",
+    "local"
+  ],
+  "uniqueness_note": "Open mint editorial canvas, orange stamp, camera drift and word-timed golden spark; no glass phone bezel or checklist clone.",
+  "visual_objects": [
+    "TubeGeometry envelope seal",
+    "TorusGeometry chain links",
+    "RoundedBox door",
+    "ExtrudeGeometry flap"
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "maps": {
+    "count": 3,
+    "bytes": 730488
+  },
+  "textures": {
+    "count": 3,
+    "bytes": 3400082
+  },
+  "icons": {
+    "count": 421,
+    "bytes": 228058
+  },
+  "fonts": {
+    "count": 8,
+    "bytes": 2147988
+  },
+  "sfx": {
+    "count": 10,
+    "bytes": 296628
+  },
+  "total": {
+    "count": 445,
+    "bytes": 6803244
+  }
+}

@@ -1,0 +1,2102 @@
+{
+ "shield-ban": {
+  "path": "assets/icons/shield-ban.svg",
+  "keywords_en": "shield ban",
+  "keywords_ar": "درع"
+ },
+ "shield-check": {
+  "path": "assets/icons/shield-check.svg",
+  "keywords_en": "shield check",
+  "keywords_ar": "درع"
+ },
+ "shield-cog-corner": {
+  "path": "assets/icons/shield-cog-corner.svg",
+  "keywords_en": "shield cog corner",
+  "keywords_ar": "درع"
+ },
+ "shield-cog": {
+  "path": "assets/icons/shield-cog.svg",
+  "keywords_en": "shield cog",
+  "keywords_ar": "درع"
+ },
+ "shield-ellipsis": {
+  "path": "assets/icons/shield-ellipsis.svg",
+  "keywords_en": "shield ellipsis",
+  "keywords_ar": "درع"
+ },
+ "shield-exclamation-point": {
+  "path": "assets/icons/shield-exclamation-point.svg",
+  "keywords_en": "shield exclamation point",
+  "keywords_ar": "درع"
+ },
+ "shield-half": {
+  "path": "assets/icons/shield-half.svg",
+  "keywords_en": "shield half",
+  "keywords_ar": "درع"
+ },
+ "shield-house": {
+  "path": "assets/icons/shield-house.svg",
+  "keywords_en": "shield house",
+  "keywords_ar": "درع"
+ },
+ "shield-keyhole": {
+  "path": "assets/icons/shield-keyhole.svg",
+  "keywords_en": "shield keyhole",
+  "keywords_ar": "درع"
+ },
+ "shield-lock": {
+  "path": "assets/icons/shield-lock.svg",
+  "keywords_en": "shield lock",
+  "keywords_ar": "درع"
+ },
+ "shield-minus": {
+  "path": "assets/icons/shield-minus.svg",
+  "keywords_en": "shield minus",
+  "keywords_ar": "درع"
+ },
+ "shield-off": {
+  "path": "assets/icons/shield-off.svg",
+  "keywords_en": "shield off",
+  "keywords_ar": "درع"
+ },
+ "shield-plus": {
+  "path": "assets/icons/shield-plus.svg",
+  "keywords_en": "shield plus",
+  "keywords_ar": "درع"
+ },
+ "shield-question-mark": {
+  "path": "assets/icons/shield-question-mark.svg",
+  "keywords_en": "shield question mark",
+  "keywords_ar": "درع"
+ },
+ "shield-user": {
+  "path": "assets/icons/shield-user.svg",
+  "keywords_en": "shield user",
+  "keywords_ar": "درع"
+ },
+ "shield-x": {
+  "path": "assets/icons/shield-x.svg",
+  "keywords_en": "shield x",
+  "keywords_ar": "درع"
+ },
+ "shield": {
+  "path": "assets/icons/shield.svg",
+  "keywords_en": "shield",
+  "keywords_ar": "درع"
+ },
+ "lock-keyhole-open": {
+  "path": "assets/icons/lock-keyhole-open.svg",
+  "keywords_en": "lock keyhole open",
+  "keywords_ar": "قفل"
+ },
+ "lock-keyhole": {
+  "path": "assets/icons/lock-keyhole.svg",
+  "keywords_en": "lock keyhole",
+  "keywords_ar": "قفل"
+ },
+ "lock-open": {
+  "path": "assets/icons/lock-open.svg",
+  "keywords_en": "lock open",
+  "keywords_ar": "قفل"
+ },
+ "lock": {
+  "path": "assets/icons/lock.svg",
+  "keywords_en": "lock",
+  "keywords_ar": "قفل"
+ },
+ "key-round": {
+  "path": "assets/icons/key-round.svg",
+  "keywords_en": "key round",
+  "keywords_ar": "مفتاح"
+ },
+ "key-square": {
+  "path": "assets/icons/key-square.svg",
+  "keywords_en": "key square",
+  "keywords_ar": "مفتاح"
+ },
+ "key": {
+  "path": "assets/icons/key.svg",
+  "keywords_en": "key",
+  "keywords_ar": "مفتاح"
+ },
+ "eye-closed": {
+  "path": "assets/icons/eye-closed.svg",
+  "keywords_en": "eye closed",
+  "keywords_ar": "عين"
+ },
+ "eye-dashed": {
+  "path": "assets/icons/eye-dashed.svg",
+  "keywords_en": "eye dashed",
+  "keywords_ar": "عين"
+ },
+ "eye-off": {
+  "path": "assets/icons/eye-off.svg",
+  "keywords_en": "eye off",
+  "keywords_ar": "عين"
+ },
+ "eye": {
+  "path": "assets/icons/eye.svg",
+  "keywords_en": "eye",
+  "keywords_ar": "عين"
+ },
+ "bell-check": {
+  "path": "assets/icons/bell-check.svg",
+  "keywords_en": "bell check",
+  "keywords_ar": "جرس"
+ },
+ "bell-dot": {
+  "path": "assets/icons/bell-dot.svg",
+  "keywords_en": "bell dot",
+  "keywords_ar": "جرس"
+ },
+ "bell-electric": {
+  "path": "assets/icons/bell-electric.svg",
+  "keywords_en": "bell electric",
+  "keywords_ar": "جرس"
+ },
+ "bell-minus": {
+  "path": "assets/icons/bell-minus.svg",
+  "keywords_en": "bell minus",
+  "keywords_ar": "جرس"
+ },
+ "bell-off": {
+  "path": "assets/icons/bell-off.svg",
+  "keywords_en": "bell off",
+  "keywords_ar": "جرس"
+ },
+ "bell-plus": {
+  "path": "assets/icons/bell-plus.svg",
+  "keywords_en": "bell plus",
+  "keywords_ar": "جرس"
+ },
+ "bell-ring": {
+  "path": "assets/icons/bell-ring.svg",
+  "keywords_en": "bell ring",
+  "keywords_ar": "جرس"
+ },
+ "bell": {
+  "path": "assets/icons/bell.svg",
+  "keywords_en": "bell",
+  "keywords_ar": "جرس"
+ },
+ "timer-off": {
+  "path": "assets/icons/timer-off.svg",
+  "keywords_en": "timer off",
+  "keywords_ar": "مؤقت"
+ },
+ "timer-reset": {
+  "path": "assets/icons/timer-reset.svg",
+  "keywords_en": "timer reset",
+  "keywords_ar": "مؤقت"
+ },
+ "timer": {
+  "path": "assets/icons/timer.svg",
+  "keywords_en": "timer",
+  "keywords_ar": "مؤقت"
+ },
+ "link-broken": {
+  "path": "assets/icons/link-broken.svg",
+  "keywords_en": "link broken",
+  "keywords_ar": "رابط"
+ },
+ "link-horizontal-broken": {
+  "path": "assets/icons/link-horizontal-broken.svg",
+  "keywords_en": "link horizontal broken",
+  "keywords_ar": "رابط"
+ },
+ "link-horizontal-off": {
+  "path": "assets/icons/link-horizontal-off.svg",
+  "keywords_en": "link horizontal off",
+  "keywords_ar": "رابط"
+ },
+ "link-horizontal": {
+  "path": "assets/icons/link-horizontal.svg",
+  "keywords_en": "link horizontal",
+  "keywords_ar": "رابط"
+ },
+ "link-interlocked": {
+  "path": "assets/icons/link-interlocked.svg",
+  "keywords_en": "link interlocked",
+  "keywords_ar": "رابط"
+ },
+ "link-off": {
+  "path": "assets/icons/link-off.svg",
+  "keywords_en": "link off",
+  "keywords_ar": "رابط"
+ },
+ "link": {
+  "path": "assets/icons/link.svg",
+  "keywords_en": "link",
+  "keywords_ar": "رابط"
+ },
+ "fingerprint-pattern": {
+  "path": "assets/icons/fingerprint-pattern.svg",
+  "keywords_en": "fingerprint pattern",
+  "keywords_ar": "بصمة"
+ },
+ "scan-barcode": {
+  "path": "assets/icons/scan-barcode.svg",
+  "keywords_en": "scan barcode",
+  "keywords_ar": ""
+ },
+ "scan-box": {
+  "path": "assets/icons/scan-box.svg",
+  "keywords_en": "scan box",
+  "keywords_ar": ""
+ },
+ "scan-eye": {
+  "path": "assets/icons/scan-eye.svg",
+  "keywords_en": "scan eye",
+  "keywords_ar": ""
+ },
+ "scan-face": {
+  "path": "assets/icons/scan-face.svg",
+  "keywords_en": "scan face",
+  "keywords_ar": ""
+ },
+ "scan-heart": {
+  "path": "assets/icons/scan-heart.svg",
+  "keywords_en": "scan heart",
+  "keywords_ar": ""
+ },
+ "scan-line": {
+  "path": "assets/icons/scan-line.svg",
+  "keywords_en": "scan line",
+  "keywords_ar": ""
+ },
+ "scan-qr-code": {
+  "path": "assets/icons/scan-qr-code.svg",
+  "keywords_en": "scan qr code",
+  "keywords_ar": ""
+ },
+ "scan-search": {
+  "path": "assets/icons/scan-search.svg",
+  "keywords_en": "scan search",
+  "keywords_ar": ""
+ },
+ "scan-square": {
+  "path": "assets/icons/scan-square.svg",
+  "keywords_en": "scan square",
+  "keywords_ar": ""
+ },
+ "scan-text": {
+  "path": "assets/icons/scan-text.svg",
+  "keywords_en": "scan text",
+  "keywords_ar": ""
+ },
+ "scan": {
+  "path": "assets/icons/scan.svg",
+  "keywords_en": "scan",
+  "keywords_ar": ""
+ },
+ "check-check": {
+  "path": "assets/icons/check-check.svg",
+  "keywords_en": "check check",
+  "keywords_ar": ""
+ },
+ "check-line": {
+  "path": "assets/icons/check-line.svg",
+  "keywords_en": "check line",
+  "keywords_ar": ""
+ },
+ "check": {
+  "path": "assets/icons/check.svg",
+  "keywords_en": "check",
+  "keywords_ar": ""
+ },
+ "x-line-top": {
+  "path": "assets/icons/x-line-top.svg",
+  "keywords_en": "x line top",
+  "keywords_ar": ""
+ },
+ "x": {
+  "path": "assets/icons/x.svg",
+  "keywords_en": "x",
+  "keywords_ar": ""
+ },
+ "info": {
+  "path": "assets/icons/info.svg",
+  "keywords_en": "info",
+  "keywords_ar": ""
+ },
+ "search-check": {
+  "path": "assets/icons/search-check.svg",
+  "keywords_en": "search check",
+  "keywords_ar": ""
+ },
+ "search-code": {
+  "path": "assets/icons/search-code.svg",
+  "keywords_en": "search code",
+  "keywords_ar": ""
+ },
+ "search-exclamation-point": {
+  "path": "assets/icons/search-exclamation-point.svg",
+  "keywords_en": "search exclamation point",
+  "keywords_ar": ""
+ },
+ "search-slash": {
+  "path": "assets/icons/search-slash.svg",
+  "keywords_en": "search slash",
+  "keywords_ar": ""
+ },
+ "search-sparkles": {
+  "path": "assets/icons/search-sparkles.svg",
+  "keywords_en": "search sparkles",
+  "keywords_ar": ""
+ },
+ "search-x": {
+  "path": "assets/icons/search-x.svg",
+  "keywords_en": "search x",
+  "keywords_ar": ""
+ },
+ "search": {
+  "path": "assets/icons/search.svg",
+  "keywords_en": "search",
+  "keywords_ar": ""
+ },
+ "map-minus": {
+  "path": "assets/icons/map-minus.svg",
+  "keywords_en": "map minus",
+  "keywords_ar": "خريطة"
+ },
+ "map-pin-check-inside": {
+  "path": "assets/icons/map-pin-check-inside.svg",
+  "keywords_en": "map pin check inside",
+  "keywords_ar": "خريطة"
+ },
+ "map-pin-check": {
+  "path": "assets/icons/map-pin-check.svg",
+  "keywords_en": "map pin check",
+  "keywords_ar": "خريطة"
+ },
+ "map-pin-house": {
+  "path": "assets/icons/map-pin-house.svg",
+  "keywords_en": "map pin house",
+  "keywords_ar": "خريطة"
+ },
+ "map-pin-minus-inside": {
+  "path": "assets/icons/map-pin-minus-inside.svg",
+  "keywords_en": "map pin minus inside",
+  "keywords_ar": "خريطة"
+ },
+ "map-pin-minus": {
+  "path": "assets/icons/map-pin-minus.svg",
+  "keywords_en": "map pin minus",
+  "keywords_ar": "خريطة"
+ },
+ "map-pin-off": {
+  "path": "assets/icons/map-pin-off.svg",
+  "keywords_en": "map pin off",
+  "keywords_ar": "خريطة"
+ },
+ "map-pin-pen": {
+  "path": "assets/icons/map-pin-pen.svg",
+  "keywords_en": "map pin pen",
+  "keywords_ar": "خريطة"
+ },
+ "map-pin-plus-inside": {
+  "path": "assets/icons/map-pin-plus-inside.svg",
+  "keywords_en": "map pin plus inside",
+  "keywords_ar": "خريطة"
+ },
+ "map-pin-plus": {
+  "path": "assets/icons/map-pin-plus.svg",
+  "keywords_en": "map pin plus",
+  "keywords_ar": "خريطة"
+ },
+ "map-pin-search": {
+  "path": "assets/icons/map-pin-search.svg",
+  "keywords_en": "map pin search",
+  "keywords_ar": "خريطة"
+ },
+ "map-pin-x-inside": {
+  "path": "assets/icons/map-pin-x-inside.svg",
+  "keywords_en": "map pin x inside",
+  "keywords_ar": "خريطة"
+ },
+ "map-pin-x": {
+  "path": "assets/icons/map-pin-x.svg",
+  "keywords_en": "map pin x",
+  "keywords_ar": "خريطة"
+ },
+ "map-pin": {
+  "path": "assets/icons/map-pin.svg",
+  "keywords_en": "map pin",
+  "keywords_ar": "خريطة"
+ },
+ "map-pinned": {
+  "path": "assets/icons/map-pinned.svg",
+  "keywords_en": "map pinned",
+  "keywords_ar": "خريطة"
+ },
+ "map-plus": {
+  "path": "assets/icons/map-plus.svg",
+  "keywords_en": "map plus",
+  "keywords_ar": "خريطة"
+ },
+ "map": {
+  "path": "assets/icons/map.svg",
+  "keywords_en": "map",
+  "keywords_ar": "خريطة"
+ },
+ "globe-ban": {
+  "path": "assets/icons/globe-ban.svg",
+  "keywords_en": "globe ban",
+  "keywords_ar": "عالم"
+ },
+ "globe-check": {
+  "path": "assets/icons/globe-check.svg",
+  "keywords_en": "globe check",
+  "keywords_ar": "عالم"
+ },
+ "globe-clock": {
+  "path": "assets/icons/globe-clock.svg",
+  "keywords_en": "globe clock",
+  "keywords_ar": "عالم"
+ },
+ "globe-code": {
+  "path": "assets/icons/globe-code.svg",
+  "keywords_en": "globe code",
+  "keywords_ar": "عالم"
+ },
+ "globe-lock": {
+  "path": "assets/icons/globe-lock.svg",
+  "keywords_en": "globe lock",
+  "keywords_ar": "عالم"
+ },
+ "globe-off": {
+  "path": "assets/icons/globe-off.svg",
+  "keywords_en": "globe off",
+  "keywords_ar": "عالم"
+ },
+ "globe-plus": {
+  "path": "assets/icons/globe-plus.svg",
+  "keywords_en": "globe plus",
+  "keywords_ar": "عالم"
+ },
+ "globe-x": {
+  "path": "assets/icons/globe-x.svg",
+  "keywords_en": "globe x",
+  "keywords_ar": "عالم"
+ },
+ "globe": {
+  "path": "assets/icons/globe.svg",
+  "keywords_en": "globe",
+  "keywords_ar": "عالم"
+ },
+ "phone-call": {
+  "path": "assets/icons/phone-call.svg",
+  "keywords_en": "phone call",
+  "keywords_ar": "هاتف"
+ },
+ "phone-forwarded": {
+  "path": "assets/icons/phone-forwarded.svg",
+  "keywords_en": "phone forwarded",
+  "keywords_ar": "هاتف"
+ },
+ "phone-incoming": {
+  "path": "assets/icons/phone-incoming.svg",
+  "keywords_en": "phone incoming",
+  "keywords_ar": "هاتف"
+ },
+ "phone-log": {
+  "path": "assets/icons/phone-log.svg",
+  "keywords_en": "phone log",
+  "keywords_ar": "هاتف"
+ },
+ "phone-missed": {
+  "path": "assets/icons/phone-missed.svg",
+  "keywords_en": "phone missed",
+  "keywords_ar": "هاتف"
+ },
+ "phone-off": {
+  "path": "assets/icons/phone-off.svg",
+  "keywords_en": "phone off",
+  "keywords_ar": "هاتف"
+ },
+ "phone-outgoing": {
+  "path": "assets/icons/phone-outgoing.svg",
+  "keywords_en": "phone outgoing",
+  "keywords_ar": "هاتف"
+ },
+ "phone": {
+  "path": "assets/icons/phone.svg",
+  "keywords_en": "phone",
+  "keywords_ar": "هاتف"
+ },
+ "mail-badge": {
+  "path": "assets/icons/mail-badge.svg",
+  "keywords_en": "mail badge",
+  "keywords_ar": "بريد"
+ },
+ "mail-check": {
+  "path": "assets/icons/mail-check.svg",
+  "keywords_en": "mail check",
+  "keywords_ar": "بريد"
+ },
+ "mail-clock": {
+  "path": "assets/icons/mail-clock.svg",
+  "keywords_en": "mail clock",
+  "keywords_ar": "بريد"
+ },
+ "mail-dot": {
+  "path": "assets/icons/mail-dot.svg",
+  "keywords_en": "mail dot",
+  "keywords_ar": "بريد"
+ },
+ "mail-exclamation-point": {
+  "path": "assets/icons/mail-exclamation-point.svg",
+  "keywords_en": "mail exclamation point",
+  "keywords_ar": "بريد"
+ },
+ "mail-minus": {
+  "path": "assets/icons/mail-minus.svg",
+  "keywords_en": "mail minus",
+  "keywords_ar": "بريد"
+ },
+ "mail-open": {
+  "path": "assets/icons/mail-open.svg",
+  "keywords_en": "mail open",
+  "keywords_ar": "بريد"
+ },
+ "mail-pen": {
+  "path": "assets/icons/mail-pen.svg",
+  "keywords_en": "mail pen",
+  "keywords_ar": "بريد"
+ },
+ "mail-plus": {
+  "path": "assets/icons/mail-plus.svg",
+  "keywords_en": "mail plus",
+  "keywords_ar": "بريد"
+ },
+ "mail-question-mark": {
+  "path": "assets/icons/mail-question-mark.svg",
+  "keywords_en": "mail question mark",
+  "keywords_ar": "بريد"
+ },
+ "mail-search": {
+  "path": "assets/icons/mail-search.svg",
+  "keywords_en": "mail search",
+  "keywords_ar": "بريد"
+ },
+ "mail-send": {
+  "path": "assets/icons/mail-send.svg",
+  "keywords_en": "mail send",
+  "keywords_ar": "بريد"
+ },
+ "mail-x": {
+  "path": "assets/icons/mail-x.svg",
+  "keywords_en": "mail x",
+  "keywords_ar": "بريد"
+ },
+ "mail": {
+  "path": "assets/icons/mail.svg",
+  "keywords_en": "mail",
+  "keywords_ar": "بريد"
+ },
+ "message-circle-check": {
+  "path": "assets/icons/message-circle-check.svg",
+  "keywords_en": "message circle check",
+  "keywords_ar": ""
+ },
+ "message-circle-code": {
+  "path": "assets/icons/message-circle-code.svg",
+  "keywords_en": "message circle code",
+  "keywords_ar": ""
+ },
+ "message-circle-dashed-check": {
+  "path": "assets/icons/message-circle-dashed-check.svg",
+  "keywords_en": "message circle dashed check",
+  "keywords_ar": ""
+ },
+ "message-circle-dashed": {
+  "path": "assets/icons/message-circle-dashed.svg",
+  "keywords_en": "message circle dashed",
+  "keywords_ar": ""
+ },
+ "message-circle-exclamation-point": {
+  "path": "assets/icons/message-circle-exclamation-point.svg",
+  "keywords_en": "message circle exclamation point",
+  "keywords_ar": ""
+ },
+ "message-circle-heart": {
+  "path": "assets/icons/message-circle-heart.svg",
+  "keywords_en": "message circle heart",
+  "keywords_ar": ""
+ },
+ "message-circle-more": {
+  "path": "assets/icons/message-circle-more.svg",
+  "keywords_en": "message circle more",
+  "keywords_ar": ""
+ },
+ "message-circle-off": {
+  "path": "assets/icons/message-circle-off.svg",
+  "keywords_en": "message circle off",
+  "keywords_ar": ""
+ },
+ "message-circle-plus": {
+  "path": "assets/icons/message-circle-plus.svg",
+  "keywords_en": "message circle plus",
+  "keywords_ar": ""
+ },
+ "message-circle-question-mark": {
+  "path": "assets/icons/message-circle-question-mark.svg",
+  "keywords_en": "message circle question mark",
+  "keywords_ar": ""
+ },
+ "message-circle-reply": {
+  "path": "assets/icons/message-circle-reply.svg",
+  "keywords_en": "message circle reply",
+  "keywords_ar": ""
+ },
+ "message-circle-text": {
+  "path": "assets/icons/message-circle-text.svg",
+  "keywords_en": "message circle text",
+  "keywords_ar": ""
+ },
+ "message-circle-x": {
+  "path": "assets/icons/message-circle-x.svg",
+  "keywords_en": "message circle x",
+  "keywords_ar": ""
+ },
+ "message-circle": {
+  "path": "assets/icons/message-circle.svg",
+  "keywords_en": "message circle",
+  "keywords_ar": ""
+ },
+ "message-square-check": {
+  "path": "assets/icons/message-square-check.svg",
+  "keywords_en": "message square check",
+  "keywords_ar": ""
+ },
+ "message-square-code": {
+  "path": "assets/icons/message-square-code.svg",
+  "keywords_en": "message square code",
+  "keywords_ar": ""
+ },
+ "message-square-dashed": {
+  "path": "assets/icons/message-square-dashed.svg",
+  "keywords_en": "message square dashed",
+  "keywords_ar": ""
+ },
+ "message-square-diff": {
+  "path": "assets/icons/message-square-diff.svg",
+  "keywords_en": "message square diff",
+  "keywords_ar": ""
+ },
+ "message-square-dot": {
+  "path": "assets/icons/message-square-dot.svg",
+  "keywords_en": "message square dot",
+  "keywords_ar": ""
+ },
+ "message-square-exclamation-point": {
+  "path": "assets/icons/message-square-exclamation-point.svg",
+  "keywords_en": "message square exclamation point",
+  "keywords_ar": ""
+ },
+ "message-square-heart": {
+  "path": "assets/icons/message-square-heart.svg",
+  "keywords_en": "message square heart",
+  "keywords_ar": ""
+ },
+ "message-square-lock": {
+  "path": "assets/icons/message-square-lock.svg",
+  "keywords_en": "message square lock",
+  "keywords_ar": ""
+ },
+ "message-square-more": {
+  "path": "assets/icons/message-square-more.svg",
+  "keywords_en": "message square more",
+  "keywords_ar": ""
+ },
+ "message-square-off": {
+  "path": "assets/icons/message-square-off.svg",
+  "keywords_en": "message square off",
+  "keywords_ar": ""
+ },
+ "message-square-plus": {
+  "path": "assets/icons/message-square-plus.svg",
+  "keywords_en": "message square plus",
+  "keywords_ar": ""
+ },
+ "message-square-quote": {
+  "path": "assets/icons/message-square-quote.svg",
+  "keywords_en": "message square quote",
+  "keywords_ar": ""
+ },
+ "message-square-reply": {
+  "path": "assets/icons/message-square-reply.svg",
+  "keywords_en": "message square reply",
+  "keywords_ar": ""
+ },
+ "message-square-share": {
+  "path": "assets/icons/message-square-share.svg",
+  "keywords_en": "message square share",
+  "keywords_ar": ""
+ },
+ "message-square-text": {
+  "path": "assets/icons/message-square-text.svg",
+  "keywords_en": "message square text",
+  "keywords_ar": ""
+ },
+ "message-square-x": {
+  "path": "assets/icons/message-square-x.svg",
+  "keywords_en": "message square x",
+  "keywords_ar": ""
+ },
+ "message-square": {
+  "path": "assets/icons/message-square.svg",
+  "keywords_en": "message square",
+  "keywords_ar": ""
+ },
+ "user-check": {
+  "path": "assets/icons/user-check.svg",
+  "keywords_en": "user check",
+  "keywords_ar": "مستخدم"
+ },
+ "user-cog": {
+  "path": "assets/icons/user-cog.svg",
+  "keywords_en": "user cog",
+  "keywords_ar": "مستخدم"
+ },
+ "user-exclamation-point": {
+  "path": "assets/icons/user-exclamation-point.svg",
+  "keywords_en": "user exclamation point",
+  "keywords_ar": "مستخدم"
+ },
+ "user-group": {
+  "path": "assets/icons/user-group.svg",
+  "keywords_en": "user group",
+  "keywords_ar": "مستخدم"
+ },
+ "user-key": {
+  "path": "assets/icons/user-key.svg",
+  "keywords_en": "user key",
+  "keywords_ar": "مستخدم"
+ },
+ "user-lock": {
+  "path": "assets/icons/user-lock.svg",
+  "keywords_en": "user lock",
+  "keywords_ar": "مستخدم"
+ },
+ "user-minus": {
+  "path": "assets/icons/user-minus.svg",
+  "keywords_en": "user minus",
+  "keywords_ar": "مستخدم"
+ },
+ "user-pen": {
+  "path": "assets/icons/user-pen.svg",
+  "keywords_en": "user pen",
+  "keywords_ar": "مستخدم"
+ },
+ "user-plus": {
+  "path": "assets/icons/user-plus.svg",
+  "keywords_en": "user plus",
+  "keywords_ar": "مستخدم"
+ },
+ "user-round-arrow-left": {
+  "path": "assets/icons/user-round-arrow-left.svg",
+  "keywords_en": "user round arrow left",
+  "keywords_ar": "مستخدم"
+ },
+ "user-round-check": {
+  "path": "assets/icons/user-round-check.svg",
+  "keywords_en": "user round check",
+  "keywords_ar": "مستخدم"
+ },
+ "user-round-clock": {
+  "path": "assets/icons/user-round-clock.svg",
+  "keywords_en": "user round clock",
+  "keywords_ar": "مستخدم"
+ },
+ "user-round-cog": {
+  "path": "assets/icons/user-round-cog.svg",
+  "keywords_en": "user round cog",
+  "keywords_ar": "مستخدم"
+ },
+ "user-round-exclamation-point": {
+  "path": "assets/icons/user-round-exclamation-point.svg",
+  "keywords_en": "user round exclamation point",
+  "keywords_ar": "مستخدم"
+ },
+ "user-round-group": {
+  "path": "assets/icons/user-round-group.svg",
+  "keywords_en": "user round group",
+  "keywords_ar": "مستخدم"
+ },
+ "user-round-key": {
+  "path": "assets/icons/user-round-key.svg",
+  "keywords_en": "user round key",
+  "keywords_ar": "مستخدم"
+ },
+ "user-round-minus": {
+  "path": "assets/icons/user-round-minus.svg",
+  "keywords_en": "user round minus",
+  "keywords_ar": "مستخدم"
+ },
+ "user-round-pen": {
+  "path": "assets/icons/user-round-pen.svg",
+  "keywords_en": "user round pen",
+  "keywords_ar": "مستخدم"
+ },
+ "user-round-plus": {
+  "path": "assets/icons/user-round-plus.svg",
+  "keywords_en": "user round plus",
+  "keywords_ar": "مستخدم"
+ },
+ "user-round-search": {
+  "path": "assets/icons/user-round-search.svg",
+  "keywords_en": "user round search",
+  "keywords_ar": "مستخدم"
+ },
+ "user-round-shield": {
+  "path": "assets/icons/user-round-shield.svg",
+  "keywords_en": "user round shield",
+  "keywords_ar": "مستخدم"
+ },
+ "user-round-star": {
+  "path": "assets/icons/user-round-star.svg",
+  "keywords_en": "user round star",
+  "keywords_ar": "مستخدم"
+ },
+ "user-round-stethoscope": {
+  "path": "assets/icons/user-round-stethoscope.svg",
+  "keywords_en": "user round stethoscope",
+  "keywords_ar": "مستخدم"
+ },
+ "user-round-x": {
+  "path": "assets/icons/user-round-x.svg",
+  "keywords_en": "user round x",
+  "keywords_ar": "مستخدم"
+ },
+ "user-round": {
+  "path": "assets/icons/user-round.svg",
+  "keywords_en": "user round",
+  "keywords_ar": "مستخدم"
+ },
+ "user-search": {
+  "path": "assets/icons/user-search.svg",
+  "keywords_en": "user search",
+  "keywords_ar": "مستخدم"
+ },
+ "user-shield": {
+  "path": "assets/icons/user-shield.svg",
+  "keywords_en": "user shield",
+  "keywords_ar": "مستخدم"
+ },
+ "user-star": {
+  "path": "assets/icons/user-star.svg",
+  "keywords_en": "user star",
+  "keywords_ar": "مستخدم"
+ },
+ "user-x": {
+  "path": "assets/icons/user-x.svg",
+  "keywords_en": "user x",
+  "keywords_ar": "مستخدم"
+ },
+ "user": {
+  "path": "assets/icons/user.svg",
+  "keywords_en": "user",
+  "keywords_ar": "مستخدم"
+ },
+ "users-collaboration": {
+  "path": "assets/icons/users-collaboration.svg",
+  "keywords_en": "users collaboration",
+  "keywords_ar": ""
+ },
+ "users-round-collaboration": {
+  "path": "assets/icons/users-round-collaboration.svg",
+  "keywords_en": "users round collaboration",
+  "keywords_ar": ""
+ },
+ "users-round": {
+  "path": "assets/icons/users-round.svg",
+  "keywords_en": "users round",
+  "keywords_ar": ""
+ },
+ "users": {
+  "path": "assets/icons/users.svg",
+  "keywords_en": "users",
+  "keywords_ar": ""
+ },
+ "clock-1": {
+  "path": "assets/icons/clock-1.svg",
+  "keywords_en": "clock 1",
+  "keywords_ar": "وقت"
+ },
+ "clock-10": {
+  "path": "assets/icons/clock-10.svg",
+  "keywords_en": "clock 10",
+  "keywords_ar": "وقت"
+ },
+ "clock-11": {
+  "path": "assets/icons/clock-11.svg",
+  "keywords_en": "clock 11",
+  "keywords_ar": "وقت"
+ },
+ "clock-12": {
+  "path": "assets/icons/clock-12.svg",
+  "keywords_en": "clock 12",
+  "keywords_ar": "وقت"
+ },
+ "clock-2": {
+  "path": "assets/icons/clock-2.svg",
+  "keywords_en": "clock 2",
+  "keywords_ar": "وقت"
+ },
+ "clock-3": {
+  "path": "assets/icons/clock-3.svg",
+  "keywords_en": "clock 3",
+  "keywords_ar": "وقت"
+ },
+ "clock-4": {
+  "path": "assets/icons/clock-4.svg",
+  "keywords_en": "clock 4",
+  "keywords_ar": "وقت"
+ },
+ "clock-5": {
+  "path": "assets/icons/clock-5.svg",
+  "keywords_en": "clock 5",
+  "keywords_ar": "وقت"
+ },
+ "clock-6": {
+  "path": "assets/icons/clock-6.svg",
+  "keywords_en": "clock 6",
+  "keywords_ar": "وقت"
+ },
+ "clock-7": {
+  "path": "assets/icons/clock-7.svg",
+  "keywords_en": "clock 7",
+  "keywords_ar": "وقت"
+ },
+ "clock-8": {
+  "path": "assets/icons/clock-8.svg",
+  "keywords_en": "clock 8",
+  "keywords_ar": "وقت"
+ },
+ "clock-9": {
+  "path": "assets/icons/clock-9.svg",
+  "keywords_en": "clock 9",
+  "keywords_ar": "وقت"
+ },
+ "clock-arrow-down": {
+  "path": "assets/icons/clock-arrow-down.svg",
+  "keywords_en": "clock arrow down",
+  "keywords_ar": "وقت"
+ },
+ "clock-arrow-left": {
+  "path": "assets/icons/clock-arrow-left.svg",
+  "keywords_en": "clock arrow left",
+  "keywords_ar": "وقت"
+ },
+ "clock-arrow-right": {
+  "path": "assets/icons/clock-arrow-right.svg",
+  "keywords_en": "clock arrow right",
+  "keywords_ar": "وقت"
+ },
+ "clock-arrow-up": {
+  "path": "assets/icons/clock-arrow-up.svg",
+  "keywords_en": "clock arrow up",
+  "keywords_ar": "وقت"
+ },
+ "clock-check": {
+  "path": "assets/icons/clock-check.svg",
+  "keywords_en": "clock check",
+  "keywords_ar": "وقت"
+ },
+ "clock-exclamation-point": {
+  "path": "assets/icons/clock-exclamation-point.svg",
+  "keywords_en": "clock exclamation point",
+  "keywords_ar": "وقت"
+ },
+ "clock-fading": {
+  "path": "assets/icons/clock-fading.svg",
+  "keywords_en": "clock fading",
+  "keywords_ar": "وقت"
+ },
+ "clock-plus": {
+  "path": "assets/icons/clock-plus.svg",
+  "keywords_en": "clock plus",
+  "keywords_ar": "وقت"
+ },
+ "clock": {
+  "path": "assets/icons/clock.svg",
+  "keywords_en": "clock",
+  "keywords_ar": "وقت"
+ },
+ "calendar-1": {
+  "path": "assets/icons/calendar-1.svg",
+  "keywords_en": "calendar 1",
+  "keywords_ar": ""
+ },
+ "calendar-arrow-down": {
+  "path": "assets/icons/calendar-arrow-down.svg",
+  "keywords_en": "calendar arrow down",
+  "keywords_ar": ""
+ },
+ "calendar-arrow-left": {
+  "path": "assets/icons/calendar-arrow-left.svg",
+  "keywords_en": "calendar arrow left",
+  "keywords_ar": ""
+ },
+ "calendar-arrow-right": {
+  "path": "assets/icons/calendar-arrow-right.svg",
+  "keywords_en": "calendar arrow right",
+  "keywords_ar": ""
+ },
+ "calendar-arrow-up": {
+  "path": "assets/icons/calendar-arrow-up.svg",
+  "keywords_en": "calendar arrow up",
+  "keywords_ar": ""
+ },
+ "calendar-check-2": {
+  "path": "assets/icons/calendar-check-2.svg",
+  "keywords_en": "calendar check 2",
+  "keywords_ar": ""
+ },
+ "calendar-check": {
+  "path": "assets/icons/calendar-check.svg",
+  "keywords_en": "calendar check",
+  "keywords_ar": ""
+ },
+ "calendar-chevrons-left": {
+  "path": "assets/icons/calendar-chevrons-left.svg",
+  "keywords_en": "calendar chevrons left",
+  "keywords_ar": ""
+ },
+ "calendar-chevrons-right": {
+  "path": "assets/icons/calendar-chevrons-right.svg",
+  "keywords_en": "calendar chevrons right",
+  "keywords_ar": ""
+ },
+ "calendar-clock": {
+  "path": "assets/icons/calendar-clock.svg",
+  "keywords_en": "calendar clock",
+  "keywords_ar": ""
+ },
+ "calendar-cog": {
+  "path": "assets/icons/calendar-cog.svg",
+  "keywords_en": "calendar cog",
+  "keywords_ar": ""
+ },
+ "calendar-days": {
+  "path": "assets/icons/calendar-days.svg",
+  "keywords_en": "calendar days",
+  "keywords_ar": ""
+ },
+ "calendar-fold": {
+  "path": "assets/icons/calendar-fold.svg",
+  "keywords_en": "calendar fold",
+  "keywords_ar": ""
+ },
+ "calendar-heart": {
+  "path": "assets/icons/calendar-heart.svg",
+  "keywords_en": "calendar heart",
+  "keywords_ar": ""
+ },
+ "calendar-minus-2": {
+  "path": "assets/icons/calendar-minus-2.svg",
+  "keywords_en": "calendar minus 2",
+  "keywords_ar": ""
+ },
+ "calendar-minus": {
+  "path": "assets/icons/calendar-minus.svg",
+  "keywords_en": "calendar minus",
+  "keywords_ar": ""
+ },
+ "calendar-off": {
+  "path": "assets/icons/calendar-off.svg",
+  "keywords_en": "calendar off",
+  "keywords_ar": ""
+ },
+ "calendar-plus-2": {
+  "path": "assets/icons/calendar-plus-2.svg",
+  "keywords_en": "calendar plus 2",
+  "keywords_ar": ""
+ },
+ "calendar-plus": {
+  "path": "assets/icons/calendar-plus.svg",
+  "keywords_en": "calendar plus",
+  "keywords_ar": ""
+ },
+ "calendar-range": {
+  "path": "assets/icons/calendar-range.svg",
+  "keywords_en": "calendar range",
+  "keywords_ar": ""
+ },
+ "calendar-rss": {
+  "path": "assets/icons/calendar-rss.svg",
+  "keywords_en": "calendar rss",
+  "keywords_ar": ""
+ },
+ "calendar-search": {
+  "path": "assets/icons/calendar-search.svg",
+  "keywords_en": "calendar search",
+  "keywords_ar": ""
+ },
+ "calendar-sync": {
+  "path": "assets/icons/calendar-sync.svg",
+  "keywords_en": "calendar sync",
+  "keywords_ar": ""
+ },
+ "calendar-x-2": {
+  "path": "assets/icons/calendar-x-2.svg",
+  "keywords_en": "calendar x 2",
+  "keywords_ar": ""
+ },
+ "calendar-x": {
+  "path": "assets/icons/calendar-x.svg",
+  "keywords_en": "calendar x",
+  "keywords_ar": ""
+ },
+ "calendar": {
+  "path": "assets/icons/calendar.svg",
+  "keywords_en": "calendar",
+  "keywords_ar": ""
+ },
+ "chart-area": {
+  "path": "assets/icons/chart-area.svg",
+  "keywords_en": "chart area",
+  "keywords_ar": "رسم بياني"
+ },
+ "chart-bar-big": {
+  "path": "assets/icons/chart-bar-big.svg",
+  "keywords_en": "chart bar big",
+  "keywords_ar": "رسم بياني"
+ },
+ "chart-bar-decreasing": {
+  "path": "assets/icons/chart-bar-decreasing.svg",
+  "keywords_en": "chart bar decreasing",
+  "keywords_ar": "رسم بياني"
+ },
+ "chart-bar-increasing": {
+  "path": "assets/icons/chart-bar-increasing.svg",
+  "keywords_en": "chart bar increasing",
+  "keywords_ar": "رسم بياني"
+ },
+ "chart-bar-stacked": {
+  "path": "assets/icons/chart-bar-stacked.svg",
+  "keywords_en": "chart bar stacked",
+  "keywords_ar": "رسم بياني"
+ },
+ "chart-bar": {
+  "path": "assets/icons/chart-bar.svg",
+  "keywords_en": "chart bar",
+  "keywords_ar": "رسم بياني"
+ },
+ "chart-bell-curve": {
+  "path": "assets/icons/chart-bell-curve.svg",
+  "keywords_en": "chart bell curve",
+  "keywords_ar": "رسم بياني"
+ },
+ "chart-candlestick": {
+  "path": "assets/icons/chart-candlestick.svg",
+  "keywords_en": "chart candlestick",
+  "keywords_ar": "رسم بياني"
+ },
+ "chart-column-big": {
+  "path": "assets/icons/chart-column-big.svg",
+  "keywords_en": "chart column big",
+  "keywords_ar": "رسم بياني"
+ },
+ "chart-column-decreasing": {
+  "path": "assets/icons/chart-column-decreasing.svg",
+  "keywords_en": "chart column decreasing",
+  "keywords_ar": "رسم بياني"
+ },
+ "chart-column-increasing": {
+  "path": "assets/icons/chart-column-increasing.svg",
+  "keywords_en": "chart column increasing",
+  "keywords_ar": "رسم بياني"
+ },
+ "chart-column-stacked": {
+  "path": "assets/icons/chart-column-stacked.svg",
+  "keywords_en": "chart column stacked",
+  "keywords_ar": "رسم بياني"
+ },
+ "chart-column": {
+  "path": "assets/icons/chart-column.svg",
+  "keywords_en": "chart column",
+  "keywords_ar": "رسم بياني"
+ },
+ "chart-gantt": {
+  "path": "assets/icons/chart-gantt.svg",
+  "keywords_en": "chart gantt",
+  "keywords_ar": "رسم بياني"
+ },
+ "chart-line": {
+  "path": "assets/icons/chart-line.svg",
+  "keywords_en": "chart line",
+  "keywords_ar": "رسم بياني"
+ },
+ "chart-network": {
+  "path": "assets/icons/chart-network.svg",
+  "keywords_en": "chart network",
+  "keywords_ar": "رسم بياني"
+ },
+ "chart-no-axes-column-decreasing": {
+  "path": "assets/icons/chart-no-axes-column-decreasing.svg",
+  "keywords_en": "chart no axes column decreasing",
+  "keywords_ar": "رسم بياني"
+ },
+ "chart-no-axes-column-increasing": {
+  "path": "assets/icons/chart-no-axes-column-increasing.svg",
+  "keywords_en": "chart no axes column increasing",
+  "keywords_ar": "رسم بياني"
+ },
+ "chart-no-axes-column": {
+  "path": "assets/icons/chart-no-axes-column.svg",
+  "keywords_en": "chart no axes column",
+  "keywords_ar": "رسم بياني"
+ },
+ "chart-no-axes-combined": {
+  "path": "assets/icons/chart-no-axes-combined.svg",
+  "keywords_en": "chart no axes combined",
+  "keywords_ar": "رسم بياني"
+ },
+ "chart-no-axes-gantt": {
+  "path": "assets/icons/chart-no-axes-gantt.svg",
+  "keywords_en": "chart no axes gantt",
+  "keywords_ar": "رسم بياني"
+ },
+ "chart-pie": {
+  "path": "assets/icons/chart-pie.svg",
+  "keywords_en": "chart pie",
+  "keywords_ar": "رسم بياني"
+ },
+ "chart-quadrant": {
+  "path": "assets/icons/chart-quadrant.svg",
+  "keywords_en": "chart quadrant",
+  "keywords_ar": "رسم بياني"
+ },
+ "chart-radar": {
+  "path": "assets/icons/chart-radar.svg",
+  "keywords_en": "chart radar",
+  "keywords_ar": "رسم بياني"
+ },
+ "chart-scatter": {
+  "path": "assets/icons/chart-scatter.svg",
+  "keywords_en": "chart scatter",
+  "keywords_ar": "رسم بياني"
+ },
+ "chart-spline": {
+  "path": "assets/icons/chart-spline.svg",
+  "keywords_en": "chart spline",
+  "keywords_ar": "رسم بياني"
+ },
+ "wallet-cards": {
+  "path": "assets/icons/wallet-cards.svg",
+  "keywords_en": "wallet cards",
+  "keywords_ar": "محفظة"
+ },
+ "wallet-minimal": {
+  "path": "assets/icons/wallet-minimal.svg",
+  "keywords_en": "wallet minimal",
+  "keywords_ar": "محفظة"
+ },
+ "wallet": {
+  "path": "assets/icons/wallet.svg",
+  "keywords_en": "wallet",
+  "keywords_ar": "محفظة"
+ },
+ "banknote-arrow-down": {
+  "path": "assets/icons/banknote-arrow-down.svg",
+  "keywords_en": "banknote arrow down",
+  "keywords_ar": ""
+ },
+ "banknote-arrow-up": {
+  "path": "assets/icons/banknote-arrow-up.svg",
+  "keywords_en": "banknote arrow up",
+  "keywords_ar": ""
+ },
+ "banknote-check": {
+  "path": "assets/icons/banknote-check.svg",
+  "keywords_en": "banknote check",
+  "keywords_ar": ""
+ },
+ "banknote-x": {
+  "path": "assets/icons/banknote-x.svg",
+  "keywords_en": "banknote x",
+  "keywords_ar": ""
+ },
+ "banknote": {
+  "path": "assets/icons/banknote.svg",
+  "keywords_en": "banknote",
+  "keywords_ar": ""
+ },
+ "coins": {
+  "path": "assets/icons/coins.svg",
+  "keywords_en": "coins",
+  "keywords_ar": ""
+ },
+ "cpu-ai": {
+  "path": "assets/icons/cpu-ai.svg",
+  "keywords_en": "cpu ai",
+  "keywords_ar": "معالج"
+ },
+ "cpu": {
+  "path": "assets/icons/cpu.svg",
+  "keywords_en": "cpu",
+  "keywords_ar": "معالج"
+ },
+ "bot-check": {
+  "path": "assets/icons/bot-check.svg",
+  "keywords_en": "bot check",
+  "keywords_ar": "روبوت"
+ },
+ "bot-message-square": {
+  "path": "assets/icons/bot-message-square.svg",
+  "keywords_en": "bot message square",
+  "keywords_ar": "روبوت"
+ },
+ "bot-minus": {
+  "path": "assets/icons/bot-minus.svg",
+  "keywords_en": "bot minus",
+  "keywords_ar": "روبوت"
+ },
+ "bot-off": {
+  "path": "assets/icons/bot-off.svg",
+  "keywords_en": "bot off",
+  "keywords_ar": "روبوت"
+ },
+ "bot-plus": {
+  "path": "assets/icons/bot-plus.svg",
+  "keywords_en": "bot plus",
+  "keywords_ar": "روبوت"
+ },
+ "bot-x": {
+  "path": "assets/icons/bot-x.svg",
+  "keywords_en": "bot x",
+  "keywords_ar": "روبوت"
+ },
+ "bot": {
+  "path": "assets/icons/bot.svg",
+  "keywords_en": "bot",
+  "keywords_ar": "روبوت"
+ },
+ "sparkles": {
+  "path": "assets/icons/sparkles.svg",
+  "keywords_en": "sparkles",
+  "keywords_ar": ""
+ },
+ "database-arrow-down": {
+  "path": "assets/icons/database-arrow-down.svg",
+  "keywords_en": "database arrow down",
+  "keywords_ar": "قاعدة بيانات"
+ },
+ "database-arrow-up": {
+  "path": "assets/icons/database-arrow-up.svg",
+  "keywords_en": "database arrow up",
+  "keywords_ar": "قاعدة بيانات"
+ },
+ "database-backup": {
+  "path": "assets/icons/database-backup.svg",
+  "keywords_en": "database backup",
+  "keywords_ar": "قاعدة بيانات"
+ },
+ "database-check": {
+  "path": "assets/icons/database-check.svg",
+  "keywords_en": "database check",
+  "keywords_ar": "قاعدة بيانات"
+ },
+ "database-cog": {
+  "path": "assets/icons/database-cog.svg",
+  "keywords_en": "database cog",
+  "keywords_ar": "قاعدة بيانات"
+ },
+ "database-minus": {
+  "path": "assets/icons/database-minus.svg",
+  "keywords_en": "database minus",
+  "keywords_ar": "قاعدة بيانات"
+ },
+ "database-plus": {
+  "path": "assets/icons/database-plus.svg",
+  "keywords_en": "database plus",
+  "keywords_ar": "قاعدة بيانات"
+ },
+ "database-search": {
+  "path": "assets/icons/database-search.svg",
+  "keywords_en": "database search",
+  "keywords_ar": "قاعدة بيانات"
+ },
+ "database-x": {
+  "path": "assets/icons/database-x.svg",
+  "keywords_en": "database x",
+  "keywords_ar": "قاعدة بيانات"
+ },
+ "database-zap": {
+  "path": "assets/icons/database-zap.svg",
+  "keywords_en": "database zap",
+  "keywords_ar": "قاعدة بيانات"
+ },
+ "database": {
+  "path": "assets/icons/database.svg",
+  "keywords_en": "database",
+  "keywords_ar": "قاعدة بيانات"
+ },
+ "cloud-backup": {
+  "path": "assets/icons/cloud-backup.svg",
+  "keywords_en": "cloud backup",
+  "keywords_ar": "سحابة"
+ },
+ "cloud-check": {
+  "path": "assets/icons/cloud-check.svg",
+  "keywords_en": "cloud check",
+  "keywords_ar": "سحابة"
+ },
+ "cloud-cog": {
+  "path": "assets/icons/cloud-cog.svg",
+  "keywords_en": "cloud cog",
+  "keywords_ar": "سحابة"
+ },
+ "cloud-download": {
+  "path": "assets/icons/cloud-download.svg",
+  "keywords_en": "cloud download",
+  "keywords_ar": "سحابة"
+ },
+ "cloud-drizzle": {
+  "path": "assets/icons/cloud-drizzle.svg",
+  "keywords_en": "cloud drizzle",
+  "keywords_ar": "سحابة"
+ },
+ "cloud-exclamation-point": {
+  "path": "assets/icons/cloud-exclamation-point.svg",
+  "keywords_en": "cloud exclamation point",
+  "keywords_ar": "سحابة"
+ },
+ "cloud-fog": {
+  "path": "assets/icons/cloud-fog.svg",
+  "keywords_en": "cloud fog",
+  "keywords_ar": "سحابة"
+ },
+ "cloud-hail": {
+  "path": "assets/icons/cloud-hail.svg",
+  "keywords_en": "cloud hail",
+  "keywords_ar": "سحابة"
+ },
+ "cloud-lightning": {
+  "path": "assets/icons/cloud-lightning.svg",
+  "keywords_en": "cloud lightning",
+  "keywords_ar": "سحابة"
+ },
+ "cloud-moon-rain": {
+  "path": "assets/icons/cloud-moon-rain.svg",
+  "keywords_en": "cloud moon rain",
+  "keywords_ar": "سحابة"
+ },
+ "cloud-moon": {
+  "path": "assets/icons/cloud-moon.svg",
+  "keywords_en": "cloud moon",
+  "keywords_ar": "سحابة"
+ },
+ "cloud-off": {
+  "path": "assets/icons/cloud-off.svg",
+  "keywords_en": "cloud off",
+  "keywords_ar": "سحابة"
+ },
+ "cloud-rain-wind": {
+  "path": "assets/icons/cloud-rain-wind.svg",
+  "keywords_en": "cloud rain wind",
+  "keywords_ar": "سحابة"
+ },
+ "cloud-rain": {
+  "path": "assets/icons/cloud-rain.svg",
+  "keywords_en": "cloud rain",
+  "keywords_ar": "سحابة"
+ },
+ "cloud-snow": {
+  "path": "assets/icons/cloud-snow.svg",
+  "keywords_en": "cloud snow",
+  "keywords_ar": "سحابة"
+ },
+ "cloud-sun-rain": {
+  "path": "assets/icons/cloud-sun-rain.svg",
+  "keywords_en": "cloud sun rain",
+  "keywords_ar": "سحابة"
+ },
+ "cloud-sun": {
+  "path": "assets/icons/cloud-sun.svg",
+  "keywords_en": "cloud sun",
+  "keywords_ar": "سحابة"
+ },
+ "cloud-sync": {
+  "path": "assets/icons/cloud-sync.svg",
+  "keywords_en": "cloud sync",
+  "keywords_ar": "سحابة"
+ },
+ "cloud-upload": {
+  "path": "assets/icons/cloud-upload.svg",
+  "keywords_en": "cloud upload",
+  "keywords_ar": "سحابة"
+ },
+ "cloud": {
+  "path": "assets/icons/cloud.svg",
+  "keywords_en": "cloud",
+  "keywords_ar": "سحابة"
+ },
+ "server-cog": {
+  "path": "assets/icons/server-cog.svg",
+  "keywords_en": "server cog",
+  "keywords_ar": ""
+ },
+ "server-crash": {
+  "path": "assets/icons/server-crash.svg",
+  "keywords_en": "server crash",
+  "keywords_ar": ""
+ },
+ "server-nas": {
+  "path": "assets/icons/server-nas.svg",
+  "keywords_en": "server nas",
+  "keywords_ar": ""
+ },
+ "server-off": {
+  "path": "assets/icons/server-off.svg",
+  "keywords_en": "server off",
+  "keywords_ar": ""
+ },
+ "server-plus": {
+  "path": "assets/icons/server-plus.svg",
+  "keywords_en": "server plus",
+  "keywords_ar": ""
+ },
+ "server": {
+  "path": "assets/icons/server.svg",
+  "keywords_en": "server",
+  "keywords_ar": ""
+ },
+ "wifi-cog": {
+  "path": "assets/icons/wifi-cog.svg",
+  "keywords_en": "wifi cog",
+  "keywords_ar": "واي فاي"
+ },
+ "wifi-high": {
+  "path": "assets/icons/wifi-high.svg",
+  "keywords_en": "wifi high",
+  "keywords_ar": "واي فاي"
+ },
+ "wifi-lock": {
+  "path": "assets/icons/wifi-lock.svg",
+  "keywords_en": "wifi lock",
+  "keywords_ar": "واي فاي"
+ },
+ "wifi-low": {
+  "path": "assets/icons/wifi-low.svg",
+  "keywords_en": "wifi low",
+  "keywords_ar": "واي فاي"
+ },
+ "wifi-off": {
+  "path": "assets/icons/wifi-off.svg",
+  "keywords_en": "wifi off",
+  "keywords_ar": "واي فاي"
+ },
+ "wifi-pen": {
+  "path": "assets/icons/wifi-pen.svg",
+  "keywords_en": "wifi pen",
+  "keywords_ar": "واي فاي"
+ },
+ "wifi-sync": {
+  "path": "assets/icons/wifi-sync.svg",
+  "keywords_en": "wifi sync",
+  "keywords_ar": "واي فاي"
+ },
+ "wifi-zero": {
+  "path": "assets/icons/wifi-zero.svg",
+  "keywords_en": "wifi zero",
+  "keywords_ar": "واي فاي"
+ },
+ "wifi": {
+  "path": "assets/icons/wifi.svg",
+  "keywords_en": "wifi",
+  "keywords_ar": "واي فاي"
+ },
+ "signal-high": {
+  "path": "assets/icons/signal-high.svg",
+  "keywords_en": "signal high",
+  "keywords_ar": ""
+ },
+ "signal-low": {
+  "path": "assets/icons/signal-low.svg",
+  "keywords_en": "signal low",
+  "keywords_ar": ""
+ },
+ "signal-medium": {
+  "path": "assets/icons/signal-medium.svg",
+  "keywords_en": "signal medium",
+  "keywords_ar": ""
+ },
+ "signal-zero": {
+  "path": "assets/icons/signal-zero.svg",
+  "keywords_en": "signal zero",
+  "keywords_ar": ""
+ },
+ "signal": {
+  "path": "assets/icons/signal.svg",
+  "keywords_en": "signal",
+  "keywords_ar": ""
+ },
+ "camera-off": {
+  "path": "assets/icons/camera-off.svg",
+  "keywords_en": "camera off",
+  "keywords_ar": "كاميرا"
+ },
+ "camera": {
+  "path": "assets/icons/camera.svg",
+  "keywords_en": "camera",
+  "keywords_ar": "كاميرا"
+ },
+ "image-down": {
+  "path": "assets/icons/image-down.svg",
+  "keywords_en": "image down",
+  "keywords_ar": ""
+ },
+ "image-exclamation-point": {
+  "path": "assets/icons/image-exclamation-point.svg",
+  "keywords_en": "image exclamation point",
+  "keywords_ar": ""
+ },
+ "image-minus": {
+  "path": "assets/icons/image-minus.svg",
+  "keywords_en": "image minus",
+  "keywords_ar": ""
+ },
+ "image-off": {
+  "path": "assets/icons/image-off.svg",
+  "keywords_en": "image off",
+  "keywords_ar": ""
+ },
+ "image-play": {
+  "path": "assets/icons/image-play.svg",
+  "keywords_en": "image play",
+  "keywords_ar": ""
+ },
+ "image-plus": {
+  "path": "assets/icons/image-plus.svg",
+  "keywords_en": "image plus",
+  "keywords_ar": ""
+ },
+ "image-sparkles": {
+  "path": "assets/icons/image-sparkles.svg",
+  "keywords_en": "image sparkles",
+  "keywords_ar": ""
+ },
+ "image-up": {
+  "path": "assets/icons/image-up.svg",
+  "keywords_en": "image up",
+  "keywords_ar": ""
+ },
+ "image-upscale": {
+  "path": "assets/icons/image-upscale.svg",
+  "keywords_en": "image upscale",
+  "keywords_ar": ""
+ },
+ "image": {
+  "path": "assets/icons/image.svg",
+  "keywords_en": "image",
+  "keywords_ar": ""
+ },
+ "video-off": {
+  "path": "assets/icons/video-off.svg",
+  "keywords_en": "video off",
+  "keywords_ar": ""
+ },
+ "video": {
+  "path": "assets/icons/video.svg",
+  "keywords_en": "video",
+  "keywords_ar": ""
+ },
+ "file-archive": {
+  "path": "assets/icons/file-archive.svg",
+  "keywords_en": "file archive",
+  "keywords_ar": "ملف"
+ },
+ "file-axis-3d": {
+  "path": "assets/icons/file-axis-3d.svg",
+  "keywords_en": "file axis 3d",
+  "keywords_ar": "ملف"
+ },
+ "file-badge": {
+  "path": "assets/icons/file-badge.svg",
+  "keywords_en": "file badge",
+  "keywords_ar": "ملف"
+ },
+ "file-box": {
+  "path": "assets/icons/file-box.svg",
+  "keywords_en": "file box",
+  "keywords_ar": "ملف"
+ },
+ "file-braces-corner": {
+  "path": "assets/icons/file-braces-corner.svg",
+  "keywords_en": "file braces corner",
+  "keywords_ar": "ملف"
+ },
+ "file-braces": {
+  "path": "assets/icons/file-braces.svg",
+  "keywords_en": "file braces",
+  "keywords_ar": "ملف"
+ },
+ "file-chart-column-increasing": {
+  "path": "assets/icons/file-chart-column-increasing.svg",
+  "keywords_en": "file chart column increasing",
+  "keywords_ar": "ملف"
+ },
+ "file-chart-column": {
+  "path": "assets/icons/file-chart-column.svg",
+  "keywords_en": "file chart column",
+  "keywords_ar": "ملف"
+ },
+ "file-chart-line": {
+  "path": "assets/icons/file-chart-line.svg",
+  "keywords_en": "file chart line",
+  "keywords_ar": "ملف"
+ },
+ "file-chart-pie": {
+  "path": "assets/icons/file-chart-pie.svg",
+  "keywords_en": "file chart pie",
+  "keywords_ar": "ملف"
+ },
+ "file-check-corner": {
+  "path": "assets/icons/file-check-corner.svg",
+  "keywords_en": "file check corner",
+  "keywords_ar": "ملف"
+ },
+ "file-check": {
+  "path": "assets/icons/file-check.svg",
+  "keywords_en": "file check",
+  "keywords_ar": "ملف"
+ },
+ "file-clock": {
+  "path": "assets/icons/file-clock.svg",
+  "keywords_en": "file clock",
+  "keywords_ar": "ملف"
+ },
+ "file-code-corner": {
+  "path": "assets/icons/file-code-corner.svg",
+  "keywords_en": "file code corner",
+  "keywords_ar": "ملف"
+ },
+ "file-code": {
+  "path": "assets/icons/file-code.svg",
+  "keywords_en": "file code",
+  "keywords_ar": "ملف"
+ },
+ "file-cog": {
+  "path": "assets/icons/file-cog.svg",
+  "keywords_en": "file cog",
+  "keywords_ar": "ملف"
+ },
+ "file-database": {
+  "path": "assets/icons/file-database.svg",
+  "keywords_en": "file database",
+  "keywords_ar": "ملف"
+ },
+ "file-diff": {
+  "path": "assets/icons/file-diff.svg",
+  "keywords_en": "file diff",
+  "keywords_ar": "ملف"
+ },
+ "file-digit": {
+  "path": "assets/icons/file-digit.svg",
+  "keywords_en": "file digit",
+  "keywords_ar": "ملف"
+ },
+ "file-down": {
+  "path": "assets/icons/file-down.svg",
+  "keywords_en": "file down",
+  "keywords_ar": "ملف"
+ },
+ "file-exclamation-point": {
+  "path": "assets/icons/file-exclamation-point.svg",
+  "keywords_en": "file exclamation point",
+  "keywords_ar": "ملف"
+ },
+ "file-headphone": {
+  "path": "assets/icons/file-headphone.svg",
+  "keywords_en": "file headphone",
+  "keywords_ar": "ملف"
+ },
+ "file-heart": {
+  "path": "assets/icons/file-heart.svg",
+  "keywords_en": "file heart",
+  "keywords_ar": "ملف"
+ },
+ "file-image": {
+  "path": "assets/icons/file-image.svg",
+  "keywords_en": "file image",
+  "keywords_ar": "ملف"
+ },
+ "file-input": {
+  "path": "assets/icons/file-input.svg",
+  "keywords_en": "file input",
+  "keywords_ar": "ملف"
+ },
+ "file-key": {
+  "path": "assets/icons/file-key.svg",
+  "keywords_en": "file key",
+  "keywords_ar": "ملف"
+ },
+ "file-lock": {
+  "path": "assets/icons/file-lock.svg",
+  "keywords_en": "file lock",
+  "keywords_ar": "ملف"
+ },
+ "file-minus-corner": {
+  "path": "assets/icons/file-minus-corner.svg",
+  "keywords_en": "file minus corner",
+  "keywords_ar": "ملف"
+ },
+ "file-minus": {
+  "path": "assets/icons/file-minus.svg",
+  "keywords_en": "file minus",
+  "keywords_ar": "ملف"
+ },
+ "file-music": {
+  "path": "assets/icons/file-music.svg",
+  "keywords_en": "file music",
+  "keywords_ar": "ملف"
+ },
+ "file-output": {
+  "path": "assets/icons/file-output.svg",
+  "keywords_en": "file output",
+  "keywords_ar": "ملف"
+ },
+ "file-pen-line": {
+  "path": "assets/icons/file-pen-line.svg",
+  "keywords_en": "file pen line",
+  "keywords_ar": "ملف"
+ },
+ "file-pen": {
+  "path": "assets/icons/file-pen.svg",
+  "keywords_en": "file pen",
+  "keywords_ar": "ملف"
+ },
+ "file-play": {
+  "path": "assets/icons/file-play.svg",
+  "keywords_en": "file play",
+  "keywords_ar": "ملف"
+ },
+ "file-plus-corner": {
+  "path": "assets/icons/file-plus-corner.svg",
+  "keywords_en": "file plus corner",
+  "keywords_ar": "ملف"
+ },
+ "file-plus": {
+  "path": "assets/icons/file-plus.svg",
+  "keywords_en": "file plus",
+  "keywords_ar": "ملف"
+ },
+ "file-question-mark": {
+  "path": "assets/icons/file-question-mark.svg",
+  "keywords_en": "file question mark",
+  "keywords_ar": "ملف"
+ },
+ "file-scan": {
+  "path": "assets/icons/file-scan.svg",
+  "keywords_en": "file scan",
+  "keywords_ar": "ملف"
+ },
+ "file-search-corner": {
+  "path": "assets/icons/file-search-corner.svg",
+  "keywords_en": "file search corner",
+  "keywords_ar": "ملف"
+ },
+ "file-search": {
+  "path": "assets/icons/file-search.svg",
+  "keywords_en": "file search",
+  "keywords_ar": "ملف"
+ },
+ "file-signal": {
+  "path": "assets/icons/file-signal.svg",
+  "keywords_en": "file signal",
+  "keywords_ar": "ملف"
+ },
+ "file-sliders": {
+  "path": "assets/icons/file-sliders.svg",
+  "keywords_en": "file sliders",
+  "keywords_ar": "ملف"
+ },
+ "file-spreadsheet": {
+  "path": "assets/icons/file-spreadsheet.svg",
+  "keywords_en": "file spreadsheet",
+  "keywords_ar": "ملف"
+ },
+ "file-stack": {
+  "path": "assets/icons/file-stack.svg",
+  "keywords_en": "file stack",
+  "keywords_ar": "ملف"
+ },
+ "file-symlink": {
+  "path": "assets/icons/file-symlink.svg",
+  "keywords_en": "file symlink",
+  "keywords_ar": "ملف"
+ },
+ "file-terminal": {
+  "path": "assets/icons/file-terminal.svg",
+  "keywords_en": "file terminal",
+  "keywords_ar": "ملف"
+ },
+ "file-text-sparkles": {
+  "path": "assets/icons/file-text-sparkles.svg",
+  "keywords_en": "file text sparkles",
+  "keywords_ar": "ملف"
+ },
+ "file-text": {
+  "path": "assets/icons/file-text.svg",
+  "keywords_en": "file text",
+  "keywords_ar": "ملف"
+ },
+ "file-type-corner": {
+  "path": "assets/icons/file-type-corner.svg",
+  "keywords_en": "file type corner",
+  "keywords_ar": "ملف"
+ },
+ "file-type": {
+  "path": "assets/icons/file-type.svg",
+  "keywords_en": "file type",
+  "keywords_ar": "ملف"
+ },
+ "file-up": {
+  "path": "assets/icons/file-up.svg",
+  "keywords_en": "file up",
+  "keywords_ar": "ملف"
+ },
+ "file-user": {
+  "path": "assets/icons/file-user.svg",
+  "keywords_en": "file user",
+  "keywords_ar": "ملف"
+ },
+ "file-video-camera": {
+  "path": "assets/icons/file-video-camera.svg",
+  "keywords_en": "file video camera",
+  "keywords_ar": "ملف"
+ },
+ "file-volume": {
+  "path": "assets/icons/file-volume.svg",
+  "keywords_en": "file volume",
+  "keywords_ar": "ملف"
+ },
+ "file-x-corner": {
+  "path": "assets/icons/file-x-corner.svg",
+  "keywords_en": "file x corner",
+  "keywords_ar": "ملف"
+ },
+ "file-x": {
+  "path": "assets/icons/file-x.svg",
+  "keywords_en": "file x",
+  "keywords_ar": "ملف"
+ },
+ "file": {
+  "path": "assets/icons/file.svg",
+  "keywords_en": "file",
+  "keywords_ar": "ملف"
+ },
+ "folder-archive": {
+  "path": "assets/icons/folder-archive.svg",
+  "keywords_en": "folder archive",
+  "keywords_ar": ""
+ },
+ "folder-bookmark": {
+  "path": "assets/icons/folder-bookmark.svg",
+  "keywords_en": "folder bookmark",
+  "keywords_ar": ""
+ },
+ "folder-check": {
+  "path": "assets/icons/folder-check.svg",
+  "keywords_en": "folder check",
+  "keywords_ar": ""
+ },
+ "folder-clock": {
+  "path": "assets/icons/folder-clock.svg",
+  "keywords_en": "folder clock",
+  "keywords_ar": ""
+ },
+ "folder-closed": {
+  "path": "assets/icons/folder-closed.svg",
+  "keywords_en": "folder closed",
+  "keywords_ar": ""
+ },
+ "folder-code": {
+  "path": "assets/icons/folder-code.svg",
+  "keywords_en": "folder code",
+  "keywords_ar": ""
+ },
+ "folder-cog": {
+  "path": "assets/icons/folder-cog.svg",
+  "keywords_en": "folder cog",
+  "keywords_ar": ""
+ },
+ "folder-dot": {
+  "path": "assets/icons/folder-dot.svg",
+  "keywords_en": "folder dot",
+  "keywords_ar": ""
+ },
+ "folder-down": {
+  "path": "assets/icons/folder-down.svg",
+  "keywords_en": "folder down",
+  "keywords_ar": ""
+ },
+ "folder-git-2": {
+  "path": "assets/icons/folder-git-2.svg",
+  "keywords_en": "folder git 2",
+  "keywords_ar": ""
+ },
+ "folder-git": {
+  "path": "assets/icons/folder-git.svg",
+  "keywords_en": "folder git",
+  "keywords_ar": ""
+ },
+ "folder-heart": {
+  "path": "assets/icons/folder-heart.svg",
+  "keywords_en": "folder heart",
+  "keywords_ar": ""
+ },
+ "folder-input": {
+  "path": "assets/icons/folder-input.svg",
+  "keywords_en": "folder input",
+  "keywords_ar": ""
+ },
+ "folder-kanban": {
+  "path": "assets/icons/folder-kanban.svg",
+  "keywords_en": "folder kanban",
+  "keywords_ar": ""
+ },
+ "folder-key": {
+  "path": "assets/icons/folder-key.svg",
+  "keywords_en": "folder key",
+  "keywords_ar": ""
+ },
+ "folder-lock": {
+  "path": "assets/icons/folder-lock.svg",
+  "keywords_en": "folder lock",
+  "keywords_ar": ""
+ },
+ "folder-minus": {
+  "path": "assets/icons/folder-minus.svg",
+  "keywords_en": "folder minus",
+  "keywords_ar": ""
+ },
+ "folder-network": {
+  "path": "assets/icons/folder-network.svg",
+  "keywords_en": "folder network",
+  "keywords_ar": ""
+ },
+ "folder-open-dot": {
+  "path": "assets/icons/folder-open-dot.svg",
+  "keywords_en": "folder open dot",
+  "keywords_ar": ""
+ },
+ "folder-open": {
+  "path": "assets/icons/folder-open.svg",
+  "keywords_en": "folder open",
+  "keywords_ar": ""
+ },
+ "folder-output": {
+  "path": "assets/icons/folder-output.svg",
+  "keywords_en": "folder output",
+  "keywords_ar": ""
+ },
+ "folder-pen": {
+  "path": "assets/icons/folder-pen.svg",
+  "keywords_en": "folder pen",
+  "keywords_ar": ""
+ }
+}

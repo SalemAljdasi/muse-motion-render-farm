@@ -1,1 +1,20 @@
-{"dependencies":{"@remotion/cli":"4.0.290","react":"18.3.1","react-dom":"18.3.1","remotion":"4.0.290"},"name":"luxury-render","private":true,"scripts":{"render":"remotion render src/index.ts Luxury out/video.mp4 --codec=h264 --crf=16"}}
+{
+  "dependencies": {
+    "@remotion/cli": "4.0.290",
+    "react": "18.3.1",
+    "react-dom": "18.3.1",
+    "remotion": "4.0.290",
+    "three": "^0.170.0",
+    "d3-geo": "^3.1.1",
+    "topojson-client": "^3.1.0",
+    "lucide-react": "^0.468.0"
+  },
+  "name": "luxury-render",
+  "private": true,
+  "scripts": {
+    "render": "remotion render src/index.ts Luxury out/video.mp4 --codec=h264 --crf=16"
+  },
+  "devDependencies": {
+    "@types/three": "^0.170.0"
+  }
+}

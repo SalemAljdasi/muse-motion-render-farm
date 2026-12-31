@@ -1,3 +1,4 @@
+# DEPRECATED FALLBACK ONLY — never route production jobs here.
 #!/usr/bin/env python3
 import json, math, os, subprocess, sys
 from PIL import Image, ImageDraw, ImageFont, ImageFilter

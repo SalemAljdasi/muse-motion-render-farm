@@ -1,8 +1,9 @@
 name: render-motion
+# Arabic typography baseline: line-height >= 1.35 (proof uses 1.4)
 on:
   workflow_dispatch:
     inputs:
-      job_id: {description: "Job folder under jobs/", required: true, default: "luxury-proof"}
+      job_id: {description: "Job folder under jobs/", required: true}
   push:
     paths: ["jobs/*/job.json"]
 jobs:
@@ -11,26 +12,37 @@ jobs:
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
-      - name: Runner specs
+        with: {fetch-depth: 2}
+      - name: Resolve job and runner specs
         run: |
-          nproc; free -h; df -h .
-          echo "JOB_ID=${{ inputs.job_id || 'luxury-proof' }}" >> "$GITHUB_ENV"
-      - uses: actions/setup-python@v5
-        with: {python-version: "3.12"}
-      - name: Install deps (ffmpeg, Arabic fonts, PIL) — NO TTS in Actions, ever
-        run: |
-          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-noto-core > /dev/null
-          pip install -q pillow arabic-reshaper python-bidi
-          fc-list | grep -i naskh | head -3 || true
+          nproc; free -m; df -h .
+          if [ "${{ github.event_name }}" = "push" ]; then
+            JOB_ID=$(git diff --name-only HEAD^ HEAD -- 'jobs/*/job.json' | head -1 | cut -d/ -f2)
+            test -n "$JOB_ID" || { echo "No modified jobs/<job_id>/job.json detected"; exit 1; }
+          else JOB_ID="${{ inputs.job_id }}"; fi
+          echo "JOB_ID=$JOB_ID" >> "$GITHUB_ENV"; echo "job_id=$JOB_ID"
+          python3 -c "import json,os; c=json.load(open(f\"jobs/{os.environ['JOB_ID']}/job.json\")); print('ENGINE='+c.get('engine',''))" >> "$GITHUB_ENV"
+      - name: Anti-cheat pre gate
+        run: python3 scripts/ci_quality_gate.py --mode pre --job "$JOB_ID"
       - uses: actions/setup-node@v4
         with: {node-version: "20.18.0", cache: "npm", cache-dependency-path: remotion/package.json}
-      - name: Render Remotion luxury 3D glass living icons 1080x1920@30
+      - name: Install ffmpeg Chromium Arabic fonts (NO TTS)
         run: |
-          mkdir -p out
-          cd remotion && npm install --no-audit --no-fund && npx remotion browser ensure && COMP=$(python3 -c "import json,os;print(json.load(open(f'../jobs/{os.environ[chr(74)+chr(79)+chr(66)+chr(95)+chr(73)+chr(68)]}/job.json')).get('composition','Luxury'))"); echo composition=$COMP; START=$(date +%s); /usr/bin/time -v npx remotion render src/index.ts $COMP ../out/video.mp4 --codec=h264 --crf=18 --concurrency=4 2>../out/render-time.txt; echo render_seconds=$(( $(date +%s)-START )) | tee ../out/telemetry.txt; grep -E 'Maximum resident|Elapsed' ../out/render-time.txt | tee -a ../out/telemetry.txt; nproc | tee -a ../out/telemetry.txt; free -m | tee -a ../out/telemetry.txt
-      - name: Local approved audio.wav + two-pass loudnorm -15.0 LUFS / TP<=-1.2 (zero music, NO TTS)
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg chromium-browser fonts-noto-core fonts-hosny-amiri time > /dev/null || sudo apt-get install -y -qq ffmpeg chromium fonts-noto-core fonts-hosny-amiri time > /dev/null
+          which chromium-browser chromium google-chrome || true; ffmpeg -version | head -1
+      - name: Render exact engine
         run: |
-          test -f "jobs/$JOB_ID/audio.wav" || { echo "audio.wav (locally generated approved voice) required; TTS in Actions is banned"; exit 1; }
+          mkdir -p out; START=$(date +%s)
+          if [ "$ENGINE" = "threejs" ]; then
+            ENTRY=$(python3 -c "import json,os;print(json.load(open(f\"jobs/{os.environ['JOB_ID']}/job.json\"))['scene_entry'])")
+            CHROME=$(which chromium-browser || which chromium || which google-chrome) /usr/bin/time -v node engine/threejs/render.mjs video out/video.mp4 --film "$ENTRY" --workers 4 --crf 18 --force 2>out/render-time.txt
+          else
+            COMP=$(python3 -c "import json,os;print(json.load(open(f\"jobs/{os.environ['JOB_ID']}/job.json\")).get('composition','Luxury'))")
+            cd remotion && npm install --no-audit --no-fund && npx remotion browser ensure && /usr/bin/time -v npx remotion render src/index.ts "$COMP" ../out/video.mp4 --codec=h264 --crf=18 --concurrency=4 2>../out/render-time.txt; cd ..
+          fi
+          { echo "job_id=$JOB_ID"; echo "engine=$ENGINE"; echo "render_seconds=$(( $(date +%s)-START ))"; grep -E 'Maximum resident|Elapsed' out/render-time.txt || true; echo "nproc=$(nproc)"; free -m; } | tee out/telemetry.txt
+      - name: Local audio two-pass loudnorm -15 LUFS TP<=-1.2 zero music
+        run: |
           VDUR=$(ffprobe -v error -show_entries format=duration -of csv=p=0 out/video.mp4)
           ADUR=$(ffprobe -v error -show_entries format=duration -of csv=p=0 "jobs/$JOB_ID/audio.wav")
           DUR=$(python3 -c "print(min($VDUR,$ADUR+1.8))")
@@ -38,23 +50,20 @@ jobs:
           ffmpeg -i out/voice_pad.wav -af loudnorm=I=-15:TP=-1.2:LRA=11:print_format=json -f null - 2> out/ln1.txt || true
           python3 - <<'PYEOF'
           import json,re
-          s=open("out/ln1.txt").read(); m=re.search(r"\{[^{}]*\"input_i\"[^{}]*\}",s,re.S)
-          d=json.loads(m.group(0)) if m else {}
-          # Calibrated 2026-12-31 run 52982715103: pre-encode -14.65 landed final -14.49; target -15.16 lands final -15.0
-          f=("loudnorm=I=-14.63:TP=-1.9:LRA=11:measured_I={input_i}:measured_TP={input_tp}:"
-             "measured_LRA={input_lra}:measured_thresh={input_thresh}:offset={target_offset}:linear=false").format(**d) if d else "loudnorm=I=-14.63:TP=-1.9:LRA=11"
+          s=open("out/ln1.txt").read(); m=re.search(r"\{[^{}]*\"input_i\"[^{}]*\}",s,re.S); d=json.loads(m.group(0)) if m else {}
+          f=("loudnorm=I=-14.63:TP=-1.9:LRA=11:measured_I={input_i}:measured_TP={input_tp}:measured_LRA={input_lra}:measured_thresh={input_thresh}:offset={target_offset}:linear=false").format(**d) if d else "loudnorm=I=-14.63:TP=-1.9:LRA=11"
           open("out/ln_filter.txt","w").write(f); print(f)
           PYEOF
           ffmpeg -y -v error -i out/video.mp4 -i out/voice_pad.wav -filter_complex "[1:a]$(cat out/ln_filter.txt)[a]" -map 0:v -map "[a]" -c:v copy -c:a aac -b:a 192k -shortest out/final.mp4
           ffmpeg -i out/final.mp4 -af loudnorm=print_format=json -f null - 2> out/loudness.txt || true
           grep -A12 '"input_i"' out/loudness.txt || tail -20 out/loudness.txt
-      - name: QA stills + probe
+      - name: QA stills probe
         run: |
           DUR=$(ffprobe -v error -show_entries format=duration -of csv=p=0 out/final.mp4)
-          for spec in "0.5 qa1" "$(python3 -c "print($DUR*0.28)") qa2" "$(python3 -c "print($DUR/2)") qa3" "$(python3 -c "print($DUR*0.72)") qa4" "$(python3 -c "print($DUR-0.5)") qa5"; do
-            set -- $spec; ffmpeg -y -v error -ss "$1" -i out/final.mp4 -frames:v 1 "out/$2.jpg"; cp "out/$2.jpg" "out/qa-$2.jpg"; done
-          ffprobe -v error -show_format -show_streams -of json out/final.mp4 > out/probe.json
-          ls -lh out/
+          for spec in "0.5 qa1" "$(python3 -c "print($DUR*0.25)") qa2" "$(python3 -c "print($DUR/2)") qa3" "$(python3 -c "print($DUR*0.75)") qa4" "$(python3 -c "print($DUR-0.5)") qa5"; do set -- $spec; ffmpeg -y -v error -ss "$1" -i out/final.mp4 -frames:v 1 "out/qa-$2.jpg"; done
+          ffprobe -v error -show_format -show_streams -of json out/final.mp4 > out/probe.json; ls -lh out/
+      - name: Anti-cheat post gate
+        run: python3 scripts/ci_quality_gate.py --mode post --job "$JOB_ID"
       - uses: actions/upload-artifact@v4
         with:
           name: render-${{ env.JOB_ID }}
