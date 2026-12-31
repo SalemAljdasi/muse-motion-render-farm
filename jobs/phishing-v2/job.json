@@ -1,1 +1,13 @@
-{"accent":"#ea580c","bg":["#6ee7b7","#064e3b"],"composition":"Phishing","duration":15,"title":"رابط يطلب كلمة مرورك؟ لا تضغط","video_only":true,"voice_text":"رابط يطلب كلمة مرورك؟ لا تضغط","zero_music":true}
+{
+ "accent": "#ea580c",
+ "bg": [
+  "#6ee7b7",
+  "#064e3b"
+ ],
+ "composition": "Phishing",
+ "duration": 15,
+ "title": "رابط يطلب كلمة مرورك؟ لا تضغط",
+ "video_only": false,
+ "zero_music": true,
+ "audio": "audio.wav (locally generated approved Soso voice, zero music)"
+}
