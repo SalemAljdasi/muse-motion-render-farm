@@ -12,7 +12,7 @@ def hx(c): return tuple(int(c[i:i+2], 16) for i in (1, 3, 5))
 bg1, bg2, acc = hx(job["bg"][0]), hx(job["bg"][1]), hx(job.get("accent", "#1ad1c5"))
 FONT = "/usr/share/fonts/truetype/noto/NotoNaskhArabic-Bold.ttf"
 def font(s): return ImageFont.truetype(FONT, s)
-def ar(t): return get_display(arabic_reshaper.reshape(t))
+def ar(t): return t  # Pillow libraqm shapes RTL; reshaper double-reverses
 def ease(x): return 1 - (1 - max(0, min(1, x))) ** 3
 
 os.makedirs(out_dir, exist_ok=True)
@@ -45,13 +45,13 @@ for f in range(frames):
               outline=acc+(255,), width=10)
     d.line([(cx-38, cy), (cx-10, cy+34), (cx+46, cy-38)], fill=(255,255,255,255), width=13, joint="curve")
     title = ar(job.get("title", ""))
-    d.text((W//2, y0+430), title, font=font(76), fill=(255,255,255,255), anchor="mm")
+    d.text((W//2, y0+430), title, font=font(76), fill=(255,255,255,255), anchor="mm", direction="rtl", language="ar")
     for i, line in enumerate(lines):  # word-synced reveal, one line per segment
         seg = dur / max(1, len(lines)); lt = t - i*seg
         if lt < 0: continue
         a = int(255 * ease(lt / 0.5)); yy = y0 + 580 + i*130 + int((1-ease(lt/0.5))*40)
         d.ellipse([x0+cw-120, yy-16, x0+cw-88, yy+16], fill=acc+(a,))
-        d.text((x0+cw-150, yy), ar(line), font=font(58), fill=(255,255,255,a), anchor="rm")
+        d.text((x0+cw-150, yy), ar(line), font=font(58), fill=(255,255,255,a), anchor="rm", direction="rtl", language="ar")
     d.rounded_rectangle([140, H-170, W-140, H-150], 10, fill=(255,255,255,40))
     d.rounded_rectangle([140, H-170, 140 + (W-280)*t/dur, H-150], 10, fill=acc+(255,))
     proc.stdin.write(img.tobytes())
