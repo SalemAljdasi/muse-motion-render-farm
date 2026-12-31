@@ -47,7 +47,7 @@ jobs:
           open("out/ln_filter.txt","w").write(f); print(f)
           PY
           ffmpeg -y -v error -i out/video.mp4 -i out/voice_pad.wav -filter_complex "[1:a]$(cat out/ln_filter.txt)[a]" -map 0:v -map "[a]" -c:v copy -c:a aac -b:a 192k -shortest out/final.mp4
-          ffmpeg -y -v error -i out/final.mp4 -af "loudnorm=I=-15:TP=-1.5:LRA=11" -c:v copy -c:a aac -b:a 192k out/final2.mp4 && mv out/final2.mp4 out/final.mp4
+          ffmpeg -y -v error -i out/final.mp4 -af "loudnorm=I=-14.5:TP=-1.5:LRA=11" -c:v copy -c:a aac -b:a 192k out/final2.mp4 && mv out/final2.mp4 out/final.mp4
           ffmpeg -i out/final.mp4 -af loudnorm=print_format=json -f null - 2> out/loudness.txt || true
           grep -A12 '"input_i"' out/loudness.txt || tail -20 out/loudness.txt
       - name: QA stills + probe
