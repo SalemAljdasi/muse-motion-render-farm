@@ -20,7 +20,7 @@ jobs:
             JOB_ID=$(git diff --name-only HEAD^ HEAD -- 'jobs/*/job.json' | head -1 | cut -d/ -f2)
             test -n "$JOB_ID" || { echo "No modified jobs/<job_id>/job.json detected"; exit 1; }
           else JOB_ID="${{ inputs.job_id }}"; fi
-          echo "JOB_ID=$JOB_ID" >> "$GITHUB_ENV"; echo "job_id=$JOB_ID"
+          export JOB_ID; echo "JOB_ID=$JOB_ID" >> "$GITHUB_ENV"; echo "job_id=$JOB_ID"
           python3 -c "import json,os; c=json.load(open(f\"jobs/{os.environ['JOB_ID']}/job.json\")); print('ENGINE='+c.get('engine',''))" >> "$GITHUB_ENV"
       - name: Anti-cheat pre gate
         run: python3 scripts/ci_quality_gate.py --mode pre --job "$JOB_ID"
