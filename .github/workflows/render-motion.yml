@@ -23,7 +23,7 @@ jobs:
           pip install -q pillow arabic-reshaper python-bidi edge-tts
           fc-list | grep -i naskh | head -3 || true
       - uses: actions/setup-node@v4
-        with: {node-version: "20", cache: "npm", cache-dependency-path: remotion/package.json}
+        with: {node-version: "20.18.0", cache: "npm", cache-dependency-path: remotion/package.json}
       - name: Render Remotion luxury 3D glass living icons 1080x1920@30
         run: |
           mkdir -p out
@@ -49,14 +49,13 @@ jobs:
           open("out/ln_filter.txt","w").write(f); print(f)
           PY
           ffmpeg -y -v error -i out/video.mp4 -i out/voice_pad.wav -filter_complex "[1:a]$(cat out/ln_filter.txt)[a]" -map 0:v -map "[a]" -c:v copy -c:a aac -b:a 192k -shortest out/final.mp4
-          ffmpeg -y -v error -i out/final.mp4 -af "loudnorm=I=-14.5:TP=-1.5:LRA=11" -c:v copy -c:a aac -b:a 192k out/final2.mp4 && mv out/final2.mp4 out/final.mp4
-          ffmpeg -i out/final.mp4 -af loudnorm=print_format=json -f null - 2> out/loudness.txt || true
+                    ffmpeg -i out/final.mp4 -af loudnorm=print_format=json -f null - 2> out/loudness.txt || true
           grep -A12 '"input_i"' out/loudness.txt || tail -20 out/loudness.txt
       - name: QA stills + probe
         run: |
           DUR=$(ffprobe -v error -show_entries format=duration -of csv=p=0 out/final.mp4)
-          for spec in "0.5 hook" "$(python3 -c "print($DUR/2)") middle" "$(python3 -c "print($DUR-0.5)") end"; do
-            set -- $spec; ffmpeg -y -v error -ss "$1" -i out/final.mp4 -frames:v 1 "out/qa-$2.jpg"; done
+          for spec in "0.5 qa1" "$(python3 -c "print($DUR*0.28)") qa2" "$(python3 -c "print($DUR/2)") qa3" "$(python3 -c "print($DUR*0.72)") qa4" "$(python3 -c "print($DUR-0.5)") qa5"; do
+            set -- $spec; ffmpeg -y -v error -ss "$1" -i out/final.mp4 -frames:v 1 "out/$2.jpg"; cp "out/$2.jpg" "out/qa-$2.jpg"; done
           ffprobe -v error -show_format -show_streams -of json out/final.mp4 > out/probe.json
           ls -lh out/
       - uses: actions/upload-artifact@v4
