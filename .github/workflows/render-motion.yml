@@ -39,13 +39,13 @@ jobs:
           edge-tts --voice "$(cat out/voice_name.txt)" --file out/voice.txt --write-media out/voice.mp3
           DUR=$(ffprobe -v error -show_entries format=duration -of csv=p=0 out/video.mp4)
           ffmpeg -y -v error -i out/voice.mp3 -af "apad,atrim=0:$DUR" out/voice_pad.wav
-          ffmpeg -i out/voice_pad.wav -af loudnorm=I=-15:TP=-1.2:LRA=11:print_format=json -f null - 2> out/ln1.txt || true
+          ffmpeg -i out/voice_pad.wav -af loudnorm=I=-15:TP=-1.9:LRA=11:print_format=json -f null - 2> out/ln1.txt || true
           python3 - <<'PY'
           import json,re
           s=open("out/ln1.txt").read(); m=re.search(r"\{[^{}]*\"input_i\"[^{}]*\}",s,re.S)
           d=json.loads(m.group(0)) if m else {}
-          f=("loudnorm=I=-15:TP=-1.2:LRA=11:measured_I={input_i}:measured_TP={input_tp}:"
-             "measured_LRA={input_lra}:measured_thresh={input_thresh}:offset={target_offset}:linear=false").format(**d) if d else "loudnorm=I=-15:TP=-1.2:LRA=11"
+          f=("loudnorm=I=-15:TP=-1.9:LRA=11:measured_I={input_i}:measured_TP={input_tp}:"
+             "measured_LRA={input_lra}:measured_thresh={input_thresh}:offset={target_offset}:linear=false").format(**d) if d else "loudnorm=I=-15:TP=-1.9:LRA=11"
           open("out/ln_filter.txt","w").write(f); print(f)
           PY
           ffmpeg -y -v error -i out/video.mp4 -i out/voice_pad.wav -filter_complex "[1:a]$(cat out/ln_filter.txt)[a]" -map 0:v -map "[a]" -c:v copy -c:a aac -b:a 192k -shortest out/final.mp4
