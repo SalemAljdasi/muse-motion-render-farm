@@ -27,7 +27,7 @@ jobs:
       - name: Render Remotion luxury 3D glass living icons 1080x1920@30
         run: |
           mkdir -p out
-          cd remotion && npm install --no-audit --no-fund && npx remotion browser ensure && npx remotion render src/index.ts Luxury ../out/video.mp4 --codec=h264 --crf=16 --concurrency=4
+          cd remotion && npm install --no-audit --no-fund && npx remotion browser ensure && COMP=$(python3 -c "import json,os;print(json.load(open(f'../jobs/{os.environ[chr(74)+chr(79)+chr(66)+chr(95)+chr(73)+chr(68)]}/job.json')).get('composition','Luxury'))"); echo composition=$COMP; npx remotion render src/index.ts $COMP ../out/video.mp4 --codec=h264 --crf=16 --concurrency=4
       - name: Voice + two-pass loudnorm -15.0 LUFS / TP<=-1.2 (zero music)
         run: |
           python3 - <<'PY'
