@@ -28,14 +28,14 @@ jobs:
         with: {node-version: "20.18.0", cache: "npm", cache-dependency-path: remotion/package.json}
       - name: Install ffmpeg Chromium Arabic fonts (NO TTS)
         run: |
-          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg chromium-browser fonts-noto-core fonts-hosny-amiri time > /dev/null || sudo apt-get install -y -qq ffmpeg chromium fonts-noto-core fonts-hosny-amiri time > /dev/null
-          which chromium-browser chromium google-chrome || true; ffmpeg -version | head -1
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-noto-core fonts-hosny-amiri time > /dev/null
+          which google-chrome google-chrome-stable chromium chromium-browser || true; ffmpeg -version | head -1
       - name: Render exact engine
         run: |
           mkdir -p out; START=$(date +%s)
           if [ "$ENGINE" = "threejs" ]; then
             ENTRY=$(python3 -c "import json,os;print(json.load(open(f\"jobs/{os.environ['JOB_ID']}/job.json\"))['scene_entry'])")
-            CHROME=$(which chromium-browser || which chromium || which google-chrome) /usr/bin/time -v node engine/threejs/render.mjs video out/video.mp4 --film "$ENTRY" --workers 4 --crf 18 --force 2>out/render-time.txt
+            CHROME=$(which google-chrome || which google-chrome-stable || which chromium || which chromium-browser) /usr/bin/time -v node engine/threejs/render.mjs video out/video.mp4 --film "$ENTRY" --workers 2 --crf 18 --force 2>out/render-time.txt
           else
             COMP=$(python3 -c "import json,os;print(json.load(open(f\"jobs/{os.environ['JOB_ID']}/job.json\")).get('composition','Luxury'))")
             cd remotion && npm install --no-audit --no-fund && npx remotion browser ensure && /usr/bin/time -v npx remotion render src/index.ts "$COMP" ../out/video.mp4 --codec=h264 --crf=18 --concurrency=4 2>../out/render-time.txt; cd ..
