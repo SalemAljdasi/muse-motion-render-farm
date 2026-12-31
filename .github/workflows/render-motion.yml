@@ -2,7 +2,7 @@ name: render-motion
 on:
   workflow_dispatch:
     inputs:
-      job_id: {description: "Job folder under jobs/", required: true, default: "smoke-test"}
+      job_id: {description: "Job folder under jobs/", required: true, default: "luxury-proof"}
   push:
     paths: ["jobs/*/job.json"]
 jobs:
@@ -14,7 +14,7 @@ jobs:
       - name: Runner specs
         run: |
           nproc; free -h; df -h .
-          echo "JOB_ID=${{ inputs.job_id || 'smoke-test' }}" >> "$GITHUB_ENV"
+          echo "JOB_ID=${{ inputs.job_id || 'luxury-proof' }}" >> "$GITHUB_ENV"
       - uses: actions/setup-python@v5
         with: {python-version: "3.12"}
       - name: Install deps (ffmpeg, Arabic fonts, PIL, edge-tts)
@@ -22,10 +22,12 @@ jobs:
           sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-noto-core > /dev/null
           pip install -q pillow arabic-reshaper python-bidi edge-tts
           fc-list | grep -i naskh | head -3 || true
-      - name: Render living motion 1080x1920@30
+      - uses: actions/setup-node@v4
+        with: {node-version: "20", cache: "npm", cache-dependency-path: remotion/package.json}
+      - name: Render Remotion luxury 3D glass living icons 1080x1920@30
         run: |
           mkdir -p out
-          python3 render/render_job.py "jobs/$JOB_ID" out
+          cd remotion && npm install --no-audit --no-fund && npx remotion browser ensure && npx remotion render src/index.ts Luxury ../out/video.mp4 --codec=h264 --crf=16 --concurrency=4
       - name: Voice + two-pass loudnorm -15.0 LUFS / TP<=-1.2 (zero music)
         run: |
           python3 - <<'PY'
