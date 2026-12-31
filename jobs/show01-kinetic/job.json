@@ -1,0 +1,13 @@
+{
+ "composition": "Show01",
+ "duration": 12.81,
+ "fps": 30,
+ "width": 1080,
+ "height": 1920,
+ "zero_music": true,
+ "target_lufs": -15.0,
+ "target_tp": -1.2,
+ "title": "01_kinetic_3d_privacy",
+ "skill": "salem-3d-kinetic-master",
+ "word_timestamps": 20
+}

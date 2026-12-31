@@ -1,0 +1,13 @@
+{
+ "composition": "Show04",
+ "duration": 13.8,
+ "fps": 30,
+ "width": 1080,
+ "height": 1920,
+ "zero_music": true,
+ "target_lufs": -15.0,
+ "target_tp": -1.2,
+ "title": "04_islamic_cinema",
+ "skill": "skill-islamic",
+ "word_timestamps": 17
+}
