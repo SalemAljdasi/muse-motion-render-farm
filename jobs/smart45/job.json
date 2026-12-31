@@ -1,0 +1,12 @@
+{
+ "composition": "Smart45",
+ "duration": 50,
+ "fps": 30,
+ "width": 1080,
+ "height": 1920,
+ "zero_music": true,
+ "target_lufs": -15.0,
+ "target_tp": -1.2,
+ "title": "كيف يُخدَع الأذكياء في 45 ثانية",
+ "audio": "audio.wav locally generated Leda"
+}

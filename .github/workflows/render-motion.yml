@@ -27,7 +27,7 @@ jobs:
       - name: Render Remotion luxury 3D glass living icons 1080x1920@30
         run: |
           mkdir -p out
-          cd remotion && npm install --no-audit --no-fund && npx remotion browser ensure && COMP=$(python3 -c "import json,os;print(json.load(open(f'../jobs/{os.environ[chr(74)+chr(79)+chr(66)+chr(95)+chr(73)+chr(68)]}/job.json')).get('composition','Luxury'))"); echo composition=$COMP; npx remotion render src/index.ts $COMP ../out/video.mp4 --codec=h264 --crf=16 --concurrency=4
+          cd remotion && npm install --no-audit --no-fund && npx remotion browser ensure && COMP=$(python3 -c "import json,os;print(json.load(open(f'../jobs/{os.environ[chr(74)+chr(79)+chr(66)+chr(95)+chr(73)+chr(68)]}/job.json')).get('composition','Luxury'))"); echo composition=$COMP; START=$(date +%s); /usr/bin/time -v npx remotion render src/index.ts $COMP ../out/video.mp4 --codec=h264 --crf=18 --concurrency=4 2>../out/render-time.txt; echo render_seconds=$(( $(date +%s)-START )) | tee ../out/telemetry.txt; grep -E 'Maximum resident|Elapsed' ../out/render-time.txt | tee -a ../out/telemetry.txt; nproc | tee -a ../out/telemetry.txt; free -m | tee -a ../out/telemetry.txt
       - name: Local approved audio.wav + two-pass loudnorm -15.0 LUFS / TP<=-1.2 (zero music, NO TTS)
         run: |
           test -f "jobs/$JOB_ID/audio.wav" || { echo "audio.wav (locally generated approved voice) required; TTS in Actions is banned"; exit 1; }
@@ -46,8 +46,11 @@ jobs:
           open("out/ln_filter.txt","w").write(f); print(f)
           PYEOF
           ffmpeg -y -v error -i out/video.mp4 -i out/voice_pad.wav -filter_complex "[1:a]$(cat out/ln_filter.txt)[a]" -map 0:v -map "[a]" -c:v copy -c:a aac -b:a 192k -shortest out/final.mp4
-          ffmpeg -i out/final.mp4 -af loudnorm=print_format=json -f null - 2> out/loudness.txt || true
-          grep -A12 '"input_i"' out/loudness.txt || tail -20 out/loudness.txt
+          ffmpeg -i out/final.mp4 -af loudnorm=print_format=json -f null - 2> out/loudness.txt
+            out/telemetry.txt || true
+          grep -A12 '"input_i"' out/loudness.txt
+            out/telemetry.txt || tail -20 out/loudness.txt
+            out/telemetry.txt
       - name: QA stills + probe
         run: |
           DUR=$(ffprobe -v error -show_entries format=duration -of csv=p=0 out/final.mp4)
@@ -63,4 +66,5 @@ jobs:
             out/qa-*.jpg
             out/probe.json
             out/loudness.txt
+            out/telemetry.txt
           retention-days: 14
