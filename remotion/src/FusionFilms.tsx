@@ -225,10 +225,10 @@ export const Hybrid3dStickman03: React.FC = () => {
       <div style={{position: 'absolute', top: 470, left: 70, right: 70, display: 'flex', justifyContent: 'space-between', direction: 'ltr'}}>
         {[0, 1, 2].map((i) => <Prop3D key={i} t={t} kind={i} active={i === activeProp || progress > i} />)}
       </div>
-      <div style={{position: 'absolute', top: 850, left: 0, right: 0, display: 'flex', justifyContent: 'center', gap: 120, direction: 'rtl', fontSize: 40, fontWeight: 800, color: '#DFF7F3'}}>
+      <div style={{position: 'absolute', top: 850, left: 0, right: 0, display: 'flex', justifyContent: 'center', gap: 120, direction: 'ltr', fontSize: 40, fontWeight: 800, color: '#DFF7F3'}}>
         {['كلمة واحدة', 'رابط مزيف', 'جهاز غريب'].map((s, i) => <span key={s} style={{opacity: i === activeProp ? 1 : 0.45, color: i === activeProp ? '#1AD1C5' : '#DFF7F3'}}>{s}</span>)}
       </div>
-      {showStick && <div style={{position: 'absolute', left: -190, bottom: -330, width: 1080, height: 1920, transform: 'scale(0.52)', transformOrigin: 'bottom left', opacity: ss(t, 24.5, 25.2) * (1 - ss(t, 37.8, 38.5))}}>
+      {showStick && <div style={{position: 'absolute', left: -60, bottom: 300, width: 1080, height: 1920, transform: 'scale(0.38)', transformOrigin: 'bottom left', opacity: ss(t, 24.5, 25.2) * (1 - ss(t, 37.8, 38.5))}}>
         <StickmanPro progress={progress} hideCounter />
       </div>}
       <div style={{position: 'absolute', top: 1010, right: 90, textAlign: 'center', zIndex: 8}}>
