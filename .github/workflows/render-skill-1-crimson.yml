@@ -40,7 +40,7 @@ jobs:
           sha256sum engines/skill-1-crimson-glow-3d-ui/sample-project/storyboard.json engines/skill-1-crimson-glow-3d-ui/templates/index.html engines/skill-1-crimson-glow-3d-ui/templates/motion-engine.js
           echo REAL_ENGINE=engines/skill-1-crimson-glow-3d-ui/templates/motion-engine.js
           echo SAMPLE_STORYBOARD_EXACT=1
-          python3 engines/skill-1-crimson-glow-3d-ui/scripts/qa_verify.py --static engines/skill-1-crimson-glow-3d-ui/sample-project/storyboard.json
+          (cd engines/skill-1-crimson-glow-3d-ui && python3 scripts/qa_verify.py --static sample-project/storyboard.json)
       - name: Render shard frames with original template
         env:
           SHARD: ${{ matrix.shard }}
@@ -98,7 +98,7 @@ jobs:
           ffmpeg -y -v error -f concat -safe 0 -i out/list.txt -c:v copy out/silent.mp4
           bash engines/skill-1-crimson-glow-3d-ui/scripts/master_audio.sh engines/skill-1-crimson-glow-3d-ui/sample-project/storyboard.json out/master_audio_skill_default.wav
           ffmpeg -y -v error -i out/silent.mp4 -i out/master_audio_skill_default.wav -filter_complex "[1:a]loudnorm=I=-15:TP=-1.2:LRA=11,apad[a]" -map 0:v -map "[a]" -c:v copy -c:a aac -b:a 320k -ar 48000 -t 8 -movflags +faststart out/skill-1-crimson-proof.mp4
-          python3 engines/skill-1-crimson-glow-3d-ui/scripts/qa_verify.py --video out/skill-1-crimson-proof.mp4 engines/skill-1-crimson-glow-3d-ui/sample-project/storyboard.json | tee out/qa-report.txt
+          (cd engines/skill-1-crimson-glow-3d-ui && python3 scripts/qa_verify.py --video "$GITHUB_WORKSPACE/out/skill-1-crimson-proof.mp4" sample-project/storyboard.json) | tee out/qa-report.txt
           ffmpeg -hide_banner -i out/skill-1-crimson-proof.mp4 -af ebur128=peak=true:framelog=quiet -f null - 2>&1 | tail -20 | tee out/audio-report.txt
           ffprobe -v error -show_entries stream=width,height,r_frame_rate,codec_name,nb_frames -show_entries format=duration,size -of default=nw=1 out/skill-1-crimson-proof.mp4 | tee out/probe.txt
           for t in 0.5 2.0 3.6 4.6 6.0 7.4; do ffmpeg -y -v error -ss $t -i out/skill-1-crimson-proof.mp4 -frames:v 1 out/stills/$t.jpg; done
