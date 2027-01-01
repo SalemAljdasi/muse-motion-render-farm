@@ -512,7 +512,10 @@ html, body {
 
 .carousel-track {
   display: flex;
-  flex-direction: row-reverse;
+  /* RTL fix 2027-01-02: dir=rtl already lays row right-to-left;
+     row-reverse double-reversed it, so steps 2-3 sat off-screen right
+     while the engine translated +856px/step. Keep plain row. */
+  flex-direction: row;
   gap: 36px;
   will-change: transform;
 }

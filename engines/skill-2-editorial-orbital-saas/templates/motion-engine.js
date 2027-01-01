@@ -323,7 +323,10 @@
           const count = s.dots.length;
           const segment = dur / count;
           const idx = Math.min(count - 1, Math.floor(local / segment));
-          const slideOffset = idx * 856;
+          // Card 820 + gap 36 = 856 stride; -58 centres the 820 card
+          // in the 936 viewport ((936-820)/2). RTL row + positive
+          // translate reveals step 2, then 3, from the left.
+          const slideOffset = idx * 856 - 58;
           s.track.style.transform = `translate3d(${slideOffset}px, 0, 0)`;
           s.track.style.transition = 'transform 0.54s cubic-bezier(0.22, 1, 0.36, 1)';
           s.dots.forEach((d, di) => d.classList.toggle('active', di === idx));
