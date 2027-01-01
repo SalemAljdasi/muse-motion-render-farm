@@ -187,8 +187,8 @@ export const BallMorph: React.FC = () => {
 
   const pop = (at: number) =>
     spring({frame: frame - at * fps, fps, config: {damping: 11, stiffness: 160, mass: 0.7}});
-  const word = (text: string, at: number, style: React.CSSProperties) => {
-    const s = t < at ? 0 : pop(at);
+  const word = (text: string, at: number, style: React.CSSProperties, until = 99) => {
+    const s = t < at ? 0 : pop(at) * (1 - seg(t, until, until + 0.35));
     return (
       <div
         style={{
@@ -395,17 +395,17 @@ export const BallMorph: React.FC = () => {
           )}
         </div>
 
-        {word('لا تنظر', 0.7, {top: 430, right: 110, fontSize: 96})}
-        {word('إلى النقطة', 1.25, {top: 560, right: 110, fontSize: 96, color: '#ff2e4d'})}
-        {word('انظر ماذا تفعل', 4.9, {top: 360, right: 110, fontSize: 84})}
-        {word('تتحرك…', 8.1, {top: 330, right: 110, fontSize: 92})}
-        {word('تتغيّر…', 10.6, {top: 330, right: 110, fontSize: 92})}
-        {word('وتقود عينك', 13.6, {top: 420, right: 110, fontSize: 92})}
+        {word('لا تنظر', 0.7, {top: 430, right: 110, fontSize: 96}, 4.4)}
+        {word('إلى النقطة', 1.25, {top: 560, right: 110, fontSize: 96, color: '#ff2e4d'}, 4.4)}
+        {word('انظر ماذا تفعل', 4.9, {top: 360, right: 110, fontSize: 84}, 7.7)}
+        {word('تتحرك…', 8.1, {top: 330, right: 110, fontSize: 92}, 10.3)}
+        {word('تتغيّر…', 10.6, {top: 330, right: 110, fontSize: 92}, 13.3)}
+        {word('وتقود عينك', 13.6, {top: 420, right: 110, fontSize: 92}, 15.8)}
         {t > 15.9 &&
           word('هذه هي الحركة', 16.1, {
             top: 1010,
-            right: 190,
-            fontSize: 104,
+            right: 150,
+            fontSize: 88,
             opacity: undefined,
           })}
       </div>
