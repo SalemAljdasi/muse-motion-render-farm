@@ -12,6 +12,6 @@ return <AbsoluteFill dir="rtl" style={{background:`linear-gradient(180deg,#0a142
 <div style={{position:'absolute',top:760,left:80,right:80,textAlign:'center',fontSize:92,lineHeight:1.65,fontWeight:700}}>
 {line.map((w,i)=><span key={i} style={{opacity:t>=w.start?1:.16,color:t>=w.start&&t<w.end+0.35?'#ffd97a':'#f7efdd',textShadow:t>=w.start&&t<w.end+0.35?'0 0 34px #d9a441':'none'}}>{w.word} </span>)}
 </div>
-<div style={{position:'absolute',bottom:330,left:0,right:0,textAlign:'center',fontSize:40,color:'#d9a441'}}>{li===0?'الفاتحة':'الشرح 94 : '+li}</div>
+<div style={{position:'absolute',bottom:330,left:0,right:0,textAlign:'center',fontSize:40,color:'#d9a441'}}>{li===0?'البسملة':'الشرح 94 : '+li}</div>
 <div dir="ltr" style={{position:'absolute',bottom:90,left:0,right:0,textAlign:'center',fontSize:34,opacity:.85}}>@mishkat.aldhikr</div>
 </AbsoluteFill>};
