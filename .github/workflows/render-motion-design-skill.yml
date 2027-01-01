@@ -1,0 +1,91 @@
+name: render-motion-design-skill
+# Test @motion-design-skill alone: exact starter film from zip39, original engine.
+# 15 parallel shards x 1s = 15s, never a single sequential render.
+on:
+  workflow_dispatch:
+jobs:
+  shard:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: "22"}
+      - name: Install ffmpeg and Chrome
+        run: |
+          command -v ffmpeg >/dev/null || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null)
+          if ! command -v google-chrome-stable >/dev/null && ! command -v google-chrome >/dev/null; then wget -q https://dl.google.com/linux/direct/google-chrome-stable_current_amd64.deb -O /tmp/chrome.deb; sudo apt-get update -qq; sudo apt-get install -y -qq /tmp/chrome.deb >/dev/null; fi
+          google-chrome-stable --version || google-chrome --version; ffmpeg -version | head -1; node --version; nproc; free -m | head -2
+      - name: Secret scan and exact starter proof
+        if: matrix.shard == 0
+        run: |
+          python3 - <<'PY'
+          import os,re,sys,hashlib
+          pats=[r'gh[pousr]_[A-Za-z0-9_]{20,}',r'sk-[A-Za-z0-9]{20,}',r'AKIA[0-9A-Z]{16}',r'-----BEGIN [A-Z ]*PRIVATE KEY-----']
+          hits=0
+          for dp,_,fn in os.walk('engines/motion-design-skill'):
+           for f in fn:
+            p=os.path.join(dp,f)
+            try:s=open(p,encoding='utf-8').read()
+            except:continue
+            hits+=any(re.search(x,s) for x in pats)
+          print(f'SECRET_SCAN_HITS={hits}');sys.exit(1 if hits else 0)
+          PY
+          sha256sum engines/motion-design-skill/starter/src/film.js engines/motion-design-skill/engine/render.mjs
+          echo REAL_ENGINE=engines/motion-design-skill/engine/render.mjs
+      - name: Chrome wrapper
+        run: |
+          REAL_CHROME="$(command -v google-chrome-stable || command -v google-chrome)"
+          mkdir -p "$RUNNER_TEMP/mds"
+          printf '#!/bin/sh\nexec %s --no-sandbox --disable-dev-shm-usage --use-angle=swiftshader "$@"\n' "$REAL_CHROME" > "$RUNNER_TEMP/mds/chrome-wrapper.sh"
+          chmod +x "$RUNNER_TEMP/mds/chrome-wrapper.sh"
+          echo "CHROME=$RUNNER_TEMP/mds/chrome-wrapper.sh" >> "$GITHUB_ENV"
+      - name: Scaffold exact starter and render shard
+        run: |
+          node engines/motion-design-skill/scripts/new.mjs "$RUNNER_TEMP/mds/proof"
+          cmp engines/motion-design-skill/starter/src/film.js "$RUNNER_TEMP/mds/proof/src/film.js" && echo STARTER_FILM_EXACT=1
+          mkdir -p out; START=$(date +%s); cd "$RUNNER_TEMP/mds/proof"
+          node engine/render.mjs video "$GITHUB_WORKSPACE/out/shard.mp4" --from ${{ matrix.shard }} --to $(( ${{ matrix.shard }} + 1 )) --scale 1 --workers 3 --crf 18 --force
+          echo "shard=${{ matrix.shard }} render_seconds=$(( $(date +%s)-START ))" | tee "$GITHUB_WORKSPACE/out/shard-seconds.txt"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: mds-shard-${{ matrix.shard }}
+          path: |
+            out/shard.mp4
+            out/shard-seconds.txt
+          retention-days: 7
+  merge:
+    needs: shard
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install ffmpeg
+        run: command -v ffmpeg >/dev/null || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null)
+      - uses: actions/download-artifact@v4
+        with: {pattern: mds-shard-*, path: shards}
+      - name: Merge with real SFX, zero music, loudnorm
+        run: |
+          mkdir -p out/stills
+          for i in $(seq 0 14); do echo "file '$PWD/shards/mds-shard-$i/shard.mp4'"; done > out/list.txt
+          cat shards/mds-shard-*/shard-seconds.txt | tee out/shard-seconds-all.txt
+          ffmpeg -y -v error -f concat -safe 0 -i out/list.txt -c:v copy out/silent.mp4
+          ffmpeg -y -v error -i out/silent.mp4 -i assets/sfx/whoosh_soft_air_01.wav -i assets/sfx/ui-pop-sticker-02.wav -i assets/sfx/Key_Lock_Door_01.wav -filter_complex "[1:a]adelay=3000|3000,volume=0.5[a1];[2:a]adelay=7900|7900,volume=0.7[a2];[3:a]adelay=13000|13000,volume=0.6[a3];[a1][a2][a3]amix=inputs=3:duration=longest,loudnorm=I=-15:TP=-1.2:LRA=11,apad[a]" -map 0:v -map "[a]" -c:v copy -c:a aac -b:a 320k -ar 48000 -t 15 -movflags +faststart out/motion-design-skill-proof.mp4
+          ffmpeg -hide_banner -i out/motion-design-skill-proof.mp4 -af ebur128=peak=true:framelog=quiet -f null - 2>&1 | tail -20 | tee out/audio-report.txt
+          ffprobe -v error -show_entries stream=width,height,r_frame_rate,codec_name,nb_frames -show_entries format=duration,size -of default=nw=1 out/motion-design-skill-proof.mp4 | tee out/probe.txt
+          for t in 1.5 5.8 8.2 12.5; do ffmpeg -y -v error -ss $t -i out/motion-design-skill-proof.mp4 -frames:v 1 out/stills/$t.jpg; done
+          ls -lh out out/stills
+      - uses: actions/upload-artifact@v4
+        with:
+          name: motion-design-skill-proof
+          path: |
+            out/motion-design-skill-proof.mp4
+            out/stills/*.jpg
+            out/probe.txt
+            out/audio-report.txt
+            out/shard-seconds-all.txt
+          retention-days: 14
