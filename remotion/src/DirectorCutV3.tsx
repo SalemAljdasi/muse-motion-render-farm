@@ -95,7 +95,7 @@ function geoJsonToPath(geo: any, width: number, height: number): string {
       }
   const sx = width / (maxX - minX);
   const sy = height / (maxY - minY);
-  const s = Math.min(sx, sy);
+  const s = Math.min(sx, sy) * 0.9;
   const ox = (width - (maxX - minX) * s) / 2;
   const oy = (height - (maxY - minY) * s) / 2;
   let d = '';
@@ -157,8 +157,8 @@ export const DirectorCutV3: React.FC = () => {
       : ai === 2
         ? 'linear-gradient(180deg,#171208,#241A0E)'
         : `radial-gradient(920px 720px at 50% 30%, #1E232E, ${OBSIDIAN} 72%)`;
-  const stepsDone = t < 25.0 ? 0 : t < 25.8 ? 1 : t < 28.4 ? 2 : 3;
-  const counterAge = t - [24.5, 25.0, 25.8, 28.4][stepsDone];
+  const stepsDone = t < 24.9 ? 0 : t < 25.6 ? 1 : t < 28.4 ? 2 : 3;
+  const counterAge = t - [24.5, 24.9, 25.6, 28.4][stepsDone];
 
   return (
     <AbsoluteFill
