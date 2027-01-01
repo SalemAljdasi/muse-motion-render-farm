@@ -1,0 +1,14 @@
+[
+ {"t":0.67,"file":"assets/sfx/ui-pop-sticker-02.wav","db":-19,"at":"hit","len":0.12,"why":"name arrives"},
+ {"t":1.99,"file":"assets/sfx/whoosh_soft_air_01.wav","db":-19,"at":"peak","len":0.7,"fade":0.2,"why":"gold line draws"},
+ {"t":6.73,"file":"assets/sfx/notification-02-chime-notification.wav","db":-21,"at":"hit","len":0.32,"why":"honor"},
+ {"t":7.42,"file":"assets/sfx/whoosh-fast-thin-03.wav","db":-15,"at":"peak","len":0.15,"why":"zip transition"},
+ {"t":7.7,"file":"assets/sfx/ui_click_mechanical_soft_01.wav","db":-19,"at":"hit","len":0.22,"fade":0.08,"why":"service 1"},
+ {"t":9.91,"file":"assets/sfx/ui_click_mechanical_soft_01.wav","db":-19,"at":"hit","len":0.22,"fade":0.08,"why":"service 2"},
+ {"t":12.07,"file":"assets/sfx/ui_click_mechanical_soft_01.wav","db":-18,"at":"hit","len":0.25,"fade":0.08,"why":"service 3"},
+ {"t":14.95,"file":"assets/sfx/ui_click_mechanical_soft_01.wav","db":-18,"at":"hit","len":0.28,"fade":0.08,"why":"service 4"},
+ {"t":16.58,"file":"assets/sfx/whoosh-fast-thin-03.wav","db":-14,"at":"peak","len":0.15,"why":"diagonal slice"},
+ {"t":17.05,"file":"assets/sfx/Key_Lock_Door_01.wav","db":-21,"at":"hit","len":0.7,"fade":0.3,"why":"identity glass locks"},
+ {"t":18.65,"file":"assets/sfx/ui-pop-sticker-02.wav","db":-19,"at":"hit","len":0.12,"why":"selection handles"},
+ {"t":20.71,"file":"assets/sfx/notification-02-chime-notification.wav","db":-20,"at":"hit","len":0.35,"why":"lasting impact"}
+]

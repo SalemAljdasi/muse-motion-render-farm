@@ -1,0 +1,155 @@
+name: render-salem-cv-olm
+# One Light Motion © 2026 majdhkeem — installed with the owner's full permission
+# for Salem's personal use. LICENSE.txt and NOTICE.md are preserved untouched
+# inside engines/one-light-motion/. This workflow renders the EXACT unmodified
+# starter film; it does not redesign or rewrite starter/src/film.js.
+# PERMANENT: always 18-20 parallel shards, never a single sequential job.
+# Salem CV film: 19 shards x 1.2s = 36 exact frames each, real engine/render.mjs, no Remotion stand-in.
+on:
+  workflow_dispatch:
+
+jobs:
+  shard:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Install ffmpeg and Chrome (only what is missing)
+        run: |
+          if ! command -v ffmpeg >/dev/null; then
+            sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg > /dev/null
+          fi
+          if ! command -v google-chrome-stable >/dev/null && ! command -v google-chrome >/dev/null; then
+            wget -q https://dl.google.com/linux/direct/google-chrome-stable_current_amd64.deb -O /tmp/chrome.deb
+            sudo apt-get update -qq && sudo apt-get install -y -qq /tmp/chrome.deb > /dev/null
+          fi
+          google-chrome-stable --version || google-chrome --version
+          ffmpeg -version | head -1; node --version; nproc; free -m | head -2
+      - name: Secret scan (must be zero)
+        if: matrix.shard == 0
+        run: |
+          python3 - <<'PY'
+          import os, re, sys
+          pats = [r'gh[pousr]_[A-Za-z0-9_]{20,}', r'sk-[A-Za-z0-9]{20,}',
+                  r'AKIA[0-9A-Z]{16}', r'-----BEGIN [A-Z ]*PRIVATE KEY-----',
+                  r'(?i)(api[_-]?key|access[_-]?token|password)\s*[:=]\s*["\'][^"\']{8,}']
+          hits = 0
+          for base in ('engines/one-light-motion', '.github/workflows/render-one-light-motion.yml'):
+              files = [base] if os.path.isfile(base) else [
+                  os.path.join(dp, f) for dp, _, fn in os.walk(base) for f in fn]
+              for p in files:
+                  try:
+                      s = open(p, encoding='utf-8').read()
+                  except Exception:
+                      continue
+                  for pat in pats:
+                      if re.search(pat, s):
+                          print('SECRET_HIT', p); hits += 1
+          print(f'SECRET_SCAN_HITS={hits}')
+          sys.exit(1 if hits else 0)
+          PY
+      - name: Chrome headless wrapper (only CI adaptation, skill code untouched)
+        run: |
+          REAL_CHROME="$(command -v google-chrome-stable || command -v google-chrome)"
+          mkdir -p "$RUNNER_TEMP/olm"
+          printf '#!/bin/sh\nexec %s --no-sandbox --disable-dev-shm-usage --use-angle=swiftshader "$@"\n' "$REAL_CHROME" > "$RUNNER_TEMP/olm/chrome-wrapper.sh"
+          chmod +x "$RUNNER_TEMP/olm/chrome-wrapper.sh"
+          echo "CHROME=$RUNNER_TEMP/olm/chrome-wrapper.sh" >> "$GITHUB_ENV"
+          echo "Wrapper diff (1 line): exec $REAL_CHROME --no-sandbox --disable-dev-shm-usage --use-angle=swiftshader"
+      - name: Doctor (literal stdout)
+        if: matrix.shard == 0
+        run: node engines/one-light-motion/scripts/doctor.mjs
+      - name: Scaffold Salem film on REAL One Light Motion engine
+        run: |
+          node engines/one-light-motion/scripts/new_film.mjs "$RUNNER_TEMP/olm/proof" --size 1080x1920 --dark "#07332f" --light "#f6f0e4"
+          cp -r engines/one-light-motion/films/salem-cv-olm-01/src/. "$RUNNER_TEMP/olm/proof/src/"
+          cp -r engines/one-light-motion/films/salem-cv-olm-01/plan/. "$RUNNER_TEMP/olm/proof/plan/"
+          mkdir -p "$RUNNER_TEMP/olm/proof/assets/voice" "$RUNNER_TEMP/olm/proof/assets/sfx"
+          cp -r engines/one-light-motion/films/salem-cv-olm-01/assets/voice/. "$RUNNER_TEMP/olm/proof/assets/voice/"
+          cp -r engines/one-light-motion/films/salem-cv-olm-01/assets/sfx/. "$RUNNER_TEMP/olm/proof/assets/sfx/"
+          mkdir -p "$RUNNER_TEMP/olm/proof/assets/fonts"
+          cp -r engines/one-light-motion/films/salem-cv-olm-01/assets/fonts/. "$RUNNER_TEMP/olm/proof/assets/fonts/"
+          echo "REAL_ENGINE=engines/one-light-motion/engine/render.mjs"
+          grep -E "go\.(zip|slice|part)|light\(" "$RUNNER_TEMP/olm/proof/src/film.js"
+          cat "$RUNNER_TEMP/olm/proof/plan/cues.json"
+      - name: Render shard (original engine, workers 3, crf 18)
+        run: |
+          mkdir -p out
+          FROM=$(python3 -c "print(${{ matrix.shard }}*1.2)")
+          TO=$(python3 -c "print(${{ matrix.shard }}*1.2+1.2)")
+          echo "shard=${{ matrix.shard }} from=$FROM to=$TO"
+          START=$(date +%s)
+          cd "$RUNNER_TEMP/olm/proof"
+          node engine/render.mjs video "$GITHUB_WORKSPACE/out/shard.mp4" --from "$FROM" --to "$TO" --scale 1 --workers 3 --crf 18 --force
+          echo "shard=${{ matrix.shard }} render_seconds=$(( $(date +%s) - START ))" | tee "$GITHUB_WORKSPACE/out/shard-seconds.txt"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: olm-shard-${{ matrix.shard }}
+          path: |
+            out/shard.mp4
+            out/shard-seconds.txt
+          retention-days: 7
+
+  merge:
+    needs: shard
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Install ffmpeg and Chrome (only what is missing)
+        run: |
+          if ! command -v ffmpeg >/dev/null; then
+            sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg > /dev/null
+          fi
+          google-chrome-stable --version || google-chrome --version
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: olm-shard-*
+          path: shards
+      - name: Chrome headless wrapper (only CI adaptation, skill code untouched)
+        run: |
+          REAL_CHROME="$(command -v google-chrome-stable || command -v google-chrome)"
+          mkdir -p "$RUNNER_TEMP/olm"
+          printf '#!/bin/sh\nexec %s --no-sandbox --disable-dev-shm-usage --use-angle=swiftshader "$@"\n' "$REAL_CHROME" > "$RUNNER_TEMP/olm/chrome-wrapper.sh"
+          chmod +x "$RUNNER_TEMP/olm/chrome-wrapper.sh"
+          echo "CHROME=$RUNNER_TEMP/olm/chrome-wrapper.sh" >> "$GITHUB_ENV"
+      - name: Concat shards into proof video
+        run: |
+          mkdir -p out
+          for i in $(seq 0 18); do echo "file '$PWD/shards/olm-shard-$i/shard.mp4'"; done > out/list.txt
+          cat shards/olm-shard-*/shard-seconds.txt | tee out/shard-seconds-all.txt
+          grep -o 'render_seconds=[0-9]*' out/shard-seconds-all.txt | cut -d= -f2 | sort -n | tail -1 | sed 's/^/slowest_shard_render_seconds=/' | tee out/render-seconds.txt
+          ffmpeg -y -v error -f concat -safe 0 -i out/list.txt -i engines/one-light-motion/films/salem-cv-olm-01/assets/voice/mix.wav -map 0:v -map 1:a -c:v copy -c:a aac -b:a 320k -ar 48000 -t 22.8 -movflags +faststart out/salem-cv-olm-01.mp4
+          ffmpeg -hide_banner -i out/salem-cv-olm-01.mp4 -af ebur128=peak=true:framelog=quiet -f null - 2>&1 | tail -20 | tee out/audio-report.txt
+          ffprobe -v error -show_entries stream=width,height,r_frame_rate,codec_name,nb_frames -show_entries format=duration,size -of default=nw=1 out/salem-cv-olm-01.mp4 | tee out/probe.txt
+      - name: Verification stills question zip slice identity (real engine)
+        run: |
+          node engines/one-light-motion/scripts/new_film.mjs "$RUNNER_TEMP/olm/proof" --size 1080x1920 --dark "#07332f" --light "#f6f0e4"
+          cp -r engines/one-light-motion/films/salem-cv-olm-01/src/. "$RUNNER_TEMP/olm/proof/src/"
+          cp -r engines/one-light-motion/films/salem-cv-olm-01/plan/. "$RUNNER_TEMP/olm/proof/plan/"
+          mkdir -p "$RUNNER_TEMP/olm/proof/assets/fonts"
+          cp -r engines/one-light-motion/films/salem-cv-olm-01/assets/fonts/. "$RUNNER_TEMP/olm/proof/assets/fonts/"
+          cd "$RUNNER_TEMP/olm/proof"
+          node engine/render.mjs still 1.5,5.8,10.8,18.9,21.8 "$GITHUB_WORKSPACE/out/stills" --scale 1
+          ls -la "$GITHUB_WORKSPACE/out" "$GITHUB_WORKSPACE/out/stills"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: salem-cv-olm-01
+          path: |
+            out/salem-cv-olm-01.mp4
+            out/stills/*.png
+            out/probe.txt
+            out/render-seconds.txt
+            out/audio-report.txt
+            out/shard-seconds-all.txt
+          retention-days: 14
