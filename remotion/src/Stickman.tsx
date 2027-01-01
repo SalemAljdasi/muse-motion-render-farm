@@ -125,7 +125,7 @@ export const StickmanPro:React.FC=()=>{
       {t>=6.4&&t<8.26&&<div style={{position:'absolute',left:56,top:90,transform:`rotate(-7deg) scale(${spring({frame:(t-6.4)*fps,fps,config:{damping:9,stiffness:180}})})`,background:CORAL,color:'#fff',fontSize:92,fontWeight:800,borderRadius:36,padding:'10px 42px',boxShadow:'0 22px 0 rgba(31,36,48,.2)',lineHeight:1.4}}>ساعتين!</div>}
     </div>
     {/* dynamic reactive tracker */}
-    <div style={{position:'absolute',left:56,right:56,bottom:52,background:'rgba(255,255,255,.92)',border:`5px solid ${INK}`,borderRadius:42,padding:'26px 32px 20px',boxShadow:'0 24px 0 rgba(31,36,48,.14)'}}>
+    <div style={{position:'absolute',left:56,right:56,bottom:52,background:'rgba(255,255,255,.92)',border:`5px solid ${INK}`,borderRadius:42,overflow:'hidden',padding:'26px 32px 20px',boxShadow:'0 24px 0 rgba(31,36,48,.14)'}}>
       <div style={{display:'flex',justifyContent:'space-between',alignItems:'center',marginBottom:14}}>
         <span style={{fontSize:38,fontWeight:800,color:INK}}>٣ حركات توقفه الآن</span>
         <span dir="ltr" style={{fontSize:32,fontWeight:800,color:COBALT,direction:'ltr',unicodeBidi:'isolate'}}>{STEPS.filter(s=>t>=s.done).length}/3</span>

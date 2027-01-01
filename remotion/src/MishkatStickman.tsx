@@ -124,7 +124,7 @@ export const MishkatStickman:React.FC=()=>{
       </div>
     </div>
     {/* live evolving checklist */}
-    <div style={{position:'absolute',left:56,right:56,bottom:52,background:'rgba(255,253,246,.95)',border:`5px solid ${OBSIDIAN}`,borderRadius:42,padding:'24px 32px 18px',boxShadow:'0 24px 0 rgba(20,22,28,.14)'}}>
+    <div style={{position:'absolute',left:56,right:56,bottom:52,background:'rgba(255,253,246,.95)',border:`5px solid ${OBSIDIAN}`,borderRadius:42,overflow:'hidden',padding:'24px 32px 18px',boxShadow:'0 24px 0 rgba(20,22,28,.14)'}}>
       <div style={{display:'flex',justifyContent:'space-between',alignItems:'center',marginBottom:6}}>
         <span style={{fontSize:38,fontWeight:800,color:OBSIDIAN}}>٣ دروس لذكرٍ بقلب حاضر</span>
         <span dir="ltr" style={{fontSize:32,fontWeight:800,color:EMERALD,direction:'ltr',unicodeBidi:'isolate'}}>{STEPS.filter(s=>t>=s.done).length}/3</span>
