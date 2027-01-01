@@ -41,9 +41,40 @@ def pre(job):
   st,en=w.get('start'),w.get('end')
   if st is None or en is None or en<st or st<prev-0.01: return fail(f'words.json non-monotonic timing at {w}')
   prev=st
+ # CODE-TRUTH gate (2027-01-01 DirectorCut cheat lesson): parse actual source, never trust JSON claims
+ code='\n'.join(l for l in text.splitlines() if not l.strip().startswith('//'))
+ comp_files=[s for s in sources if s.endswith(('.tsx','.ts','.js','.jsx'))]
+ main_code=''
+ if comp_files and (ROOT/comp_files[0]).exists():
+  main_code='\n'.join(l for l in (ROOT/comp_files[0]).read_text(errors='ignore').splitlines() if not l.strip().startswith('//'))
+ nonempty=len([l for l in main_code.splitlines() if l.strip()])
+ tags=json.dumps(brief,ensure_ascii=False).lower()+' '+job.lower()+' '+str(cfg.get('composition','')).lower()
+ if any(k in tags for k in ('showcase','promo','explainer','director')) and nonempty<150:
+  return fail(f'code-truth line-floor: {comp_files[0] if comp_files else "?"} has {nonempty} non-empty lines (<150) stub rejected')
+ if 'stickman' in tags:
+  if not re.search(r'import[^;]*StickmanPro',code) or '<StickmanPro' not in code:
+   return fail('code-truth stickman: brief tags StickmanPro but source has no import + <StickmanPro JSX usage')
+ motion_calls=len(re.findall(r'\b(?:spring|interpolate)\s*\(', '\n'.join(l for l in code.splitlines() if not l.strip().startswith('import'))))
+ if any(k in tags for k in ('showcase','promo','explainer','director')) and motion_calls<3:
+  return fail(f'code-truth motion: only {motion_calls} real spring()/interpolate() calls (<3)')
+ asset_files=[]
+ for entry in brief.get('asset_sources') or []:
+  asset_files+=re.findall(r'[\w./-]+\.(?:geojson|png|jpg|jpeg|webp|wav|mp3|mp4)',str(entry))
+ for af in asset_files:
+  base=pathlib.PurePosixPath(af).name
+  exists=(ROOT/af).exists() or (ROOT/'remotion'/'public'/af).exists() or any((ROOT/'remotion'/'public').rglob(base))
+  if not exists: return fail(f'code-truth asset missing on disk: {af}')
+  if base not in code: return fail(f'code-truth fake JSON asset: {af} listed in brief but never referenced in source code')
+ sfx=brief.get('sfx_sources') or [a for a in asset_files if a.endswith(('.wav','.mp3'))]
+ audio_tags=len(re.findall(r'<Audio\b',code))
+ if sfx and audio_tags==0 and not brief.get('sfx_ffmpeg_mix'):
+  return fail('code-truth sfx: sfx_sources non-empty but no <Audio> in source and no verified ffmpeg mix')
+ if any(a.endswith('yemen.geojson') for a in asset_files):
+  if 'yemen.geojson' not in code: return fail('code-truth geojson: yemen.geojson not read/imported in source')
+  if re.search(r'["\']M\d[\d ,.LMZ-]{400,}["\']',code): return fail('code-truth geojson: huge inline hardcoded Yemen path string banned; parse real yemen.geojson')
  svg=len(re.findall(r'<svg\b',text)); prim=len(re.findall(r'<(?:path|polygon|circle|rect|line)\b',text))
  if svg>2 and prim>2: return fail(f'anti-SVG-stub: inline svg={svg} primitives={prim}')
- print(f'CI_QUALITY_GATE PRE PASS job={job} engine={eng} inline_svg={svg} primitives={prim}')
+ print(f'CI_QUALITY_GATE PRE PASS job={job} engine={eng} lines={nonempty} stickman_import={"StickmanPro" in code} motion_calls={motion_calls} audio_tags={audio_tags} geojson={"yemen.geojson" in code} inline_svg={svg} primitives={prim}')
  return 0
 def dur(p):
  r=subprocess.run(['ffprobe','-v','error','-show_entries','format=duration','-of','csv=p=0',str(p)],text=True,capture_output=True)
