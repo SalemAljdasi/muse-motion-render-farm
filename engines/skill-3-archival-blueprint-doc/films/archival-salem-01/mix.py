@@ -36,7 +36,7 @@ for i,(_,at,g) in enumerate(CUES,2):
  ms=int(at*1000)
  parts.append(f"[{i}:a]aformat=sample_rates=48000:channel_layouts=stereo,volume={g}dB,adelay={ms}|{ms}[s{i}]")
  labels.append(f"[s{i}]")
-parts.append("".join(labels)+f"amix=inputs={len(labels)}:duration=longest:dropout_transition=0:normalize=0,atrim=0:41,loudnorm=I=-14.0:TP=-1.2:LRA=11[a]")
+parts.append("".join(labels)+f"amix=inputs={len(labels)}:duration=longest:dropout_transition=0:normalize=0,atrim=0:41,loudnorm=I=-15.2:TP=-1.2:LRA=11[a]")
 cmd+=["-filter_complex",";".join(parts),"-map","[a]","-t","41","-ar","48000","-ac","2",sys.argv[1]]
 subprocess.run(cmd,check=True)
 print("MIX_OK cues=",len(CUES),"bed=tape_hiss")

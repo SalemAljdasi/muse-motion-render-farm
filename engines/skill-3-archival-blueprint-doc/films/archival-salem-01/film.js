@@ -19,6 +19,7 @@ function build(scene){const c=window.ArchivalComponents;
  if(scene.type==='hardware-showcase')return c.VintageHardwareShowcase(scene.content);
  return outro(scene.content);}
 const entries=scenes.map(data=>{const el=build(data);rig.appendChild(el);return{data,el};});
+document.querySelectorAll('.polaroid-photo-frame').forEach(f=>{f.innerHTML='<img src="./assets/salem.jpg" alt="سالم الجداسي" style="width:100%;height:100%;object-fit:cover;display:block;filter:sepia(.18) contrast(1.05)">';});
 const grain=window.ArchivalComponents.FilmGrainOverlay();viewport.appendChild(grain);
 const engine=new window.ArchivalMotionEngine({cameraRig:rig,grainElement:grain.querySelector('.film-grain-texture'),scenes:entries,durationMs:DURATION,onTimeUpdate(){}});
 window.__ARCHIVAL_ENGINE__=engine;
