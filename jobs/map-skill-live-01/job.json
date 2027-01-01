@@ -1,0 +1,15 @@
+{
+ "engine": "remotion",
+ "composition": "MapSkillLive",
+ "source_files": [
+  "remotion/src/MapSkillLive.tsx"
+ ],
+ "duration": 29,
+ "fps": 30,
+ "width": 1080,
+ "height": 1920,
+ "zero_music": true,
+ "target_lufs": -15,
+ "target_tp": -1.2,
+ "title": "map-skill-live-01"
+}

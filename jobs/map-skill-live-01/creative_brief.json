@@ -1,0 +1,45 @@
+{
+ "skill_used": "salem-documentary-vox-3d real GeoJSON map route templates",
+ "concept_metaphors": [
+  "story route",
+  "city panel",
+  "style switch",
+  "plane distance",
+  "template cards"
+ ],
+ "asset_sources": [
+  "assets/maps/arabia-region-countries.geojson",
+  "assets/maps/yemen.geojson",
+  "assets/textures/editorial-grain.png",
+  "assets/textures/torn-paper-light.png",
+  "assets/fonts/Alexandria-ExtraBold.ttf",
+  "assets/fonts/Alexandria-Medium.ttf",
+  "assets/sfx/whoosh_soft_air_01.wav",
+  "assets/sfx/ui_click_mechanical_soft_01.wav",
+  "assets/sfx/ui-pop-sticker-02.wav",
+  "assets/sfx/tick-05-metal-tick-1.wav",
+  "assets/sfx/whoosh-fast-thin-03.wav",
+  "assets/sfx/notification-02-chime-notification.wav",
+  "assets/sfx/paper-05-ripping-paper.wav",
+  "assets/sfx/Key_Lock_Door_01.wav"
+ ],
+ "sfx_sources": [
+  "assets/sfx/whoosh_soft_air_01.wav",
+  "assets/sfx/ui_click_mechanical_soft_01.wav",
+  "assets/sfx/ui-pop-sticker-02.wav",
+  "assets/sfx/tick-05-metal-tick-1.wav",
+  "assets/sfx/whoosh-fast-thin-03.wav",
+  "assets/sfx/notification-02-chime-notification.wav",
+  "assets/sfx/paper-05-ripping-paper.wav",
+  "assets/sfx/Key_Lock_Door_01.wav"
+ ],
+ "uniqueness_note": "new skill explainer, reference rhythm only, bespoke MapSkillLive, real word timings, zero music",
+ "visual_objects": [
+  "arabia map",
+  "yemen border",
+  "route arc",
+  "plane",
+  "distance counter",
+  "template cards"
+ ]
+}
