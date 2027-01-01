@@ -119,7 +119,7 @@ jobs:
       - name: Concat shards into proof video
         run: |
           mkdir -p out
-          for i in $(seq 0 17); do echo "file '$PWD/shards/olm-shard-$i/shard.mp4'"; cat "shards/olm-shard-$i/shard-seconds.txt"; done > out/list.txt
+          for i in $(seq 0 17); do echo "file '$PWD/shards/olm-shard-$i/shard.mp4'"; done > out/list.txt
           cat shards/olm-shard-*/shard-seconds.txt | tee out/shard-seconds-all.txt
           grep -o 'render_seconds=[0-9]*' out/shard-seconds-all.txt | cut -d= -f2 | sort -n | tail -1 | sed 's/^/slowest_shard_render_seconds=/' | tee out/render-seconds.txt
           ffmpeg -y -v error -f concat -safe 0 -i out/list.txt -c copy -movflags +faststart out/one-light-motion-proof.mp4
