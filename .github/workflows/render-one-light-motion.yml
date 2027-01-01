@@ -3,24 +3,27 @@ name: render-one-light-motion
 # for Salem's personal use. LICENSE.txt and NOTICE.md are preserved untouched
 # inside engines/one-light-motion/. This workflow renders the EXACT unmodified
 # starter film; it does not redesign or rewrite starter/src/film.js.
+# Single-runner proof measured 90/270 frames in ~15 min (SwiftShader, motion
+# blur up to 18 samples), so the same original engine renders 18 half-second
+# shards in parallel (--from/--to) and the merge job concatenates them.
 on:
   workflow_dispatch:
 
 jobs:
-  proof:
+  shard:
     runs-on: ubuntu-latest
     timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17]
     steps:
       - uses: actions/checkout@v4
-
       - uses: actions/setup-node@v4
         with:
           node-version: "22"
-
-      - name: Install ffmpeg and Chrome
+      - name: Install ffmpeg and Chrome (only what is missing)
         run: |
-          # GitHub ubuntu-latest already ships ffmpeg + Google Chrome; only
-          # install what is actually missing (apt update alone took >6 min).
           if ! command -v ffmpeg >/dev/null; then
             sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg > /dev/null
           fi
@@ -29,11 +32,9 @@ jobs:
             sudo apt-get update -qq && sudo apt-get install -y -qq /tmp/chrome.deb > /dev/null
           fi
           google-chrome-stable --version || google-chrome --version
-          ffmpeg -version | head -1
-          node --version
-          nproc; free -m | head -2
-
+          ffmpeg -version | head -1; node --version; nproc; free -m | head -2
       - name: Secret scan (must be zero)
+        if: matrix.shard == 0
         run: |
           python3 - <<'PY'
           import os, re, sys
@@ -55,7 +56,6 @@ jobs:
           print(f'SECRET_SCAN_HITS={hits}')
           sys.exit(1 if hits else 0)
           PY
-
       - name: Chrome headless wrapper (only CI adaptation, skill code untouched)
         run: |
           REAL_CHROME="$(command -v google-chrome-stable || command -v google-chrome)"
@@ -64,33 +64,72 @@ jobs:
           chmod +x "$RUNNER_TEMP/olm/chrome-wrapper.sh"
           echo "CHROME=$RUNNER_TEMP/olm/chrome-wrapper.sh" >> "$GITHUB_ENV"
           echo "Wrapper diff (1 line): exec $REAL_CHROME --no-sandbox --disable-dev-shm-usage --use-angle=swiftshader"
-
       - name: Doctor (literal stdout)
+        if: matrix.shard == 0
         run: node engines/one-light-motion/scripts/doctor.mjs
-
       - name: Scaffold EXACT unmodified starter film 1080x1920
         run: |
           node engines/one-light-motion/scripts/new_film.mjs "$RUNNER_TEMP/olm/proof" --size 1080x1920 --dark "#0e4027" --light "#f6f0e4"
-          echo "--- starter/src/film.js sha256 (repo vs scaffolded project) ---"
           sha256sum engines/one-light-motion/starter/src/film.js "$RUNNER_TEMP/olm/proof/src/film.js"
-          echo "--- scaffolded src/config.js ---"
           cat "$RUNNER_TEMP/olm/proof/src/config.js"
-
-      - name: Render starter proof video (original engine, workers 3, crf 18)
+      - name: Render shard (original engine, workers 3, crf 18)
         run: |
           mkdir -p out
+          FROM=$(python3 -c "print(${{ matrix.shard }}*0.5)")
+          TO=$(python3 -c "print(${{ matrix.shard }}*0.5+0.5)")
+          echo "shard=${{ matrix.shard }} from=$FROM to=$TO"
           START=$(date +%s)
           cd "$RUNNER_TEMP/olm/proof"
-          node engine/render.mjs video "$GITHUB_WORKSPACE/out/one-light-motion-proof.mp4" --scale 1 --workers 3 --crf 18 --force
-          echo "render_seconds=$(( $(date +%s) - START ))" | tee "$GITHUB_WORKSPACE/out/render-seconds.txt"
+          node engine/render.mjs video "$GITHUB_WORKSPACE/out/shard.mp4" --from "$FROM" --to "$TO" --scale 1 --workers 3 --crf 18 --force
+          echo "shard=${{ matrix.shard }} render_seconds=$(( $(date +%s) - START ))" | tee "$GITHUB_WORKSPACE/out/shard-seconds.txt"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: olm-shard-${{ matrix.shard }}
+          path: |
+            out/shard.mp4
+            out/shard-seconds.txt
+          retention-days: 7
 
-      - name: Verification stills 0.8s 3.6s 7.4s
+  merge:
+    needs: shard
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Install ffmpeg and Chrome (only what is missing)
         run: |
+          if ! command -v ffmpeg >/dev/null; then
+            sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg > /dev/null
+          fi
+          google-chrome-stable --version || google-chrome --version
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: olm-shard-*
+          path: shards
+      - name: Chrome headless wrapper (only CI adaptation, skill code untouched)
+        run: |
+          REAL_CHROME="$(command -v google-chrome-stable || command -v google-chrome)"
+          mkdir -p "$RUNNER_TEMP/olm"
+          printf '#!/bin/sh\nexec %s --no-sandbox --disable-dev-shm-usage --use-angle=swiftshader "$@"\n' "$REAL_CHROME" > "$RUNNER_TEMP/olm/chrome-wrapper.sh"
+          chmod +x "$RUNNER_TEMP/olm/chrome-wrapper.sh"
+          echo "CHROME=$RUNNER_TEMP/olm/chrome-wrapper.sh" >> "$GITHUB_ENV"
+      - name: Concat shards into proof video
+        run: |
+          mkdir -p out
+          for i in $(seq 0 17); do echo "file '$PWD/shards/olm-shard-$i/shard.mp4'"; cat "shards/olm-shard-$i/shard-seconds.txt"; done > out/list.txt
+          cat shards/olm-shard-*/shard-seconds.txt | tee out/shard-seconds-all.txt
+          grep -o 'render_seconds=[0-9]*' out/shard-seconds-all.txt | cut -d= -f2 | sort -n | tail -1 | sed 's/^/slowest_shard_render_seconds=/' | tee out/render-seconds.txt
+          ffmpeg -y -v error -f concat -safe 0 -i out/list.txt -c copy -movflags +faststart out/one-light-motion-proof.mp4
+          ffprobe -v error -show_entries stream=width,height,r_frame_rate,codec_name,nb_frames -show_entries format=duration,size -of default=nw=1 out/one-light-motion-proof.mp4 | tee out/probe.txt
+      - name: Verification stills 0.8s 3.6s 7.4s (original engine)
+        run: |
+          node engines/one-light-motion/scripts/new_film.mjs "$RUNNER_TEMP/olm/proof" --size 1080x1920 --dark "#0e4027" --light "#f6f0e4"
           cd "$RUNNER_TEMP/olm/proof"
           node engine/render.mjs still 0.8,3.6,7.4 "$GITHUB_WORKSPACE/out/stills" --scale 1
           ls -la "$GITHUB_WORKSPACE/out" "$GITHUB_WORKSPACE/out/stills"
-          ffprobe -v error -show_entries stream=width,height,r_frame_rate,codec_name -show_entries format=duration,size -of default=nw=1 "$GITHUB_WORKSPACE/out/one-light-motion-proof.mp4" | tee "$GITHUB_WORKSPACE/out/probe.txt"
-
       - uses: actions/upload-artifact@v4
         with:
           name: one-light-motion-proof
@@ -99,4 +138,5 @@ jobs:
             out/stills/*.png
             out/probe.txt
             out/render-seconds.txt
+            out/shard-seconds-all.txt
           retention-days: 14
