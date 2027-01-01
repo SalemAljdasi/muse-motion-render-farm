@@ -100,7 +100,7 @@ jobs:
               if abs(i+15)<=0.2 and tp<=-1.2: break
               gain=-15.0-i  # alimiter ceiling 0.85 (-1.41dB) guards TP
               print(f"applying gain {gain:.2f} dB with limiter")
-              subprocess.run(["ffmpeg","-y","-v","error","-i","out/final.mp4","-af",f"volume={gain:.2f}dB,alimiter=limit=0.85","-c:v","copy","-c:a","aac","-b:a","192k","out/final2.mp4"],check=True)
+              subprocess.run(["ffmpeg","-y","-v","error","-i","out/final.mp4","-af",f"volume={gain:.2f}dB,alimiter=limit=0.85:level=false","-c:v","copy","-c:a","aac","-b:a","192k","out/final2.mp4"],check=True)
               subprocess.run(["mv","out/final2.mp4","out/final.mp4"],check=True)
               with open("out/loudness.txt","w") as f:
                   subprocess.run(["ffmpeg","-i","out/final.mp4","-af","loudnorm=print_format=json","-f","null","-"],stderr=f)
