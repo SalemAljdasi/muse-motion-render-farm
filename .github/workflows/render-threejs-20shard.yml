@@ -106,7 +106,7 @@ jobs:
           PYEOF2
           grep -A12 '"input_i"' out/loudness.txt || true
           FDUR=$(ffprobe -v error -show_entries format=duration -of csv=p=0 out/final.mp4)
-          for spec in "3 qa1" "11 qa2" "20 qa3" "27 qa4" "28 qa5"; do set -- $spec; ffmpeg -y -v error -ss "$1" -i out/final.mp4 -frames:v 1 "out/qa-$2.jpg"; done
+          for spec in "0.10 qa1" "0.32 qa2" "0.55 qa3" "0.78 qa4" "0.94 qa5"; do set -- $spec; T=$(python3 -c "print(max(0.1,$FDUR*$1))"); ffmpeg -y -v error -ss "$T" -i out/final.mp4 -frames:v 1 -q:v 3 "out/qa-$2.jpg"; done
           ffprobe -v error -show_format -show_streams -of json out/final.mp4 > out/probe.json
           { echo "job_id=$JOB_ID"; echo "shards=20"; echo "merge_seconds=$(( $(date +%s)-START ))"; for i in $(seq 0 19); do echo "--- shard $i"; cat "shards/shard-$i/telemetry-shard.txt"; done; } | tee out/telemetry.txt
           python3 scripts/ci_quality_gate.py --mode post --job "$JOB_ID"
