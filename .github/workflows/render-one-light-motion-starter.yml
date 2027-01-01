@@ -1,0 +1,98 @@
+name: render-one-light-motion-starter
+# Test @one-light-motion alone: exact unmodified starter film, original engine.
+# One Light Motion © 2026 majdhkeem; LICENSE.txt and NOTICE.md preserved.
+# 18 parallel shards x 0.5s = 9s, never a single sequential render.
+on:
+  workflow_dispatch:
+jobs:
+  shard:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: "22"}
+      - name: Install ffmpeg and Chrome
+        run: |
+          command -v ffmpeg >/dev/null || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null)
+          if ! command -v google-chrome-stable >/dev/null && ! command -v google-chrome >/dev/null; then wget -q https://dl.google.com/linux/direct/google-chrome-stable_current_amd64.deb -O /tmp/chrome.deb; sudo apt-get update -qq; sudo apt-get install -y -qq /tmp/chrome.deb >/dev/null; fi
+          google-chrome-stable --version || google-chrome --version; ffmpeg -version | head -1; node --version; nproc; free -m | head -2
+      - name: Secret scan and exact starter proof
+        if: matrix.shard == 0
+        run: |
+          python3 - <<'PY'
+          import os,re,sys
+          pats=[r'gh[pousr]_[A-Za-z0-9_]{20,}',r'sk-[A-Za-z0-9]{20,}',r'AKIA[0-9A-Z]{16}',r'-----BEGIN [A-Z ]*PRIVATE KEY-----']
+          hits=0
+          for dp,_,fn in os.walk('engines/one-light-motion'):
+           for f in fn:
+            p=os.path.join(dp,f)
+            try:s=open(p,encoding='utf-8').read()
+            except:continue
+            hits+=any(re.search(x,s) for x in pats)
+          print(f'SECRET_SCAN_HITS={hits}');sys.exit(1 if hits else 0)
+          PY
+          sha256sum engines/one-light-motion/starter/src/film.js engines/one-light-motion/engine/render.mjs engines/one-light-motion/LICENSE.txt engines/one-light-motion/NOTICE.md
+          echo REAL_ENGINE=engines/one-light-motion/engine/render.mjs
+      - name: Chrome wrapper
+        run: |
+          REAL_CHROME="$(command -v google-chrome-stable || command -v google-chrome)"
+          mkdir -p "$RUNNER_TEMP/olm"
+          printf '#!/bin/sh\nexec %s --no-sandbox --disable-dev-shm-usage --use-angle=swiftshader "$@"\n' "$REAL_CHROME" > "$RUNNER_TEMP/olm/chrome-wrapper.sh"
+          chmod +x "$RUNNER_TEMP/olm/chrome-wrapper.sh"
+          echo "CHROME=$RUNNER_TEMP/olm/chrome-wrapper.sh" >> "$GITHUB_ENV"
+          echo "Wrapper diff (1 line): exec $REAL_CHROME --no-sandbox --disable-dev-shm-usage --use-angle=swiftshader"
+      - name: Doctor literal stdout
+        if: matrix.shard == 0
+        run: node engines/one-light-motion/scripts/doctor.mjs
+      - name: Scaffold exact starter and render shard
+        run: |
+          node engines/one-light-motion/scripts/new_film.mjs "$RUNNER_TEMP/olm/proof" --size 1080x1920 --dark "#0e4027" --light "#f6f0e4"
+          cmp engines/one-light-motion/starter/src/film.js "$RUNNER_TEMP/olm/proof/src/film.js" && echo STARTER_FILM_EXACT=1
+          mkdir -p out; START=$(date +%s); cd "$RUNNER_TEMP/olm/proof"
+          FROM=$(python3 -c "print(${{ matrix.shard }}*0.5)")
+          TO=$(python3 -c "print(${{ matrix.shard }}*0.5+0.5)")
+          echo "shard=${{ matrix.shard }} from=$FROM to=$TO"
+          node engine/render.mjs video "$GITHUB_WORKSPACE/out/shard.mp4" --from "$FROM" --to "$TO" --scale 1 --workers 3 --crf 18 --force
+          echo "shard=${{ matrix.shard }} render_seconds=$(( $(date +%s)-START ))" | tee "$GITHUB_WORKSPACE/out/shard-seconds.txt"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: olm-starter-shard-${{ matrix.shard }}
+          path: |
+            out/shard.mp4
+            out/shard-seconds.txt
+          retention-days: 7
+  merge:
+    needs: shard
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install ffmpeg
+        run: command -v ffmpeg >/dev/null || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null)
+      - uses: actions/download-artifact@v4
+        with: {pattern: olm-starter-shard-*, path: shards}
+      - name: Merge exact starter shards and stills
+        run: |
+          mkdir -p out/stills
+          for i in $(seq 0 17); do echo "file '$PWD/shards/olm-starter-shard-$i/shard.mp4'"; done > out/list.txt
+          cat shards/olm-starter-shard-*/shard-seconds.txt | tee out/shard-seconds-all.txt
+          grep -o 'render_seconds=[0-9]*' out/shard-seconds-all.txt | cut -d= -f2 | sort -n | tail -1 | sed 's/^/slowest_shard_render_seconds=/' | tee out/render-seconds.txt
+          ffmpeg -y -v error -f concat -safe 0 -i out/list.txt -c:v copy -movflags +faststart out/one-light-motion-starter.mp4
+          ffprobe -v error -show_entries stream=width,height,r_frame_rate,codec_name,nb_frames -show_entries format=duration,size -of default=nw=1 out/one-light-motion-starter.mp4 | tee out/probe.txt
+          for t in 0.8 3.6 7.4; do ffmpeg -y -v error -ss $t -i out/one-light-motion-starter.mp4 -frames:v 1 out/stills/$t.jpg; done
+          ls -lh out out/stills
+      - uses: actions/upload-artifact@v4
+        with:
+          name: one-light-motion-starter-proof
+          path: |
+            out/one-light-motion-starter.mp4
+            out/stills/*.jpg
+            out/probe.txt
+            out/render-seconds.txt
+            out/shard-seconds-all.txt
+          retention-days: 14
