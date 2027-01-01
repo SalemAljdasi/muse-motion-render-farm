@@ -81,7 +81,7 @@ jobs:
         run: |
           mkdir -p out
           FROM=$(python3 -c "print(${{ matrix.shard }}*1.2)")
-          TO=$(python3 -c "print(${{ matrix.shard }}*1.2+1.08)")
+          TO=$(python3 -c "print(${{ matrix.shard }}*1.2+1.2)")
           echo "shard=${{ matrix.shard }} from=$FROM to=$TO"
           START=$(date +%s)
           cd "$RUNNER_TEMP/olm/proof"
