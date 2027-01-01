@@ -66,7 +66,7 @@ export default film({size:[1080,1920],duration:20,fps:30,shutter:.3,dot:10,
   F.cam(6.82,{at:[0,10],yaw:.05,dist:.94,ease:E.ioC});F.cam(13.18,{at:[0,-20],yaw:0,dist:1.0,ease:E.ioC});
   const backdrop=G=>{const bg=panel(1350,2400,0,{map:darkTex,order:1,fa:.97});const gr=panel(1200,2133,0,{map:grainTex,order:40,fa:.14});G.add(bg,gr);
    G.parts.push(t=>{bg.set({x:0,y:0,z:-360,a:1,e:0,g:0});gr.set({x:0,y:0,z:280,a:.45,e:0,g:0});});};
-  const cap=(G,list,at,y,out)=>words(G,list,54,{at,mode:'pop',y,max:920,out,color:IVORY,dim:1,heat:.25});
+  const cap=(G,list,at,y,out)=>words(G,list,48,{at,mode:'pop',y,max:820,out,color:IVORY,dim:1,heat:.25});
 
   // 1 hard opening: stolen password, heavy closed vault
   F.scene([0,0],[0,3.22],G=>{backdrop(G);
@@ -92,8 +92,8 @@ export default film({size:[1080,1920],duration:20,fps:30,shutter:.3,dot:10,
   F.scene([0,0],[6.82,13.22],G=>{backdrop(G);
    const phone=phoneProp();anim(G,phone,{x:255,y:150,z:-30,at:6.9,out:13.18,s:.92,ry:-.2,rz:.03});
    const key=keyProp();G.add(key);G.parts.push(t=>{const u=spring(t-7.44,1.7,.62);key.visible=t>=7.44&&t<13.18;
-    key.position.set(lerp(-430,-80,clamp(u))+Math.sin(t*1.4)*8,470+Math.sin(t*1.8)*10,150);
-    key.rotation.set(.08*Math.sin(t),-.18,.22*Math.sin(t*.9)-.12);key.scale.setScalar(Math.max(.01,.92*clamp(u,0,1.08)));});
+    key.position.set(lerp(-260,-30,clamp(u))+Math.sin(t*1.4)*8,470+Math.sin(t*1.8)*10,150);
+    key.rotation.set(.08*Math.sin(t),-.18,.22*Math.sin(t*.9)-.12);key.scale.setScalar(Math.max(.01,.8*clamp(u,0,1.08)));});
    const ring=mesh(new THREE.TorusGeometry(285,16,18,100),M.teal,255,260,80);anim(G,ring,{x:0,y:0,z:0,at:10.9,out:13.18,s:1,rise:0});
    fade(G,label(['فعّل مفتاح المرور'],{size:82}),{x:-90,y:790,z:90,at:7.0,out:13.15});
    fade(G,label(['كل دخول يحتاج','حضورك أنت'],{size:78,color:'#e8c97a'}),{x:-150,y:-560,z:90,at:10.9,out:13.15});
@@ -104,7 +104,7 @@ export default film({size:[1080,1920],duration:20,fps:30,shutter:.3,dot:10,
 
   // 4 vault opens with weight, light identity hold
   F.scene([0,0],[13.18,20.05],G=>{backdrop(G);
-   const glowDisc=mesh(new THREE.CircleGeometry(405,80),gloss('#f7d98a',{roughness:.3,emissive:new THREE.Color('#8a5a00'),emissiveIntensity:1.4,transparent:true,opacity:.92}),0,250,-120);
+   const glowDisc=mesh(new THREE.CircleGeometry(300,80),gloss('#f7d98a',{roughness:.3,emissive:new THREE.Color('#8a5a00'),emissiveIntensity:1.4,transparent:true,opacity:.5}),0,250,-160);
    anim(G,glowDisc,{x:0,y:0,z:0,at:13.3,out:99,rise:0});
    const door=vaultDoor();G.add(door);G.parts.push(t=>{const u=tw(t,13.4,2.2,E.ioC);door.visible=t>=13.18;
     door.position.set(lerp(0,-520,u),250,lerp(0,180,u));door.rotation.y=lerp(.05,1.05,u);door.rotation.z=.01*Math.sin(t);
@@ -112,7 +112,7 @@ export default film({size:[1080,1920],duration:20,fps:30,shutter:.3,dot:10,
    const shieldShape=new THREE.Shape();shieldShape.moveTo(0,230);shieldShape.quadraticCurveTo(180,185,198,70);shieldShape.quadraticCurveTo(190,-135,0,-255);shieldShape.quadraticCurveTo(-190,-135,-198,70);shieldShape.quadraticCurveTo(-180,185,0,230);
    const shield=mesh(new THREE.ExtrudeGeometry(shieldShape,{depth:52,bevelEnabled:true,bevelThickness:12,bevelSize:12,bevelSegments:3}),M.brass);
    const check=tube([[-92,-8,78],[-28,-86,78],[112,98,78]],20,M.ivory,42);
-   anim(G,group(shield,check),{x:150,y:250,z:80,at:14.2,out:99,s:1.02,ry:-.12});
+   anim(G,group(shield,check),{x:80,y:250,z:80,at:14.2,out:99,s:1.02,ry:-.12});
    fade(G,label(['الأمان الحقيقي'],{size:96}),{x:0,y:-330,z:100,at:13.35,out:99});
    fade(G,label(['يعرف صاحبه'],{font:'Amiri',size:92,color:'#e8c97a',weight:700}),{x:0,y:-520,z:100,at:16.65,out:99});
    fade(G,label(['سالم الجداسي'],{w:760,h:140,size:72,color:'#f3ead8'}),{x:0,y:-760,z:100,at:17.4,out:99});
