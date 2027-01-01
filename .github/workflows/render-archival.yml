@@ -1,8 +1,9 @@
 name: render-archival
 # First corrected @orbital carousel stills only, then test @archival
 # (= skill-3-archival-blueprint-doc) alone: exact sample storyboard,
-# original templates/components/SFX, 20 parallel shards, 966 frames
-# (16.1s @60fps). Only adaptation: Salem loudness -15.0 LUFS / TP -1.2.
+# original templates/components/SFX. Complete Salem montage product:
+# hook + approved Leda voice + word captions + comprehensive SFX,
+# 20 parallel shards, 2460 frames (41s @60fps), -15.0 LUFS / TP -1.2.
 on:
   workflow_dispatch:
 jobs:
@@ -93,9 +94,12 @@ jobs:
              hits+=any(re.search(x,s) for x in pats)
           print(f'SECRET_SCAN_HITS={hits}');sys.exit(1 if hits else 0)
           PY
-          sha256sum engines/skill-3-archival-blueprint-doc/sample-project/storyboard.json engines/skill-3-archival-blueprint-doc/templates/index.html engines/skill-3-archival-blueprint-doc/templates/motion-engine.js
+          sha256sum engines/skill-3-archival-blueprint-doc/films/archival-salem-01/index.html engines/skill-3-archival-blueprint-doc/films/archival-salem-01/film.js engines/skill-3-archival-blueprint-doc/templates/motion-engine.js
+          grep -c "templates/components" engines/skill-3-archival-blueprint-doc/films/archival-salem-01/index.html
+          grep -o "ConcreteStampTitle\|TapedPolaroidCutout\|CyanotypeBlueprintCard\|VintageHardwareShowcase\|FilmGrainOverlay" engines/skill-3-archival-blueprint-doc/films/archival-salem-01/film.js | sort | uniq -c
           echo REAL_ENGINE=engines/skill-3-archival-blueprint-doc/templates/motion-engine.js
-          echo SAMPLE_STORYBOARD_EXACT=1
+          echo COMPLETE_PRODUCT=archival-salem-01
+echo VOICE=Leda
           python3 engines/skill-3-archival-blueprint-doc/scripts/qa_verify.py --mode static
       - name: Render shard frames with original template
         env:
@@ -107,7 +111,7 @@ jobs:
           import http from 'node:http';
           import fs from 'node:fs';
           import path from 'node:path';
-          const shard=Number(process.env.SHARD), fps=60, total=966, per=49;
+          const shard=Number(process.env.SHARD), fps=60, total=2460, per=123;
           const from=shard*per, to=Math.min(total,from+per), count=to-from;
           const root=path.resolve('engines/skill-3-archival-blueprint-doc');
           const types={'.html':'text/html','.css':'text/css','.js':'text/javascript','.json':'application/json','.wav':'audio/wav'};
@@ -122,8 +126,8 @@ jobs:
           const port=server.address().port;
           const browser=await chromium.launch({executablePath:process.env.CHROME_PATH,args:['--no-sandbox','--disable-dev-shm-usage','--use-angle=swiftshader']});
           const page=await browser.newPage({viewport:{width:1080,height:1920},deviceScaleFactor:1});
-          await page.goto(`http://127.0.0.1:${port}/templates/index.html?export=1`,{waitUntil:'networkidle'});
-          await page.waitForFunction(()=>window.__ARCHIVAL_ENGINE__);
+          await page.goto(`http://127.0.0.1:${port}/films/archival-salem-01/index.html?export=1`,{waitUntil:'networkidle'});
+          await page.waitForFunction(()=>window.__ARCHIVAL_ENGINE__&&window.__WORDS_READY__);
           await page.evaluate(()=>document.fonts.ready);
           await page.waitForTimeout(200);
           for(let i=from;i<to;i++){
@@ -134,8 +138,8 @@ jobs:
           console.log(`shard=${shard} frames=${from}-${to-1} captured=${count}`);
           JS
           CHROME_PATH=$(command -v google-chrome-stable || command -v google-chrome) node capture.mjs
-          COUNT=$(( SHARD == 19 ? 35 : 49 ))
-          ffmpeg -y -v error -framerate 60 -start_number $((SHARD*49)) -i out/frames/frame_%05d.png -frames:v $COUNT -c:v libx264 -pix_fmt yuv420p -crf 17 -preset medium out/shard.mp4
+          COUNT=123
+          ffmpeg -y -v error -framerate 60 -start_number $((SHARD*123)) -i out/frames/frame_%05d.png -frames:v $COUNT -c:v libx264 -pix_fmt yuv420p -crf 17 -preset medium out/shard.mp4
           echo "shard=$SHARD render_seconds=$(( $(date +%s)-START ))" | tee out/shard-seconds.txt
           ffprobe -v error -show_entries stream=width,height,r_frame_rate,nb_frames -show_entries format=duration,size -of default=nw=1 out/shard.mp4
       - uses: actions/upload-artifact@v4
@@ -162,18 +166,18 @@ jobs:
           cat shards/archival-shard-*/shard-seconds.txt | tee out/shard-seconds-all.txt
           grep -o 'render_seconds=[0-9]*' out/shard-seconds-all.txt | cut -d= -f2 | sort -n | tail -1 | sed 's/^/slowest_shard_render_seconds=/' | tee out/render-seconds.txt
           ffmpeg -y -v error -f concat -safe 0 -i out/list.txt -c:v copy out/silent.mp4
-          bash engines/skill-3-archival-blueprint-doc/scripts/master_audio.sh - engines/skill-3-archival-blueprint-doc/sample-project/storyboard.json out/master_audio_skill_default.wav
-          ffmpeg -y -v error -i out/silent.mp4 -i out/master_audio_skill_default.wav -filter_complex "[1:a]loudnorm=I=-15.5:TP=-2.0:LRA=11,apad[a]" -map 0:v -map "[a]" -c:v copy -c:a aac -b:a 320k -ar 48000 -t 16.100 -movflags +faststart out/archival-proof.mp4
-          python3 engines/skill-3-archival-blueprint-doc/scripts/qa_verify.py --mode full --video "$GITHUB_WORKSPACE/out/archival-proof.mp4" | tee out/qa-report.txt
-          ffmpeg -hide_banner -i out/archival-proof.mp4 -af ebur128=peak=true:framelog=quiet -f null - 2>&1 | tail -20 | tee out/audio-report.txt
-          ffprobe -v error -show_entries stream=width,height,r_frame_rate,codec_name,nb_frames -show_entries format=duration,size -of default=nw=1 out/archival-proof.mp4 | tee out/probe.txt
-          for t in 1.0 3.5 6.8 10.5 14.5 15.8; do ffmpeg -y -v error -ss $t -i out/archival-proof.mp4 -frames:v 1 out/stills/$t.jpg; done
+          python3 engines/skill-3-archival-blueprint-doc/films/archival-salem-01/mix.py out/mix.wav
+          ffmpeg -y -v error -i out/silent.mp4 -i out/mix.wav -map 0:v -map 1:a -c:v copy -c:a aac -b:a 320k -ar 48000 -t 41.000 -movflags +faststart out/archival-salem.mp4
+          python3 engines/skill-3-archival-blueprint-doc/scripts/qa_verify.py --mode full --video "$GITHUB_WORKSPACE/out/archival-salem.mp4" | tee out/qa-report.txt
+          ffmpeg -hide_banner -i out/archival-salem.mp4 -af ebur128=peak=true:framelog=quiet -f null - 2>&1 | tail -20 | tee out/audio-report.txt
+          ffprobe -v error -show_entries stream=width,height,r_frame_rate,codec_name,nb_frames -show_entries format=duration,size -of default=nw=1 out/archival-salem.mp4 | tee out/probe.txt
+          for t in 2.0 6.5 13.5 23.5 31.5 38.5; do ffmpeg -y -v error -ss $t -i out/archival-salem.mp4 -frames:v 1 out/stills/$t.jpg; done
           ls -lh out out/stills
       - uses: actions/upload-artifact@v4
         with:
-          name: archival-proof
+          name: archival-salem-product
           path: |
-            out/archival-proof.mp4
+            out/archival-salem.mp4
             out/stills/*.jpg
             out/probe.txt
             out/audio-report.txt

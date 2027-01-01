@@ -1,0 +1,10 @@
+body{background:#14171A}.studio-shell{padding:0}.viewport-frame{box-shadow:none}
+.caption{position:absolute;z-index:80;left:70px;right:70px;bottom:92px;min-height:118px;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px 14px;padding:22px 30px;border-radius:28px;background:rgba(20,23,26,.78);border:1px solid rgba(247,245,240,.28);box-shadow:0 22px 55px rgba(0,0,0,.42);font-size:43px;font-weight:800;line-height:1.45;text-align:center;color:#F7F5F0}
+.caption span{opacity:.42;transform:translateY(8px) scale(.96)}
+.caption span.on{opacity:1;color:#F2C94C;transform:translateY(0) scale(1.06)}
+.caption span.done{opacity:.92;transform:none}
+.hook-badge{position:absolute;z-index:90;top:76px;right:64px;padding:16px 28px;background:#D92B2B;color:#F7F5F0;border:3px solid #F7F5F0;border-radius:8px;font-size:38px;font-weight:900;transform:rotate(-3deg);box-shadow:0 18px 42px rgba(0,0,0,.4)}
+.archival-red-stamp{font-size:190px}.concrete-subtitle{font-size:46px!important;line-height:1.5!important;font-weight:800}
+.blueprint-center-title h2{font-size:64px!important}.bp-note{font-size:34px!important}
+.hardware-header h2{font-size:62px!important}.hardware-specs-panel li{font-size:34px!important;line-height:1.55!important}
+.outro-cluster h2{font-size:92px!important}.outro-cluster p{font-size:42px!important;line-height:1.55!important}
