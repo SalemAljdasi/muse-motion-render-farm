@@ -90,6 +90,21 @@ jobs:
           ffmpeg -y -v error -i out/video.mp4 -i out/voice_pad.wav -filter_complex "[1:a]$(cat out/ln_filter.txt)[a]" -map 0:v -map "[a]" -c:v copy -c:a aac -b:a 192k -shortest out/final.mp4
           ffmpeg -i out/final.mp4 -af loudnorm=print_format=json -f null - 2> out/loudness.txt || true
           grep -A12 '"input_i"' out/loudness.txt || true
+          python3 - <<'PYEOF2'
+          import json,re,subprocess
+          for attempt in range(3):
+              s=open("out/loudness.txt").read(); m=re.search(r"\{[^{}]*\"input_i\"[^}]*\}",s,re.S)
+              if not m: break
+              d=json.loads(m.group(0)); i,tp=float(d["input_i"]),float(d["input_tp"])
+              print(f"loudness attempt {attempt}: {i} LUFS TP {tp}")
+              if abs(i+15)<=0.2 and tp<=-1.2: break
+              gain=-15.0-i
+              subprocess.run(["ffmpeg","-y","-v","error","-i","out/final.mp4","-af",f"volume={gain:.2f}dB,alimiter=limit=0.85:level=false","-c:v","copy","-c:a","aac","-b:a","192k","out/final2.mp4"],check=True)
+              subprocess.run(["mv","out/final2.mp4","out/final.mp4"],check=True)
+              with open("out/loudness.txt","w") as f:
+                  subprocess.run(["ffmpeg","-i","out/final.mp4","-af","loudnorm=print_format=json","-f","null","-"],stderr=f)
+          PYEOF2
+          grep -A12 '"input_i"' out/loudness.txt || true
           FDUR=$(ffprobe -v error -show_entries format=duration -of csv=p=0 out/final.mp4)
           for spec in "3 qa1" "11 qa2" "20 qa3" "27 qa4" "28 qa5"; do set -- $spec; ffmpeg -y -v error -ss "$1" -i out/final.mp4 -frames:v 1 "out/qa-$2.jpg"; done
           ffprobe -v error -show_format -show_streams -of json out/final.mp4 > out/probe.json
