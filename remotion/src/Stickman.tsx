@@ -131,7 +131,7 @@ export const StickmanPro:React.FC=()=>{
         <span dir="ltr" style={{fontSize:32,fontWeight:800,color:COBALT,direction:'ltr',unicodeBidi:'isolate'}}>{STEPS.filter(s=>t>=s.done).length}/3</span>
       </div>
       {STEPS.map((s,i)=>{const shown=t>=s.at;const active=shown&&t<s.done;const done=t>=s.done;const k=spring({frame:Math.max(0,(t-s.at)*fps),fps,config:{damping:12,stiffness:160}});const ck=spring({frame:Math.max(0,(t-s.done)*fps),fps,config:{damping:8,stiffness:220}});
-        return <div key={i} style={{display:'flex',alignItems:'center',gap:20,padding:'13px 18px',marginBottom:10,borderRadius:26,background:active?'#dbe7ff':done?'#dcf5e6':'#f3f4f6',border:`4px solid ${active?COBALT:done?GREEN:'#d1d5db'}`,opacity:shown?(done?0.82:1):0.32,transform:`translateX(${shown?(1-k)*140:60}px) scale(${active?1.025:1})`,direction:'rtl'}}>
+        return <div key={i} style={{display:'flex',alignItems:'center',gap:20,padding:'13px 18px',marginBottom:10,borderRadius:26,background:active?'#dbe7ff':done?'#dcf5e6':'#f3f4f6',border:`4px solid ${active?COBALT:done?GREEN:'#d1d5db'}`,opacity:shown?(done?0.82:1):0.32,transform:`translateX(${shown?(1-k)*-140:-60}px) scale(${active?1.025:1})`,direction:'rtl'}}>
           <div style={{width:64,height:64,flex:'0 0 64px',borderRadius:'50%',background:done?GREEN:active?COBALT:'#9ca3af',color:'#fff',display:'flex',alignItems:'center',justifyContent:'center',fontSize:36,fontWeight:800,transform:`scale(${done?0.7+0.45*ck:1})`}}>{done?<Check size={42} strokeWidth={3.4}/>:i+1}</div>
           <div style={{textAlign:'right'}}>
             <div style={{fontSize:40,fontWeight:800,color:INK,lineHeight:1.4,textDecoration:done?'line-through':'none'}}>{shown?s.title:'؟؟؟'}</div>

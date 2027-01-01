@@ -80,7 +80,7 @@ const Character:React.FC<{t:number}>=({t})=>{
     {beads}
     {/* head: serene, white cap, gentle closed-eye calm */}
     <circle cx={headX} cy={headY} r="84" fill="#e8c39a" stroke={OBSIDIAN} strokeWidth="10"/>
-    <path d={`M ${headX-84} ${headY-18} a 84 84 0 0 1 168 0 l 0 -14 a 84 60 0 0 0 -168 0 Z`} fill="#ffffff" stroke={OBSIDIAN} strokeWidth="8"/>
+    <path d={`M ${headX-86} ${headY-6} a 86 86 0 0 1 172 0 Z`} fill="#ffffff" stroke={OBSIDIAN} strokeWidth="8"/><path d={`M ${headX-86} ${headY-14} a 86 86 0 0 1 172 0`} fill="none" stroke={GOLD} strokeWidth="10"/>
     <path d={`M ${headX-52} ${headY+16} q 18 12 36 0`} fill="none" stroke={OBSIDIAN} strokeWidth="9" strokeLinecap="round"/>
     <path d={`M ${headX+16} ${headY+16} q 18 12 36 0`} fill="none" stroke={OBSIDIAN} strokeWidth="9" strokeLinecap="round"/>
     <path d={`M ${headX-24} ${headY+52} q 24 14 48 0`} fill="none" stroke={OBSIDIAN} strokeWidth="9" strokeLinecap="round"/>
@@ -133,7 +133,7 @@ export const MishkatStickman:React.FC=()=>{
       {STEPS.map((s,i)=>{const shown=t>=s.at;const active=shown&&t<s.done;const done=t>=s.done;
         const k=spring({frame:Math.max(0,(t-s.at)*fps),fps,config:{damping:12,stiffness:160}});
         const ck=spring({frame:Math.max(0,(t-s.done)*fps),fps,config:{damping:8,stiffness:220}});
-        return <div key={i} style={{display:'flex',alignItems:'center',gap:20,padding:'12px 18px',marginBottom:10,borderRadius:26,background:active?'#e2f0e8':done?'#f3e9cf':'#f1ead8',border:`4px solid ${active?EMERALD:done?GOLD:'#d8cba6'}`,opacity:shown?(done?0.85:1):0.32,transform:`translateX(${shown?(1-k)*140:60}px) scale(${active?1.025:1})`,direction:'rtl'}}>
+        return <div key={i} style={{display:'flex',alignItems:'center',gap:20,padding:'12px 18px',marginBottom:10,borderRadius:26,background:active?'#e2f0e8':done?'#f3e9cf':'#f1ead8',border:`4px solid ${active?EMERALD:done?GOLD:'#d8cba6'}`,opacity:shown?(done?0.85:1):0.32,transform:`translateX(${shown?(1-k)*-140:-60}px) scale(${active?1.025:1})`,direction:'rtl'}}>
           <div style={{width:64,height:64,flex:'0 0 64px',borderRadius:'50%',background:done?GOLD:active?EMERALD:'#a89a76',color:'#fff',display:'flex',alignItems:'center',justifyContent:'center',fontSize:36,fontWeight:800,transform:`scale(${done?0.7+0.45*ck:1})`}}>{done?<Check size={42} strokeWidth={3.4}/>:i+1}</div>
           <div style={{textAlign:'right'}}>
             <div style={{fontSize:40,fontWeight:800,color:OBSIDIAN,lineHeight:1.45,textDecoration:done?'line-through':'none'}}>{shown?s.title:'؟؟؟'}</div>
@@ -141,7 +141,7 @@ export const MishkatStickman:React.FC=()=>{
           </div>
           {active&&<div style={{marginRight:'auto',width:22,height:22,borderRadius:'50%',background:GOLD,transform:`scale(${1+0.35*Math.sin(t*8)})`}}/>}
         </div>;})}
-      <div style={{textAlign:'center',fontSize:28,fontWeight:800,color:EMERALD,lineHeight:1.45}}>@mishkat.aldhikr</div>
+      <div dir="ltr" style={{textAlign:'center',fontSize:28,fontWeight:800,color:EMERALD,lineHeight:1.45,direction:'ltr',unicodeBidi:'isolate'}}>@mishkat.aldhikr</div>
     </div>
   </AbsoluteFill>;
 };
