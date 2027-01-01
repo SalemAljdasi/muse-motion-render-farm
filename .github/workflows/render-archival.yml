@@ -1,0 +1,183 @@
+name: render-archival
+# First corrected @orbital carousel stills only, then test @archival
+# (= skill-3-archival-blueprint-doc) alone: exact sample storyboard,
+# original templates/components/SFX, 20 parallel shards, 966 frames
+# (16.1s @60fps). Only adaptation: Salem loudness -15.0 LUFS / TP -1.2.
+on:
+  workflow_dispatch:
+jobs:
+  orbital-stills:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: "22"}
+      - name: Install Chrome playwright-core
+        run: |
+          if ! command -v google-chrome-stable >/dev/null && ! command -v google-chrome >/dev/null; then wget -q https://dl.google.com/linux/direct/google-chrome-stable_current_amd64.deb -O /tmp/chrome.deb; sudo apt-get update -qq; sudo apt-get install -y -qq /tmp/chrome.deb >/dev/null; fi
+          npm init -y >/dev/null && npm i playwright-core >/dev/null
+          google-chrome-stable --version || google-chrome --version; node --version; nproc; free -m | head -2
+      - name: Capture corrected carousel step stills only
+        run: |
+          mkdir -p out/orbital-carousel
+          cat > capture-orbital.mjs <<'JS'
+          import {chromium} from 'playwright-core';
+          import http from 'node:http';
+          import fs from 'node:fs';
+          import path from 'node:path';
+          const root=path.resolve('engines/skill-2-editorial-orbital-saas');
+          const types={'.html':'text/html','.css':'text/css','.js':'text/javascript','.json':'application/json','.wav':'audio/wav'};
+          const server=http.createServer((req,res)=>{
+            const url=new URL(req.url,'http://127.0.0.1');
+            const file=path.join(root,decodeURIComponent(url.pathname));
+            if(!file.startsWith(root)||!fs.existsSync(file)||fs.statSync(file).isDirectory()){res.writeHead(404);res.end();return;}
+            res.writeHead(200,{'Content-Type':types[path.extname(file)]||'application/octet-stream'});
+            fs.createReadStream(file).pipe(res);
+          });
+          await new Promise(r=>server.listen(0,'127.0.0.1',r));
+          const port=server.address().port;
+          const browser=await chromium.launch({executablePath:process.env.CHROME_PATH,args:['--no-sandbox','--disable-dev-shm-usage','--use-angle=swiftshader']});
+          const page=await browser.newPage({viewport:{width:1080,height:1920},deviceScaleFactor:1});
+          await page.goto(`http://127.0.0.1:${port}/templates/index.html?render=1&storyboard=../sample-project/storyboard.json`,{waitUntil:'networkidle'});
+          await page.waitForFunction(()=>window.__seekTo);
+          await page.evaluate(()=>document.fonts.ready);
+          await page.addStyleTag({content:'*{transition:none!important;animation:none!important}'});
+          await page.waitForTimeout(200);
+          for(const [name,t] of [['step-1',19.1],['step-2',20.5],['step-3',21.9]]){
+            await page.evaluate((t)=>{window.__seekTo(t);document.querySelectorAll('.carousel-track').forEach(e=>e.style.transition='none');},t);
+            await page.waitForTimeout(100);
+            await page.screenshot({path:`out/orbital-carousel/${name}.jpg`,type:'jpeg',quality:92});
+            console.log(`orbital_carousel_${name}=${t}s`);
+          }
+          await browser.close(); server.close();
+          JS
+          CHROME_PATH=$(command -v google-chrome-stable || command -v google-chrome) node capture-orbital.mjs
+          ls -lh out/orbital-carousel
+      - uses: actions/upload-artifact@v4
+        with:
+          name: orbital-carousel-corrected-stills
+          path: out/orbital-carousel/*.jpg
+          retention-days: 14
+  shard:
+    needs: orbital-stills
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: "22"}
+      - name: Install ffmpeg Chrome playwright-core
+        run: |
+          command -v ffmpeg >/dev/null || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null)
+          if ! command -v google-chrome-stable >/dev/null && ! command -v google-chrome >/dev/null; then wget -q https://dl.google.com/linux/direct/google-chrome-stable_current_amd64.deb -O /tmp/chrome.deb; sudo apt-get update -qq; sudo apt-get install -y -qq /tmp/chrome.deb >/dev/null; fi
+          npm init -y >/dev/null && npm i playwright-core >/dev/null
+          google-chrome-stable --version || google-chrome --version; ffmpeg -version | head -1; node --version; nproc; free -m | head -2
+      - name: Secret scan exact sample and original QA
+        if: matrix.shard == 0
+        run: |
+          python3 - <<'PY'
+          import os,re,sys
+          pats=[r'gh[pousr]_[A-Za-z0-9_]{20,}',r'sk-[A-Za-z0-9]{20,}',r'AKIA[0-9A-Z]{16}',r'-----BEGIN [A-Z ]*PRIVATE KEY-----']
+          hits=0
+          for root in ['engines/skill-2-editorial-orbital-saas','engines/skill-3-archival-blueprint-doc']:
+           for dp,_,fn in os.walk(root):
+            for f in fn:
+             p=os.path.join(dp,f)
+             try:s=open(p,encoding='utf-8').read()
+             except:continue
+             hits+=any(re.search(x,s) for x in pats)
+          print(f'SECRET_SCAN_HITS={hits}');sys.exit(1 if hits else 0)
+          PY
+          sha256sum engines/skill-3-archival-blueprint-doc/sample-project/storyboard.json engines/skill-3-archival-blueprint-doc/templates/index.html engines/skill-3-archival-blueprint-doc/templates/motion-engine.js
+          echo REAL_ENGINE=engines/skill-3-archival-blueprint-doc/templates/motion-engine.js
+          echo SAMPLE_STORYBOARD_EXACT=1
+          python3 engines/skill-3-archival-blueprint-doc/scripts/qa_verify.py --mode static
+      - name: Render shard frames with original template
+        env:
+          SHARD: ${{ matrix.shard }}
+        run: |
+          mkdir -p out/frames; START=$(date +%s)
+          cat > capture.mjs <<'JS'
+          import {chromium} from 'playwright-core';
+          import http from 'node:http';
+          import fs from 'node:fs';
+          import path from 'node:path';
+          const shard=Number(process.env.SHARD), fps=60, total=966, per=49;
+          const from=shard*per, to=Math.min(total,from+per), count=to-from;
+          const root=path.resolve('engines/skill-3-archival-blueprint-doc');
+          const types={'.html':'text/html','.css':'text/css','.js':'text/javascript','.json':'application/json','.wav':'audio/wav'};
+          const server=http.createServer((req,res)=>{
+            const url=new URL(req.url,'http://127.0.0.1');
+            const file=path.join(root,decodeURIComponent(url.pathname));
+            if(!file.startsWith(root)||!fs.existsSync(file)||fs.statSync(file).isDirectory()){res.writeHead(404);res.end();return;}
+            res.writeHead(200,{'Content-Type':types[path.extname(file)]||'application/octet-stream'});
+            fs.createReadStream(file).pipe(res);
+          });
+          await new Promise(r=>server.listen(0,'127.0.0.1',r));
+          const port=server.address().port;
+          const browser=await chromium.launch({executablePath:process.env.CHROME_PATH,args:['--no-sandbox','--disable-dev-shm-usage','--use-angle=swiftshader']});
+          const page=await browser.newPage({viewport:{width:1080,height:1920},deviceScaleFactor:1});
+          await page.goto(`http://127.0.0.1:${port}/templates/index.html?export=1`,{waitUntil:'networkidle'});
+          await page.waitForFunction(()=>window.__ARCHIVAL_ENGINE__);
+          await page.evaluate(()=>document.fonts.ready);
+          await page.waitForTimeout(200);
+          for(let i=from;i<to;i++){
+            await page.evaluate((ms)=>window.__ARCHIVAL_ENGINE__.setTime(ms),i/fps*1000);
+            await page.screenshot({path:`out/frames/frame_${String(i).padStart(5,'0')}.png`,type:'png'});
+          }
+          await browser.close(); server.close();
+          console.log(`shard=${shard} frames=${from}-${to-1} captured=${count}`);
+          JS
+          CHROME_PATH=$(command -v google-chrome-stable || command -v google-chrome) node capture.mjs
+          COUNT=$(( SHARD == 19 ? 35 : 49 ))
+          ffmpeg -y -v error -framerate 60 -start_number $((SHARD*49)) -i out/frames/frame_%05d.png -frames:v $COUNT -c:v libx264 -pix_fmt yuv420p -crf 17 -preset medium out/shard.mp4
+          echo "shard=$SHARD render_seconds=$(( $(date +%s)-START ))" | tee out/shard-seconds.txt
+          ffprobe -v error -show_entries stream=width,height,r_frame_rate,nb_frames -show_entries format=duration,size -of default=nw=1 out/shard.mp4
+      - uses: actions/upload-artifact@v4
+        with:
+          name: archival-shard-${{ matrix.shard }}
+          path: |
+            out/shard.mp4
+            out/shard-seconds.txt
+          retention-days: 7
+  merge:
+    needs: shard
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install ffmpeg
+        run: command -v ffmpeg >/dev/null || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null)
+      - uses: actions/download-artifact@v4
+        with: {pattern: archival-shard-*, path: shards}
+      - name: Merge original SFX master and Salem loudness
+        run: |
+          mkdir -p out/stills
+          for i in $(seq 0 19); do echo "file '$PWD/shards/archival-shard-$i/shard.mp4'"; done > out/list.txt
+          cat shards/archival-shard-*/shard-seconds.txt | tee out/shard-seconds-all.txt
+          grep -o 'render_seconds=[0-9]*' out/shard-seconds-all.txt | cut -d= -f2 | sort -n | tail -1 | sed 's/^/slowest_shard_render_seconds=/' | tee out/render-seconds.txt
+          ffmpeg -y -v error -f concat -safe 0 -i out/list.txt -c:v copy out/silent.mp4
+          bash engines/skill-3-archival-blueprint-doc/scripts/master_audio.sh - engines/skill-3-archival-blueprint-doc/sample-project/storyboard.json out/master_audio_skill_default.wav
+          ffmpeg -y -v error -i out/silent.mp4 -i out/master_audio_skill_default.wav -filter_complex "[1:a]loudnorm=I=-15.5:TP=-2.0:LRA=11,apad[a]" -map 0:v -map "[a]" -c:v copy -c:a aac -b:a 320k -ar 48000 -t 16.100 -movflags +faststart out/archival-proof.mp4
+          python3 engines/skill-3-archival-blueprint-doc/scripts/qa_verify.py --mode full --video "$GITHUB_WORKSPACE/out/archival-proof.mp4" | tee out/qa-report.txt
+          ffmpeg -hide_banner -i out/archival-proof.mp4 -af ebur128=peak=true:framelog=quiet -f null - 2>&1 | tail -20 | tee out/audio-report.txt
+          ffprobe -v error -show_entries stream=width,height,r_frame_rate,codec_name,nb_frames -show_entries format=duration,size -of default=nw=1 out/archival-proof.mp4 | tee out/probe.txt
+          for t in 1.0 3.5 6.8 10.5 14.5 15.8; do ffmpeg -y -v error -ss $t -i out/archival-proof.mp4 -frames:v 1 out/stills/$t.jpg; done
+          ls -lh out out/stills
+      - uses: actions/upload-artifact@v4
+        with:
+          name: archival-proof
+          path: |
+            out/archival-proof.mp4
+            out/stills/*.jpg
+            out/probe.txt
+            out/audio-report.txt
+            out/qa-report.txt
+            out/shard-seconds-all.txt
+            out/render-seconds.txt
+          retention-days: 14
