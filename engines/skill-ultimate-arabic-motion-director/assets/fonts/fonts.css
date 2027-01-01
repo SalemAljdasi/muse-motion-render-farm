@@ -1,0 +1,26 @@
+/* Master Arabic Motion Director — Typography Stack
+ * Offline-first stack: uses installed Noto Kufi Arabic / Noto Sans Arabic / Noto Naskh Arabic
+ * for instant deterministic rendering inside headless Chromium with zero network stalls.
+ * Maps preferred families (Alexandria, Cairo, IBM Plex Sans Arabic, Amiri, El Messiri) first
+ * when installed locally in Soso/Muse or desktop environments.
+ */
+
+:root {
+  --font-display-arabic: 'Alexandria', 'Cairo', 'Noto Kufi Arabic', 'Noto Sans Arabic', sans-serif;
+  --font-editorial-arabic: 'El Messiri', 'Amiri', 'Noto Naskh Arabic', serif;
+  --font-body-arabic: 'IBM Plex Sans Arabic', 'Cairo', 'Noto Sans Arabic', sans-serif;
+  --font-kashida-arabic: 'Cairo', 'Noto Kufi Arabic', 'Noto Sans Arabic', sans-serif;
+  --font-latin-italic: 'Playfair Display', Georgia, 'DejaVu Serif', serif;
+  --font-mono: 'DejaVu Sans Mono', ui-monospace, SFMono-Regular, monospace;
+}
+
+.font-display { font-family: var(--font-display-arabic); }
+.font-editorial { font-family: var(--font-editorial-arabic); }
+.font-body { font-family: var(--font-body-arabic); }
+.font-kashida { font-family: var(--font-kashida-arabic); }
+.font-latin-accent {
+  font-family: var(--font-latin-italic);
+  font-style: italic;
+  direction: ltr;
+  unicode-bidi: isolate;
+}

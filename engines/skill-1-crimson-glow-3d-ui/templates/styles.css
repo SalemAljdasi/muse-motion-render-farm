@@ -1,0 +1,640 @@
+/* Skill 1: Crimson Glow 3D Dark-to-Light Contrast UI Reel
+ * Exact 1080x1920 RTL stylesheet synced to design-tokens.json
+ */
+
+:root {
+  --canvas-w: 1080px;
+  --canvas-h: 1920px;
+
+  --obsidian-bg: #0B0506;
+  --crimson-glow: #E02418;
+  --accent-vermilion: #FF3B1F;
+  --crimson-deep: #6F0E0A;
+  --crimson-highlight: #FF7A63;
+  --light-canvas: #F4F6FA;
+  --light-canvas-edge: #E8ECF3;
+  --pure-card-white: #FFFFFF;
+  --ink-dark: #121212;
+  --secondary-gray: #666B75;
+
+  --safe-top: 140px;
+  --safe-bottom: 260px;
+  --safe-side: 84px;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  width: 100%;
+  height: 100%;
+  background: #070405;
+  font-family: var(--font-display, 'Cairo', 'IBM Plex Sans Arabic', sans-serif);
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  direction: rtl;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* Viewport scaler keeps 1080x1920 exact inside any desktop browser */
+.viewport-shell {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+}
+
+.stage-frame {
+  position: relative;
+  width: var(--canvas-w);
+  height: var(--canvas-h);
+  transform-origin: center center;
+  overflow: hidden;
+  background: var(--obsidian-bg);
+  border-radius: 0;
+  box-shadow: 0 32px 96px rgba(0, 0, 0, 0.72);
+}
+
+/* Dark and Light Phase Backgrounds */
+.bg-dark,
+.bg-light {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.bg-dark {
+  background:
+    radial-gradient(circle at 50% 47%, rgba(224, 36, 24, 0.62) 0%, rgba(111, 14, 10, 0.32) 34%, rgba(11, 5, 6, 0.96) 72%),
+    var(--obsidian-bg);
+  z-index: 1;
+}
+
+.bg-light {
+  background: radial-gradient(circle at 50% 46%, #FFFFFF 0%, var(--light-canvas) 62%, var(--light-canvas-edge) 100%);
+  z-index: 2;
+  opacity: 0;
+  clip-path: polygon(0 100%, 100% 100%, 100% 100%, 0 100%);
+}
+
+/* Subtle diagonal corner shadow ribbons on Dark Phase */
+.dark-corner-rib {
+  position: absolute;
+  width: 620px;
+  height: 92px;
+  background: linear-gradient(90deg, rgba(224, 36, 24, 0.25), rgba(111, 14, 10, 0.08));
+  transform: rotate(-38deg);
+  pointer-events: none;
+  z-index: 2;
+  border-top: 1px solid rgba(255, 92, 69, 0.22);
+  border-bottom: 1px solid rgba(255, 92, 69, 0.14);
+}
+.dark-corner-rib.rib-tl { top: 150px; left: -175px; }
+.dark-corner-rib.rib-br { bottom: 165px; right: -175px; }
+
+/* Ember particles */
+.embers-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.ember {
+  position: absolute;
+  border-radius: 50%;
+  background: radial-gradient(circle, #FFD2C6 0%, var(--accent-vermilion) 45%, rgba(224, 36, 24, 0) 75%);
+  will-change: transform, opacity;
+}
+
+/* Global subtle grain */
+.grain-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 40;
+  pointer-events: none;
+  opacity: 0.04;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.9) 0.6px, transparent 0.6px);
+  background-size: 6px 6px;
+}
+
+/* Top-left persistent watermark emblem */
+.brand-watermark {
+  position: absolute;
+  top: 74px;
+  left: 72px;
+  z-index: 35;
+  width: 66px;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+}
+
+/* Scene containers */
+.scene {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: var(--safe-top) var(--safe-side) var(--safe-bottom);
+  pointer-events: none;
+  opacity: 0;
+  z-index: 10;
+}
+
+/* ── Beat 1: 3D Extruded Bevel Title ───────────────────────────── */
+.extruded-title-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  perspective: 1100px;
+}
+
+.extruded-title-stack {
+  position: relative;
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: 248px;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  transform-style: preserve-3d;
+  user-select: none;
+  white-space: nowrap;
+}
+
+.title-3d-layer,
+.title-3d-rim {
+  position: absolute;
+  inset: 0;
+  text-align: center;
+}
+
+.title-3d-rim {
+  color: transparent;
+  -webkit-text-stroke: 5px rgba(255, 214, 204, 0.88);
+  transform: translate3d(-2px, -3px, 4px);
+  filter: drop-shadow(0 0 28px rgba(255, 59, 31, 0.8));
+}
+
+.title-3d-face {
+  position: relative;
+  display: inline-block;
+  background: linear-gradient(180deg, #FFB5A6 0%, var(--accent-vermilion) 46%, #B8150E 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 28px 66px rgba(224, 36, 24, 0.65));
+  transform: translate3d(0, 0, 8px);
+}
+
+.title-3d-sparkle {
+  position: absolute;
+  width: 26px;
+  height: 26px;
+  background: radial-gradient(circle, #FFFFFF 0%, rgba(255, 190, 175, 0.85) 35%, transparent 72%);
+  border-radius: 50%;
+  filter: blur(0.4px);
+}
+.title-3d-sparkle.sparkle-a { top: 28px; left: 26px; }
+.title-3d-sparkle.sparkle-b { bottom: 38px; right: 18px; width: 20px; height: 20px; }
+
+/* ── Beat 2: 3D Floating Glassmorphic Cards ────────────────────── */
+.scene-features {
+  gap: 58px;
+}
+
+.glass-stage {
+  position: relative;
+  width: 960px;
+  height: 580px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  perspective: 1400px;
+}
+
+.orbital-arcs-svg {
+  position: absolute;
+  width: 1080px;
+  height: 760px;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  z-index: 1;
+}
+
+.glass-cards-deck {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  z-index: 2;
+}
+
+.glass-card {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  border-radius: 34px;
+  background: linear-gradient(145deg, rgba(255, 92, 62, 0.96) 0%, rgba(224, 36, 24, 0.90) 50%, rgba(145, 16, 12, 0.94) 100%);
+  border: 2px solid rgba(255, 224, 218, 0.62);
+  overflow: hidden;
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  will-change: transform, opacity;
+}
+
+.glass-card-center {
+  width: 340px;
+  height: 416px;
+  margin-left: -170px;
+  margin-top: -208px;
+  z-index: 5;
+  box-shadow:
+    0 34px 80px rgba(0, 0, 0, 0.65),
+    0 0 64px rgba(255, 59, 31, 0.38),
+    inset 0 2px 0 rgba(255, 255, 255, 0.72);
+}
+
+.glass-card-left {
+  width: 286px;
+  height: 346px;
+  margin-left: -405px;
+  margin-top: -158px;
+  z-index: 3;
+  opacity: 0.95;
+  box-shadow:
+    0 24px 56px rgba(0, 0, 0, 0.56),
+    0 0 42px rgba(224, 36, 24, 0.28),
+    inset 0 1px 0 rgba(255, 255, 255, 0.5);
+}
+
+.glass-card-right {
+  width: 286px;
+  height: 346px;
+  margin-left: 119px;
+  margin-top: -158px;
+  z-index: 3;
+  opacity: 0.95;
+  box-shadow:
+    0 24px 56px rgba(0, 0, 0, 0.56),
+    0 0 42px rgba(224, 36, 24, 0.28),
+    inset 0 1px 0 rgba(255, 255, 255, 0.5);
+}
+
+.glass-card-sheen {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(128deg, rgba(255, 255, 255, 0.44) 0%, rgba(255, 255, 255, 0.08) 42%, rgba(255, 255, 255, 0) 64%);
+  pointer-events: none;
+}
+
+.glass-card-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 28px;
+}
+
+.card-icon-svg {
+  width: 170px;
+  height: 170px;
+  filter: drop-shadow(0 8px 20px rgba(0, 0, 0, 0.25));
+}
+
+.glass-card-center .card-icon-svg {
+  width: 205px;
+  height: 205px;
+}
+
+.glass-card-dots {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  justify-content: center;
+}
+.glass-card-dots span {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.65);
+}
+.glass-card-dots span:nth-child(2) {
+  background: #FFFFFF;
+}
+
+.card-glint {
+  position: absolute;
+  width: 30px;
+  height: 30px;
+  background: radial-gradient(circle, #FFFFFF 0%, rgba(255, 255, 255, 0.7) 28%, transparent 72%);
+  pointer-events: none;
+}
+.card-glint.glint-hero { top: 22px; left: 26px; }
+.card-glint.glint-side { bottom: 38px; right: 20px; width: 22px; height: 22px; }
+
+.features-copy {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 26px;
+  z-index: 6;
+}
+
+.features-headline {
+  font-size: 102px;
+  font-weight: 900;
+  color: #FFFFFF;
+  line-height: 1.1;
+  text-align: center;
+  text-shadow: 0 12px 36px rgba(0, 0, 0, 0.55);
+}
+
+.features-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 18px 64px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #FF5136 0%, var(--crimson-glow) 100%);
+  color: #FFFFFF;
+  font-size: 62px;
+  font-weight: 800;
+  border: 2px solid rgba(255, 194, 184, 0.68);
+  box-shadow: 0 18px 46px rgba(224, 36, 24, 0.52), inset 0 2px 0 rgba(255, 255, 255, 0.45);
+}
+
+/* ── Glossy Diagonal Crimson Ribbons ──────────────────────────── */
+.ribbon-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 15;
+  pointer-events: none;
+  opacity: 0;
+}
+
+.ribbon-top,
+.ribbon-bottom {
+  position: absolute;
+  left: -40px;
+  width: 1160px;
+  height: 540px;
+  filter: drop-shadow(0 18px 34px rgba(163, 18, 13, 0.25));
+  will-change: transform, opacity;
+}
+
+.ribbon-top { top: -20px; }
+.ribbon-bottom { bottom: -10px; }
+
+/* ── Beat 3: Light Canvas Interactive Cursor CTA ─────────────── */
+.scene-cta {
+  z-index: 20;
+}
+
+.cta-stage {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 28px;
+  width: 100%;
+}
+
+.cta-pill {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 34px;
+  min-width: 780px;
+  padding: 26px 34px 26px 28px;
+  border-radius: 999px;
+  background: var(--pure-card-white);
+  border: 2px solid rgba(18, 18, 18, 0.06);
+  box-shadow: 0 24px 62px rgba(18, 18, 18, 0.14), 0 8px 22px rgba(224, 36, 24, 0.08);
+  will-change: transform, opacity;
+}
+
+.cta-pill-text {
+  font-size: 76px;
+  font-weight: 900;
+  line-height: 1.08;
+  padding-inline-start: 28px;
+  white-space: nowrap;
+}
+
+.cta-word-dark { color: var(--ink-dark); }
+.cta-word-red { color: var(--crimson-glow); }
+
+.cta-arrow-wrap {
+  position: relative;
+  width: 118px;
+  height: 118px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.cta-arrow-btn {
+  position: relative;
+  z-index: 3;
+  width: 118px;
+  height: 118px;
+  border-radius: 50%;
+  border: none;
+  background: linear-gradient(180deg, #FF4F34 0%, var(--crimson-glow) 100%);
+  box-shadow: 0 14px 30px rgba(224, 36, 24, 0.42);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  will-change: transform;
+}
+
+.cta-ripple {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 59, 31, 0.45) 0%, rgba(224, 36, 24, 0.12) 60%, transparent 75%);
+  border: 4px solid rgba(255, 59, 31, 0.55);
+  opacity: 0;
+  transform: scale(0.8);
+  pointer-events: none;
+  z-index: 1;
+}
+
+.cta-subtext {
+  font-size: 70px;
+  font-weight: 900;
+  color: var(--ink-dark);
+  line-height: 1.15;
+  text-align: center;
+}
+
+.cta-caption {
+  font-family: var(--font-ui);
+  font-size: 48px;
+  font-weight: 600;
+  color: var(--secondary-gray);
+  line-height: 1.25;
+  text-align: center;
+}
+
+.cta-cursor {
+  position: absolute;
+  top: 90px;
+  left: 110px;
+  z-index: 30;
+  filter: drop-shadow(0 14px 20px rgba(18, 18, 18, 0.28));
+  pointer-events: none;
+  will-change: transform, opacity;
+}
+
+/* ── Beat 4: Profile & Emblem End Card ───────────────────────── */
+.scene-outro {
+  z-index: 22;
+}
+
+.outro-stage {
+  position: relative;
+  width: 100%;
+  height: 700px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.outro-profile,
+.outro-emblem {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 26px;
+  opacity: 0;
+  will-change: transform, opacity;
+}
+
+.avatar-card {
+  width: 248px;
+  height: 248px;
+  border-radius: 44px;
+  background: linear-gradient(145deg, #1E1112 0%, #0B0506 100%);
+  border: 5px solid var(--crimson-glow);
+  box-shadow: 0 24px 56px rgba(18, 18, 18, 0.24), 0 0 36px rgba(224, 36, 24, 0.42);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.avatar-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.avatar-monogram {
+  font-size: 92px;
+  font-weight: 900;
+  letter-spacing: -0.04em;
+  background: linear-gradient(180deg, #FFFFFF 0%, #FFB8AA 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.profile-name-ar {
+  font-size: 88px;
+  font-weight: 900;
+  color: var(--ink-dark);
+  line-height: 1.1;
+}
+
+.profile-name-lat {
+  font-family: var(--font-ui);
+  font-size: 52px;
+  font-weight: 700;
+  color: var(--crimson-glow);
+  letter-spacing: 0.01em;
+}
+
+.emblem-mark {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.emblem-handle {
+  display: inline-flex;
+  align-items: center;
+  gap: 16px;
+  font-family: var(--font-ui);
+  font-size: 48px;
+  font-weight: 700;
+  color: var(--ink-dark);
+}
+
+.ig-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ── Interactive Preview Controls (hidden during ?render=1) ─── */
+.preview-controls {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 10px 18px;
+  border-radius: 999px;
+  background: rgba(18, 12, 13, 0.88);
+  border: 1px solid rgba(255, 92, 69, 0.35);
+  color: #FFFFFF;
+  font-family: var(--font-ui);
+  font-size: 14px;
+  direction: ltr;
+  z-index: 999;
+}
+
+.preview-controls button {
+  padding: 6px 14px;
+  border-radius: 999px;
+  border: none;
+  background: var(--crimson-glow);
+  color: #FFFFFF;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.preview-controls input[type="range"] {
+  width: 240px;
+  accent-color: var(--accent-vermilion);
+}
+
+body.render-mode .preview-controls {
+  display: none;
+}

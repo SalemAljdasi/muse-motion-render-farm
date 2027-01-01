@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>الأرشيف التقني — قالب الوثائقي السيانوتيب (1080×1920 @ 60fps)</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <!-- SVG Ink Distress Filter for Archival Stamp -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <filter id="ink-distress">
+        <feTurbulence type="fractalNoise" baseFrequency="0.065" numOctaves="3" result="noise" />
+        <feDisplacementMap in="SourceGraphic" in2="noise" scale="4.2" xChannelSelector="R" yChannelSelector="G" />
+      </filter>
+    </defs>
+  </svg>
+
+  <main class="studio-shell">
+    <div id="viewport-frame" class="viewport-frame" role="img" aria-label="عرض وثائقي أرشيفي عربي">
+      <div id="camera-rig" class="camera-rig"></div>
+    </div>
+
+    <div class="transport-bar" dir="rtl">
+      <button id="toggle-play" type="button">تشغيل التسلسل</button>
+      <input id="scrubber" type="range" min="0" max="16100" step="16" value="0" />
+      <span id="timecode" dir="ltr">00:00.00 / 00:16.10</span>
+    </div>
+  </main>
+
+  <script src="./components/ConcreteStampTitle.js"></script>
+  <script src="./components/TapedPolaroidCutout.js"></script>
+  <script src="./components/CyanotypeBlueprintCard.js"></script>
+  <script src="./components/VintageHardwareShowcase.js"></script>
+  <script src="./components/FilmGrainOverlay.js"></script>
+  <script src="./motion-engine.js"></script>
+  <script>
+    (function () {
+      'use strict';
+      const DEFAULT_STORYBOARD = {
+        durationMs: 16100,
+        scenes: [
+          {
+            id: 'scene-01-concrete-stamp',
+            type: 'concrete-stamp',
+            startMs: 0,
+            endMs: 2200,
+            transitionIn: 'stamp-impact',
+            camera: { zoomStart: 1.0, zoomEnd: 1.07, shakeIntensity: 1.0 },
+            content: {
+              stampText: 'مايو',
+              dateStripText: '١٩٤٦',
+              subtitle: 'من ورشة صغيرة إلى معيار عالمي للهندسة',
+              archiveCode: 'DOC-ARC-1946'
+            }
+          },
+          {
+            id: 'scene-02-polaroid-collage',
+            type: 'polaroid-collage',
+            startMs: 2200,
+            endMs: 5000,
+            transitionIn: 'hard-cut',
+            camera: { zoomStart: 1.02, zoomEnd: 1.1, shakeIntensity: 1.2 },
+            content: {
+              stampText: 'مايو',
+              dateStripText: '١٩٤٦',
+              cutouts: [
+                { label: 'أكيو موريتا', role: 'الشريك المؤسس', year: '1946', tiltDeg: -7, slapDelayMs: 80 },
+                { label: 'ماسارو إيبوكا', role: 'المهندس الرئيسي', year: '1946', tiltDeg: 6, slapDelayMs: 760 }
+              ]
+            }
+          },
+          {
+            id: 'scene-03-blueprint-reveal',
+            type: 'blueprint-reveal',
+            startMs: 5000,
+            endMs: 8600,
+            transitionIn: 'whip-zoom',
+            camera: { zoomStart: 1.04, zoomEnd: 1.12, shakeIntensity: 0.9 },
+            content: {
+              sheetTitle: 'مخطط هندسة الصوت',
+              sheetCode: 'CYANO-BP // 04',
+              annotations: [
+                'مسجل الشريط المغناطيسي',
+                'مشغل الكاسيت المحمول',
+                'شاشة الأنبوب الكاثودي',
+                'محول الإشارة التناظرية'
+              ]
+            }
+          },
+          {
+            id: 'scene-04-hardware-showcase',
+            type: 'hardware-showcase',
+            startMs: 8600,
+            endMs: 12400,
+            transitionIn: 'paper-tear',
+            camera: { zoomStart: 1.0, zoomEnd: 1.09, shakeIntensity: 0.7 },
+            content: {
+              headline: 'من المختبر إلى كل بيت',
+              deviceModel: 'WM-1979',
+              deviceName: 'مشغل شريط تناظري محمول',
+              specs: [
+                'استجابة ترددية: 40Hz – 12kHz',
+                'هيكل ألمنيوم مؤكسد بالكوبالت',
+                'تغذية مزدوجة منخفضة الضجيج'
+              ]
+            }
+          },
+          {
+            id: 'scene-05-outro-stamp',
+            type: 'outro-stamp',
+            startMs: 12400,
+            endMs: 16100,
+            transitionIn: 'iris-fade',
+            camera: { zoomStart: 1.0, zoomEnd: 1.04, shakeIntensity: 0.4 },
+            content: {
+              brandTitle: 'الأرشيف التقني',
+              tagline: 'توثيق بصري للهندسة التي غيّرت العالم',
+              handle: '@archive.blueprint',
+              stampBadge: 'ملف مكتمل'
+            }
+          }
+        ]
+      };
+
+      const viewport = document.getElementById('viewport-frame');
+      const rig = document.getElementById('camera-rig');
+      const scrubber = document.getElementById('scrubber');
+      const timecode = document.getElementById('timecode');
+      const playBtn = document.getElementById('toggle-play');
+
+      function fitViewport() {
+        const params = new URLSearchParams(window.location.search);
+        if (params.get('export') === '1') {
+          document.body.classList.add('export-mode');
+          viewport.style.transform = 'scale(1)';
+          return;
+        }
+        const availW = window.innerWidth - 32;
+        const availH = window.innerHeight - 96;
+        const scale = Math.min(availW / 1080, availH / 1920, 1);
+        viewport.style.transform = `scale(${scale.toFixed(4)})`;
+      }
+
+      function createOutroStamp(content) {
+        const section = document.createElement('section');
+        section.className = 'scene-layer outro-stamp-scene';
+        section.innerHTML = `
+          <div class="outro-cluster">
+            <span class="outro-stamp-badge">${content.stampBadge || 'ملف مكتمل'}</span>
+            <h2>${content.brandTitle || 'الأرشيف التقني'}</h2>
+            <p>${content.tagline || ''}</p>
+            <span class="outro-handle" dir="ltr">${content.handle || '@archive.blueprint'}</span>
+          </div>
+        `;
+        return section;
+      }
+
+      function buildSceneElement(scene) {
+        const c = window.ArchivalComponents;
+        if (scene.type === 'concrete-stamp') return c.ConcreteStampTitle(scene.content);
+        if (scene.type === 'polaroid-collage') return c.TapedPolaroidCutout(scene.content);
+        if (scene.type === 'blueprint-reveal') return c.CyanotypeBlueprintCard(scene.content);
+        if (scene.type === 'hardware-showcase') return c.VintageHardwareShowcase(scene.content);
+        return createOutroStamp(scene.content || {});
+      }
+
+      const sceneEntries = DEFAULT_STORYBOARD.scenes.map((data) => {
+        const el = buildSceneElement(data);
+        rig.appendChild(el);
+        return { data, el };
+      });
+
+      const grain = window.ArchivalComponents.FilmGrainOverlay();
+      viewport.appendChild(grain);
+
+      const engine = new window.ArchivalMotionEngine({
+        cameraRig: rig,
+        grainElement: grain.querySelector('.film-grain-texture'),
+        scenes: sceneEntries,
+        durationMs: DEFAULT_STORYBOARD.durationMs,
+        onTimeUpdate: (ms, total) => {
+          scrubber.value = String(Math.round(ms));
+          timecode.textContent = `${(ms / 1000).toFixed(2).padStart(5, '0')}s / ${(total / 1000).toFixed(2).padStart(5, '0')}s`;
+        }
+      });
+
+      window.__ARCHIVAL_ENGINE__ = engine;
+      engine.setTime(0);
+
+      playBtn.addEventListener('click', () => {
+        const isPlaying = engine.toggle();
+        playBtn.textContent = isPlaying ? 'إيقاف مؤقت' : 'تشغيل التسلسل';
+      });
+
+      scrubber.addEventListener('input', (e) => {
+        engine.pause();
+        playBtn.textContent = 'تشغيل التسلسل';
+        engine.setTime(Number(e.target.value));
+      });
+
+      window.addEventListener('resize', fitViewport);
+      fitViewport();
+    })();
+  </script>
+</body>
+</html>

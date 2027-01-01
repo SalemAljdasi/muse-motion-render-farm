@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Crimson Glow 3D UI Reel — 1080×1920 @ 60fps</title>
+  <link rel="stylesheet" href="../assets/fonts/fonts.css" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="viewport-shell">
+    <div class="stage-frame" id="stage-frame" role="region" aria-label="Crimson Glow 3D UI Reel Canvas">
+      <!-- Backgrounds -->
+      <div class="bg-dark"></div>
+      <div class="dark-corner-rib rib-tl" aria-hidden="true"></div>
+      <div class="dark-corner-rib rib-br" aria-hidden="true"></div>
+      <div class="embers-layer" id="embers-layer" aria-hidden="true"></div>
+      <div class="bg-light" id="bg-light"></div>
+
+      <!-- Persistent Top-Left Watermark -->
+      <div class="brand-watermark" aria-hidden="true">
+        <svg viewBox="0 0 120 76" width="66" height="42">
+          <path id="watermark-dark-path" d="M12 64 C28 50, 34 32, 36 12 L62 12 L55 34 C50 48, 36 62, 12 64 Z M66 15 H114 L104 30 H78 L72 41 H96 L86 55 H58 L66 15 Z" fill="#FFFFFF"/>
+          <circle cx="50" cy="24" r="11" fill="#E02418"/>
+        </svg>
+      </div>
+
+      <!-- 4-Beat Scenes -->
+      <section class="scene scene-hook" id="scene-hook"></section>
+      <section class="scene scene-features" id="scene-features"></section>
+      <div id="ribbon-mount"></div>
+      <section class="scene scene-cta" id="scene-cta"></section>
+      <section class="scene scene-outro" id="scene-outro"></section>
+
+      <!-- Global Anti-Banding Grain -->
+      <div class="grain-layer" aria-hidden="true"></div>
+    </div>
+
+    <!-- Interactive Preview Scrubber (automatically hidden with ?render=1) -->
+    <div class="preview-controls" id="preview-controls">
+      <button type="button" id="btn-play">Pause</button>
+      <button type="button" id="btn-replay">Replay</button>
+      <input type="range" id="scrubber" min="0" max="8" step="0.016667" value="0" />
+      <span id="time-readout">0.00s / 8.00s</span>
+    </div>
+  </div>
+
+  <!-- Reusable Component Modules -->
+  <script src="./components/ExtrudedTitle3D.js"></script>
+  <script src="./components/FloatingGlassCard.js"></script>
+  <script src="./components/CrimsonRibbonWipe.js"></script>
+  <script src="./components/InteractiveCursorCTA.js"></script>
+  <script src="./components/ProfileEndCard.js"></script>
+  <script src="./motion-engine.js"></script>
+
+  <script>
+    (function () {
+      const params = new URLSearchParams(window.location.search);
+      const isRenderMode = params.get('render') === '1';
+      if (isRenderMode) {
+        document.body.classList.add('render-mode');
+      }
+
+      const stage = document.getElementById('stage-frame');
+      function fitViewport() {
+        if (isRenderMode) {
+          stage.style.transform = 'none';
+          return;
+        }
+        const availW = window.innerWidth - 40;
+        const availH = window.innerHeight - 96;
+        const scale = Math.min(availW / 1080, availH / 1920, 1);
+        stage.style.transform = 'scale(' + scale.toFixed(4) + ')';
+        stage.style.margin = '-' + ((1920 * (1 - scale)) / 2).toFixed(1) + 'px -' + ((1080 * (1 - scale)) / 2).toFixed(1) + 'px';
+      }
+      window.addEventListener('resize', fitViewport);
+      fitViewport();
+
+      let engine = window.Skill1MotionEngine.createEngine(window.Skill1MotionEngine.DEFAULT_STORYBOARD);
+      let playing = !isRenderMode;
+      let currentTime = 0;
+      let lastTs = null;
+
+      const scrubber = document.getElementById('scrubber');
+      const readout = document.getElementById('time-readout');
+      const btnPlay = document.getElementById('btn-play');
+      const btnReplay = document.getElementById('btn-replay');
+
+      function updateReadout(t) {
+        if (scrubber) scrubber.value = t.toFixed(3);
+        if (readout) readout.textContent = t.toFixed(2) + 's / ' + engine.duration.toFixed(2) + 's';
+      }
+
+      window.loadStoryboard = function (storyboard) {
+        engine = window.Skill1MotionEngine.createEngine(storyboard);
+        if (scrubber) scrubber.max = String(engine.duration);
+        engine.renderFrame(currentTime);
+        updateReadout(currentTime);
+      };
+
+      window.renderFrame = function (timeSeconds) {
+        currentTime = Number(timeSeconds) || 0;
+        engine.renderFrame(currentTime);
+        updateReadout(currentTime);
+      };
+
+      // Optional fetch when served over http(s)
+      const sbPath = params.get('storyboard');
+      if (sbPath && window.location.protocol.startsWith('http')) {
+        fetch(sbPath).then(function (r) { return r.json(); }).then(window.loadStoryboard).catch(function () {});
+      }
+
+      engine.renderFrame(0);
+      updateReadout(0);
+
+      if (!isRenderMode) {
+        btnPlay.addEventListener('click', function () {
+          playing = !playing;
+          btnPlay.textContent = playing ? 'Pause' : 'Play';
+          lastTs = null;
+        });
+        btnReplay.addEventListener('click', function () {
+          currentTime = 0;
+          playing = true;
+          btnPlay.textContent = 'Pause';
+          lastTs = null;
+        });
+        scrubber.addEventListener('input', function (e) {
+          playing = false;
+          btnPlay.textContent = 'Play';
+          window.renderFrame(parseFloat(e.target.value));
+        });
+
+        function tick(ts) {
+          if (playing) {
+            if (lastTs === null) lastTs = ts;
+            const dt = (ts - lastTs) / 1000;
+            lastTs = ts;
+            currentTime += dt;
+            if (currentTime > engine.duration) currentTime = 0;
+            engine.renderFrame(currentTime);
+            updateReadout(currentTime);
+          }
+          requestAnimationFrame(tick);
+        }
+        requestAnimationFrame(tick);
+      }
+    })();
+  </script>
+</body>
+</html>

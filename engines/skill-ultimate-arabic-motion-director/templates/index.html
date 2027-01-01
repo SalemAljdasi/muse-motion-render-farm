@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=1080, height=1920, initial-scale=1.0" />
+  <title>Ultimate Arabic Motion Director</title>
+  <link rel="stylesheet" href="../assets/fonts/fonts.css" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="viewport">
+    <div id="stage"></div>
+    <div id="transition-flash"></div>
+    <div id="film-grain"></div>
+    <div id="progress-rail"><div id="progress-fill"></div></div>
+  </div>
+
+  <!-- Components -->
+  <script src="components/KashidaStretchTitle.js"></script>
+  <script src="components/SelectionBoxReveal.js"></script>
+  <script src="components/MultiPlaneParallaxScene.js"></script>
+  <script src="components/NewspaperCutoutCard.js"></script>
+  <script src="components/ClotheslineStoryboard.js"></script>
+  <script src="components/HalftoneSpotlightStage.js"></script>
+  <script src="components/PriceStrikeContrast.js"></script>
+  <script src="components/DepthBehindSubjectTitle.js"></script>
+  <script src="components/StickerTapeLayer.js"></script>
+  <script src="components/GlossyOrbitalBadge.js"></script>
+
+  <!-- Core Engine -->
+  <script src="motion-engine.js"></script>
+  <script>
+    // Auto-load storyboard if URL param ?storyboard= is omitted and no inline config is injected
+    window.addEventListener('DOMContentLoaded', async () => {
+      if (window.__UAMD_STORYBOARD__) {
+        window.UAMD.init(window.__UAMD_STORYBOARD__);
+        return;
+      }
+      const params = new URLSearchParams(window.location.search);
+      const src = params.get('storyboard') || '../sample-project/ultimate-showcase.json';
+      try {
+        const res = await fetch(src);
+        const sb = await res.json();
+        window.UAMD.init(sb);
+        if (params.get('autoplay') === '1') {
+          const t0 = performance.now();
+          const tick = () => {
+            const t = ((performance.now() - t0) / 1000) % sb.duration;
+            window.UAMD.setTime(t);
+            requestAnimationFrame(tick);
+          };
+          requestAnimationFrame(tick);
+        }
+      } catch (e) {
+        console.error('Failed to load storyboard:', e);
+      }
+    });
+  </script>
+</body>
+</html>

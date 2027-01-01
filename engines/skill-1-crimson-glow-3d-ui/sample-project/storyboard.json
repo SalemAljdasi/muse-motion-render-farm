@@ -1,0 +1,95 @@
+{
+  "meta": {
+    "title": "حزمة حركات نصوص مجانية",
+    "width": 1080,
+    "height": 1920,
+    "fps": 60,
+    "duration": 8.0,
+    "direction": "rtl",
+    "lang": "ar",
+    "targetLufs": -14.0
+  },
+  "brand": {
+    "displayNameAr": "عيسى الفارس",
+    "displayNameLat": "Isa Alfares",
+    "handle": "isafares.tech",
+    "monogram": "IF"
+  },
+  "scenes": [
+    {
+      "id": "beat-1-hook",
+      "type": "extruded_title_3d",
+      "phase": "dark",
+      "start": 0.0,
+      "end": 1.05,
+      "text": {
+        "primary": "حرّك"
+      }
+    },
+    {
+      "id": "beat-2-features",
+      "type": "floating_glass_cards",
+      "phase": "dark",
+      "start": 1.05,
+      "end": 3.05,
+      "text": {
+        "primary": "حركات نصوص",
+        "badge": "مجاناً"
+      },
+      "cards": [
+        {
+          "slot": "right",
+          "iconType": "kinetic_glyphs",
+          "label": "إيقاع عربي"
+        },
+        {
+          "slot": "center",
+          "iconType": "text_crop",
+          "label": "عناوين ثلاثية الأبعاد"
+        },
+        {
+          "slot": "left",
+          "iconType": "bezier_curve",
+          "label": "منحنيات حركة ناعمة"
+        }
+      ]
+    },
+    {
+      "id": "beat-3-cta",
+      "type": "interactive_cursor_cta",
+      "phase": "light",
+      "start": 3.05,
+      "end": 5.25,
+      "clickAt": 4.28,
+      "text": {
+        "primary": "اكتب",
+        "highlight": "«حرّكة»",
+        "secondary": "بالتعليقات",
+        "tertiary": "وببعتلك الحزمة عالخاص"
+      }
+    },
+    {
+      "id": "beat-4-outro",
+      "type": "profile_end_card",
+      "phase": "light",
+      "start": 5.25,
+      "switchAt": 6.65,
+      "end": 8.0,
+      "text": {
+        "primary": "عيسى الفارس",
+        "secondary": "Isa Alfares",
+        "tertiary": "isafares.tech"
+      }
+    }
+  ],
+  "audioCues": [
+    { "sfx": "whoosh", "at": 0.0, "gainDb": -4.0, "note": "Opening dark crimson sweep" },
+    { "sfx": "pop", "at": 0.14, "gainDb": -2.5, "note": "3D beveled title impact" },
+    { "sfx": "whoosh", "at": 1.05, "gainDb": -5.0, "note": "3D card fan slide in" },
+    { "sfx": "pop", "at": 1.38, "gainDb": -3.5, "note": "Free pill badge reveal" },
+    { "sfx": "ribbon_wipe", "at": 3.0, "gainDb": -2.0, "note": "Glossy crimson dark-to-light wipe" },
+    { "sfx": "ui_click", "at": 4.28, "gainDb": -1.5, "note": "Cursor click on pill arrow button" },
+    { "sfx": "chime_outro", "at": 5.32, "gainDb": -3.0, "note": "Profile card soft reveal chime" },
+    { "sfx": "pop", "at": 6.72, "gainDb": -4.0, "note": "Monogram emblem outro pop" }
+  ]
+}

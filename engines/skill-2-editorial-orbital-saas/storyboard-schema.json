@@ -1,0 +1,182 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://skill-2-editorial-orbital-saas.local/storyboard-schema.json",
+  "title": "Editorial Orbital SaaS Storyboard Schema",
+  "type": "object",
+  "required": ["meta", "scenes"],
+  "additionalProperties": false,
+  "properties": {
+    "meta": {
+      "type": "object",
+      "required": ["title", "language", "direction", "width", "height", "fps", "durationSeconds", "loudnessTargetLufs"],
+      "properties": {
+        "title": { "type": "string", "minLength": 1 },
+        "language": { "type": "string", "enum": ["ar", "en"] },
+        "direction": { "type": "string", "enum": ["rtl", "ltr"] },
+        "width": { "type": "integer", "const": 1080 },
+        "height": { "type": "integer", "const": 1920 },
+        "fps": { "type": "integer", "const": 60 },
+        "durationSeconds": { "type": "number", "minimum": 3, "maximum": 120 },
+        "loudnessTargetLufs": { "type": "number", "const": -14.0 },
+        "truePeakDbtp": { "type": "number", "maximum": -1.0 },
+        "creator": {
+          "type": "object",
+          "properties": {
+            "name": { "type": "string" },
+            "handle": { "type": "string" },
+            "monogram": { "type": "string", "maxLength": 4 }
+          }
+        }
+      }
+    },
+    "audioCues": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["time", "sfx", "gainDb"],
+        "properties": {
+          "time": { "type": "number", "minimum": 0 },
+          "sfx": {
+            "type": "string",
+            "enum": ["soft_pop", "tick", "step_slide", "connector_whoosh", "pulse_hit"]
+          },
+          "gainDb": { "type": "number", "minimum": -30, "maximum": 0 }
+        }
+      }
+    },
+    "scenes": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["id", "type", "start", "end"],
+        "properties": {
+          "id": { "type": "string", "pattern": "^[a-z0-9_-]+$" },
+          "type": {
+            "type": "string",
+            "enum": [
+              "orbital_hero",
+              "comparison_stack",
+              "orbital_grid",
+              "signpost_split",
+              "orbital_hub",
+              "step_carousel",
+              "device_stack",
+              "cta_pill",
+              "monogram_outro"
+            ]
+          },
+          "start": { "type": "number", "minimum": 0 },
+          "end": { "type": "number", "exclusiveMinimum": 0 },
+          "topPill": { "type": "string" },
+          "headline": { "type": "string" },
+          "highlightWords": {
+            "type": "array",
+            "items": { "type": "string" }
+          },
+          "highlightStyle": {
+            "type": "string",
+            "enum": ["crimson", "underline", "obsidian_pill", "crimson_pill"]
+          },
+          "subline": { "type": "string" },
+          "ctaLabel": { "type": "string" },
+          "dmPreview": {
+            "type": "object",
+            "properties": {
+              "title": { "type": "string" },
+              "url": { "type": "string" }
+            }
+          },
+          "badges": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["label"],
+              "properties": {
+                "label": { "type": "string" },
+                "sublabel": { "type": "string" },
+                "icon": { "type": "string" },
+                "tiltDeg": { "type": "number" },
+                "x": { "type": "number" },
+                "y": { "type": "number" },
+                "variant": { "type": "string", "enum": ["light", "dark", "crimson"] },
+                "checked": { "type": "boolean" }
+              }
+            }
+          },
+          "nodes": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["id", "label", "angleDeg", "radius"],
+              "properties": {
+                "id": { "type": "string" },
+                "label": { "type": "string" },
+                "icon": { "type": "string" },
+                "angleDeg": { "type": "number" },
+                "radius": { "type": "number" },
+                "activeAt": { "type": "number" }
+              }
+            }
+          },
+          "hubLabel": { "type": "string" },
+          "hubSublabel": { "type": "string" },
+          "comparisonCards": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["filename", "badge"],
+              "properties": {
+                "filename": { "type": "string" },
+                "badge": { "type": "string" },
+                "progress": { "type": "number", "minimum": 0, "maximum": 1 }
+              }
+            }
+          },
+          "signpost": {
+            "type": "object",
+            "properties": {
+              "negativeLabel": { "type": "string" },
+              "positiveLabel": { "type": "string" }
+            }
+          },
+          "steps": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["stepCode", "title", "rows"],
+              "properties": {
+                "stepCode": { "type": "string" },
+                "title": { "type": "string" },
+                "progress": { "type": "number", "minimum": 0, "maximum": 1 },
+                "progressLabel": { "type": "string" },
+                "rows": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "required": ["label"],
+                    "properties": {
+                      "label": { "type": "string" },
+                      "detail": { "type": "string" },
+                      "metric": { "type": "string" },
+                      "checked": { "type": "boolean" }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "roleChips": {
+            "type": "array",
+            "items": { "type": "string" }
+          },
+          "activeRoleIndex": { "type": "integer", "minimum": 0 },
+          "sfxOnEnter": {
+            "type": "string",
+            "enum": ["soft_pop", "tick", "step_slide", "connector_whoosh", "pulse_hit"]
+          }
+        }
+      }
+    }
+  }
+}

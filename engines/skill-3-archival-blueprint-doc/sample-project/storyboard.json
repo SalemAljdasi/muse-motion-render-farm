@@ -1,0 +1,122 @@
+{
+  "projectId": "ar-retro-sound-archive-1946",
+  "title": "أرشيف هندسة الصوت — مايو ١٩٤٦",
+  "direction": "rtl",
+  "language": "ar",
+  "fps": 60,
+  "resolution": {
+    "width": 1080,
+    "height": 1920
+  },
+  "durationMs": 16100,
+  "audio": {
+    "targetLufs": -14.0,
+    "maxTruePeakDbtp": -1.5,
+    "bedTrack": "assets/sfx/tape_hiss.wav",
+    "bedGainDb": -28.0,
+    "sfxCues": [
+      { "timeMs": 0, "sfxId": "sub_hit", "gainDb": -3.0, "note": "افتتاحية الختم الخرساني" },
+      { "timeMs": 2250, "sfxId": "paper_slap", "gainDb": -2.5, "note": "سقوط صورة البولارويد الأولى" },
+      { "timeMs": 2950, "sfxId": "paper_slap", "gainDb": -3.0, "note": "سقوط صورة البولارويد الثانية" },
+      { "timeMs": 4850, "sfxId": "paper_tear", "gainDb": -4.0, "note": "انتقال سريع نحو طاولة المخطط الأزرق" },
+      { "timeMs": 5200, "sfxId": "sub_hit", "gainDb": -5.0, "note": "تثبيت المخطط السيانوتيب" },
+      { "timeMs": 8600, "sfxId": "shutter_click", "gainDb": -2.0, "note": "لقطة الجهاز الكلاسيكي الأول" },
+      { "timeMs": 10300, "sfxId": "shutter_click", "gainDb": -2.0, "note": "لقطة الجهاز الكلاسيكي الثاني" },
+      { "timeMs": 12400, "sfxId": "sub_hit", "gainDb": -3.5, "note": "دخول الخاتمة الأرشيفية" }
+    ]
+  },
+  "scenes": [
+    {
+      "id": "scene-01-concrete-stamp",
+      "type": "concrete-stamp",
+      "startMs": 0,
+      "endMs": 2200,
+      "transitionIn": "stamp-impact",
+      "camera": { "zoomStart": 1.0, "zoomEnd": 1.07, "shakeIntensity": 1.0 },
+      "content": {
+        "stampText": "مايو",
+        "dateStripText": "١٩٤٦",
+        "subtitle": "من ورشة صغيرة إلى معيار عالمي للهندسة",
+        "archiveCode": "DOC-ARC-1946"
+      }
+    },
+    {
+      "id": "scene-02-polaroid-collage",
+      "type": "polaroid-collage",
+      "startMs": 2200,
+      "endMs": 5000,
+      "transitionIn": "hard-cut",
+      "camera": { "zoomStart": 1.02, "zoomEnd": 1.1, "shakeIntensity": 1.2 },
+      "content": {
+        "stampText": "مايو",
+        "dateStripText": "١٩٤٦",
+        "cutouts": [
+          {
+            "label": "أكيو موريتا",
+            "role": "الشريك المؤسس",
+            "year": "1946",
+            "tiltDeg": -7,
+            "slapDelayMs": 80
+          },
+          {
+            "label": "ماسارو إيبوكا",
+            "role": "المهندس الرئيسي",
+            "year": "1946",
+            "tiltDeg": 6,
+            "slapDelayMs": 760
+          }
+        ]
+      }
+    },
+    {
+      "id": "scene-03-blueprint-reveal",
+      "type": "blueprint-reveal",
+      "startMs": 5000,
+      "endMs": 8600,
+      "transitionIn": "whip-zoom",
+      "camera": { "zoomStart": 1.04, "zoomEnd": 1.12, "shakeIntensity": 0.9 },
+      "content": {
+        "sheetTitle": "مخطط هندسة الصوت",
+        "sheetCode": "CYANO-BP // 04",
+        "annotations": [
+          "مسجل الشريط المغناطيسي",
+          "مشغل الكاسيت المحمول",
+          "شاشة الأنبوب الكاثودي",
+          "محول الإشارة التناظرية"
+        ]
+      }
+    },
+    {
+      "id": "scene-04-hardware-showcase",
+      "type": "hardware-showcase",
+      "startMs": 8600,
+      "endMs": 12400,
+      "transitionIn": "paper-tear",
+      "camera": { "zoomStart": 1.0, "zoomEnd": 1.09, "shakeIntensity": 0.7 },
+      "content": {
+        "headline": "من المختبر إلى كل بيت",
+        "deviceModel": "WM-1979",
+        "deviceName": "مشغل شريط تناظري محمول",
+        "specs": [
+          "استجابة ترددية: 40Hz – 12kHz",
+          "هيكل ألمنيوم مؤكسد بالكوبالت",
+          "تغذية مزدوجة منخفضة الضجيج"
+        ]
+      }
+    },
+    {
+      "id": "scene-05-outro-stamp",
+      "type": "outro-stamp",
+      "startMs": 12400,
+      "endMs": 16100,
+      "transitionIn": "iris-fade",
+      "camera": { "zoomStart": 1.0, "zoomEnd": 1.04, "shakeIntensity": 0.4 },
+      "content": {
+        "brandTitle": "الأرشيف التقني",
+        "tagline": "توثيق بصري للهندسة التي غيّرت العالم",
+        "handle": "@archive.blueprint",
+        "stampBadge": "ملف مكتمل"
+      }
+    }
+  ]
+}

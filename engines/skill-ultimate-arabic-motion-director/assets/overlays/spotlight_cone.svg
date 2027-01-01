@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1920" preserveAspectRatio="none">
+  <defs>
+    <linearGradient id="cone" x1="50%" y1="0%" x2="50%" y2="100%">
+      <stop offset="0%" stop-color="#FFF5E0" stop-opacity="0.30"/>
+      <stop offset="48%" stop-color="#FFE4C2" stop-opacity="0.11"/>
+      <stop offset="100%" stop-color="#000000" stop-opacity="0"/>
+    </linearGradient>
+    <radialGradient id="lamp" cx="50%" cy="0%" r="42%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <polygon points="440,0 640,0 1040,1480 40,1480" fill="url(#cone)"/>
+  <ellipse cx="540" cy="0" rx="220" ry="90" fill="url(#lamp)"/>
+</svg>

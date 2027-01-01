@@ -1,0 +1,590 @@
+@import url('../assets/fonts/fonts.css');
+
+:root {
+  --weathered-concrete: #6E7376;
+  --deep-slate: #262A2E;
+  --cyanotype-blue: #1464B4;
+  --deep-cobalt: #0E4D92;
+  --archival-red: #D92B2B;
+  --vintage-yellow: #F2C94C;
+  --masking-tape: #E8E1D3;
+  --photo-white: #F7F5F0;
+  --ink-charcoal: #1C1F22;
+  --shadow-polaroid: 0 18px 40px rgba(0, 0, 0, 0.45);
+  --shadow-sheet: 0 24px 56px rgba(0, 0, 0, 0.52);
+  --ease-filmic: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-whip: cubic-bezier(0.7, 0, 0.2, 1);
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  background: #14171A;
+  color: var(--photo-white);
+  font-family: var(--font-body);
+  direction: rtl;
+  overflow: hidden;
+}
+
+.studio-shell {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  padding: 16px;
+}
+
+.viewport-frame {
+  position: relative;
+  width: 1080px;
+  height: 1920px;
+  transform-origin: center center;
+  background: var(--deep-slate);
+  overflow: hidden;
+  perspective: 1200px;
+  box-shadow: 0 32px 80px rgba(0, 0, 0, 0.65);
+}
+
+.camera-rig {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  will-change: transform, filter;
+}
+
+.scene-layer {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  pointer-events: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.scene-layer.is-active {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* Weathered Concrete Backdrop */
+.concrete-wall-backdrop {
+  position: absolute;
+  inset: -40px;
+  background:
+    radial-gradient(ellipse at 50% 42%, rgba(247, 245, 240, 0.14) 0%, rgba(110, 115, 118, 0.0) 58%),
+    linear-gradient(180deg, rgba(38, 42, 46, 0.42) 0%, rgba(110, 115, 118, 0.92) 45%, rgba(38, 42, 46, 0.66) 100%),
+    repeating-linear-gradient(90deg, rgba(28, 31, 34, 0.06) 0px, rgba(28, 31, 34, 0.06) 2px, transparent 2px, transparent 18px),
+    var(--weathered-concrete);
+  filter: contrast(1.06);
+}
+
+.archive-side-rails {
+  position: absolute;
+  inset: 140px 36px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  pointer-events: none;
+  opacity: 0.4;
+}
+
+.rack-module {
+  width: 130px;
+  height: 76px;
+  border-radius: 6px;
+  background: var(--deep-slate);
+  border: 2px solid rgba(247, 245, 240, 0.14);
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  padding: 0 12px;
+  box-shadow: var(--shadow-polaroid);
+}
+
+.rack-module .dial {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  border: 2px solid var(--photo-white);
+}
+
+.rack-module .meter {
+  width: 44px;
+  height: 18px;
+  border-radius: 3px;
+}
+
+.rack-module .meter.red { background: var(--archival-red); }
+.rack-module .meter.amber { background: var(--vintage-yellow); }
+.rack-module .meter.blue { background: var(--cyanotype-blue); }
+
+/* Concrete Stamp Title */
+.stamp-hero-cluster {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 0 80px;
+  gap: 24px;
+}
+
+.archive-code-tag {
+  font-family: var(--font-mono);
+  font-size: 28px;
+  font-weight: 600;
+  color: var(--photo-white);
+  background: rgba(38, 42, 46, 0.85);
+  padding: 10px 22px;
+  border: 1.5px solid rgba(247, 245, 240, 0.28);
+  border-radius: 4px;
+}
+
+.stamp-distress-wrap {
+  filter: url(#ink-distress);
+}
+
+.archival-red-stamp {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: 164px;
+  line-height: 1.02;
+  color: var(--archival-red);
+  text-shadow: 0 3px 0 rgba(28, 31, 34, 0.35), 0 0 2px rgba(217, 43, 43, 0.55);
+  transform: rotate(-2.5deg);
+}
+
+.archival-red-stamp.faded {
+  opacity: 0.28;
+  font-size: 210px;
+}
+
+.vintage-yellow-strip {
+  background: var(--vintage-yellow);
+  color: var(--ink-charcoal);
+  padding: 14px 48px;
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: 64px;
+  line-height: 1.05;
+  transform: rotate(-1.8deg);
+  box-shadow: 0 12px 26px rgba(0, 0, 0, 0.32);
+}
+
+.vintage-yellow-strip.faded {
+  opacity: 0.35;
+}
+
+.concrete-subtitle {
+  margin: 18px 0 0;
+  font-size: 42px;
+  font-weight: 600;
+  line-height: 1.4;
+  color: var(--photo-white);
+  text-shadow: 0 4px 18px rgba(0, 0, 0, 0.55);
+  max-width: 780px;
+}
+
+/* Polaroid Collage Scene */
+.stamp-background-echo {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+  pointer-events: none;
+}
+
+.polaroid-stage {
+  position: relative;
+  z-index: 3;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 64px;
+}
+
+.polaroid-card {
+  position: relative;
+  width: 440px;
+  padding: 24px 24px 40px;
+  background: var(--photo-white);
+  color: var(--ink-charcoal);
+  box-shadow: var(--shadow-polaroid);
+  transform: translate3d(0, 0, 0) rotate(var(--target-rot, 0deg));
+  will-change: transform, opacity;
+}
+
+.polaroid-card.slot-right { margin-inline-start: 160px; }
+.polaroid-card.slot-left { margin-inline-end: 160px; }
+
+.polaroid-photo-frame {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  background: var(--deep-slate);
+  overflow: hidden;
+}
+
+.archival-portrait-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.polaroid-caption {
+  margin-top: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  text-align: center;
+}
+
+.polaroid-caption strong {
+  font-family: var(--font-display);
+  font-size: 38px;
+  font-weight: 800;
+}
+
+.polaroid-caption span {
+  font-size: 26px;
+  font-weight: 500;
+  color: #4A4F54;
+}
+
+/* Cream Masking Tape */
+.masking-tape {
+  position: absolute;
+  width: 126px;
+  height: 36px;
+  background: rgba(232, 225, 211, 0.92);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.25);
+  clip-path: polygon(2% 0%, 98% 4%, 100% 35%, 97% 68%, 100% 100%, 3% 96%, 0% 62%, 3% 30%);
+  z-index: 4;
+}
+
+.polaroid-card .tape-top { top: -16px; left: 50%; transform: translateX(-50%) rotate(-3deg); }
+.polaroid-card .tape-bottom { bottom: -16px; left: 50%; transform: translateX(-50%) rotate(2.5deg); }
+
+/* Cyanotype Blueprint Scene */
+.drafting-desk-surface {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(135deg, #2D221A 0%, #423124 48%, #221912 100%);
+}
+
+.cyanotype-sheet {
+  position: relative;
+  z-index: 2;
+  width: 880px;
+  height: 1240px;
+  background:
+    radial-gradient(circle at 50% 45%, var(--cyanotype-blue) 0%, var(--deep-cobalt) 100%);
+  box-shadow: var(--shadow-sheet);
+  padding: 28px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.blueprint-grid-overlay {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(to right, rgba(247, 245, 240, 0.16) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(247, 245, 240, 0.16) 1px, transparent 1px),
+    linear-gradient(to right, rgba(247, 245, 240, 0.30) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(247, 245, 240, 0.30) 1px, transparent 1px);
+  background-size: 36px 36px, 36px 36px, 144px 144px, 144px 144px;
+  pointer-events: none;
+}
+
+.sheet-tape-top-right { top: -18px; right: 32px; transform: rotate(32deg); }
+.sheet-tape-top-left { top: -18px; left: 32px; transform: rotate(-32deg); }
+.sheet-tape-bottom-right { bottom: -18px; right: 32px; transform: rotate(-28deg); }
+.sheet-tape-bottom-left { bottom: -18px; left: 32px; transform: rotate(28deg); }
+
+.blueprint-meta {
+  position: absolute;
+  top: 48px;
+  inset-inline: 64px;
+  display: flex;
+  justify-content: space-between;
+  font-family: var(--font-mono);
+  font-size: 24px;
+  color: rgba(247, 245, 240, 0.85);
+}
+
+.blueprint-schematic-svg {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  z-index: 2;
+}
+
+.blueprint-center-title {
+  position: absolute;
+  z-index: 3;
+  inset-inline: 100px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+}
+
+.blueprint-center-title h2 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 72px;
+  font-weight: 900;
+  color: var(--photo-white);
+  line-height: 1.1;
+}
+
+.blueprint-annotations-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px 24px;
+  width: 100%;
+}
+
+.bp-note {
+  font-size: 24px;
+  font-weight: 600;
+  color: rgba(247, 245, 240, 0.92);
+}
+
+/* Vintage Hardware Showcase */
+.cobalt-studio-backdrop {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 50% 42%, var(--cyanotype-blue) 0%, var(--deep-cobalt) 55%, #072A52 100%);
+}
+
+.hardware-content-wrap {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  padding: 120px 80px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 44px;
+  text-align: center;
+}
+
+.hardware-header h2 {
+  margin: 18px 0 0;
+  font-family: var(--font-display);
+  font-size: 72px;
+  font-weight: 900;
+  color: var(--photo-white);
+}
+
+.hardware-model-tag {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 32px;
+  font-weight: 600;
+  color: var(--ink-charcoal);
+  background: var(--vintage-yellow);
+  padding: 8px 26px;
+  transform: rotate(-1.5deg);
+}
+
+.hardware-pedestal-stage {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.hardware-device-svg {
+  width: 440px;
+  height: auto;
+  filter: drop-shadow(0 30px 60px rgba(0, 0, 0, 0.58));
+}
+
+.hardware-pedestal-shadow {
+  width: 360px;
+  height: 36px;
+  border-radius: 50%;
+  background: radial-gradient(ellipse, rgba(0, 0, 0, 0.55) 0%, transparent 72%);
+  margin-top: -10px;
+}
+
+.hardware-specs-panel {
+  width: 100%;
+  max-width: 780px;
+  background: rgba(14, 77, 146, 0.65);
+  border: 2px solid rgba(247, 245, 240, 0.3);
+  padding: 32px 40px;
+  text-align: right;
+  box-shadow: var(--shadow-polaroid);
+}
+
+.hardware-specs-panel h3 {
+  margin: 0 0 18px;
+  font-family: var(--font-display);
+  font-size: 40px;
+  font-weight: 800;
+  color: var(--vintage-yellow);
+}
+
+.hardware-specs-panel ul {
+  margin: 0;
+  padding-inline-start: 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  font-size: 30px;
+  color: var(--photo-white);
+}
+
+/* Outro Stamp Scene */
+.outro-stamp-scene {
+  background: var(--deep-slate);
+}
+
+.outro-cluster {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 28px;
+  padding: 0 80px;
+}
+
+.outro-stamp-badge {
+  border: 4px solid var(--archival-red);
+  color: var(--archival-red);
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: 44px;
+  padding: 8px 34px;
+  transform: rotate(-6deg);
+}
+
+.outro-cluster h2 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 96px;
+  font-weight: 900;
+  color: var(--photo-white);
+}
+
+.outro-cluster p {
+  margin: 0;
+  font-size: 38px;
+  color: rgba(247, 245, 240, 0.85);
+}
+
+.outro-handle {
+  font-family: var(--font-mono);
+  font-size: 38px;
+  color: var(--vintage-yellow);
+  background: rgba(247, 245, 240, 0.08);
+  padding: 12px 32px;
+  border-radius: 6px;
+}
+
+/* Film Grain Overlay */
+.film-grain-overlay {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 50;
+}
+
+.film-grain-texture {
+  position: absolute;
+  inset: -12%;
+  opacity: 0.1;
+  mix-blend-mode: overlay;
+  background-image:
+    radial-gradient(rgba(247, 245, 240, 0.85) 0.7px, transparent 0.7px),
+    radial-gradient(rgba(28, 31, 34, 0.9) 0.7px, transparent 0.7px);
+  background-size: 10px 10px;
+  background-position: 0 0, 5px 5px;
+}
+
+.optical-vignette {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 50% 45%, rgba(0, 0, 0, 0) 42%, rgba(14, 18, 22, 0.68) 100%);
+}
+
+.frame-registration {
+  position: absolute;
+  width: 34px;
+  height: 34px;
+  border: 2px solid rgba(247, 245, 240, 0.28);
+}
+
+.frame-registration.top-right { top: 44px; right: 44px; border-left: 0; border-bottom: 0; }
+.frame-registration.top-left { top: 44px; left: 44px; border-right: 0; border-bottom: 0; }
+.frame-registration.bottom-right { bottom: 44px; right: 44px; border-left: 0; border-top: 0; }
+.frame-registration.bottom-left { bottom: 44px; left: 44px; border-right: 0; border-top: 0; }
+
+/* Compact Studio Transport Bar (hidden in export mode) */
+.transport-bar {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  background: #202428;
+  border: 1px solid rgba(247, 245, 240, 0.14);
+  padding: 10px 18px;
+  border-radius: 10px;
+  color: var(--photo-white);
+  font-size: 14px;
+  z-index: 100;
+}
+
+.transport-bar button {
+  background: var(--archival-red);
+  color: var(--photo-white);
+  border: 0;
+  border-radius: 6px;
+  padding: 8px 16px;
+  font-family: var(--font-body);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.transport-bar input[type="range"] {
+  width: 220px;
+}
+
+body.export-mode .transport-bar {
+  display: none;
+}
+
+body.export-mode .studio-shell {
+  padding: 0;
+}

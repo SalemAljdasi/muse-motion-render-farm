@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Editorial Orbital SaaS — 1080×1920 @ 60fps</title>
+  <link rel="stylesheet" href="../assets/fonts/fonts.css">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <main class="viewport-frame" id="stage" dir="rtl" data-width="1080" data-height="1920" data-fps="60">
+    <div class="orbital-layer"></div>
+    <div class="connector-layer"></div>
+    <div class="scene-layer"></div>
+    <div class="paper-grain" aria-hidden="true"></div>
+  </main>
+
+  <nav class="preview-hud" aria-label="Timeline Controls">
+    <button type="button" id="togglePlay">Play</button>
+    <input type="range" id="scrubber" min="0" max="31.483" step="0.016" value="0">
+    <span id="timeReadout">0.00s / 31.48s</span>
+  </nav>
+
+  <script src="./components/OrbitalRingCanvas.js"></script>
+  <script src="./components/FloatingAppBadge.js"></script>
+  <script src="./components/RedConnectorPath.js"></script>
+  <script src="./components/StepCarouselCard.js"></script>
+  <script src="./components/PillCTABanner.js"></script>
+  <script src="./components/MonogramOutro.js"></script>
+  <script src="./motion-engine.js"></script>
+  <script>
+    (function () {
+      const stage = document.getElementById('stage');
+      const params = new URLSearchParams(window.location.search);
+      if (params.get('render') === '1') {
+        document.body.classList.add('render-mode');
+      }
+
+      function fitStage() {
+        if (document.body.classList.contains('render-mode')) {
+          stage.style.transform = 'none';
+          return;
+        }
+        const scale = Math.min(window.innerWidth / 1080, window.innerHeight / 1920) * 0.96;
+        stage.style.transform = `scale(${scale.toFixed(4)})`;
+      }
+      window.addEventListener('resize', fitStage);
+      fitStage();
+
+      const fallbackStoryboard = {
+        meta: {
+          title: 'كيف تمنتج بأي وكيل برمجة',
+          language: 'ar',
+          direction: 'rtl',
+          width: 1080,
+          height: 1920,
+          fps: 60,
+          durationSeconds: 31.483,
+          loudnessTargetLufs: -14.0,
+          creator: { name: 'إحسان العيسى', handle: 'ihsanalapsi.dev', monogram: 'IA' }
+        },
+        scenes: [
+          {
+            id: 'scene_01_hero',
+            type: 'orbital_hero',
+            start: 0.0,
+            end: 6.0,
+            topPill: 'كيف تمنتج بأي وكيل برمجة',
+            headline: 'عم تدوّر كيف تعمل مونتاج',
+            highlightWords: ['مونتاج'],
+            highlightStyle: 'crimson',
+            badges: [
+              { label: 'AUDIO', sublabel: '-14 LUFS', icon: 'audio', tiltDeg: -7, x: 150, y: 235, variant: 'light' },
+              { label: '60 FPS', sublabel: '9:16 VERTICAL', icon: 'clapper', tiltDeg: 5, x: 380, y: 205, variant: 'light' },
+              { label: 'Claude', sublabel: 'AGENT', icon: 'spark', tiltDeg: -4, x: 610, y: 225, variant: 'light' },
+              { label: 'TIMELINE', sublabel: 'AUTO SYNC', icon: 'timeline', tiltDeg: 6, x: 820, y: 250, variant: 'dark' }
+            ]
+          },
+          {
+            id: 'scene_02_steps',
+            type: 'step_carousel',
+            start: 6.0,
+            end: 18.0,
+            headline: 'نظام من ثلاث خطوات واضحة',
+            highlightWords: ['ثلاث', 'خطوات'],
+            highlightStyle: 'crimson',
+            steps: [
+              { stepCode: 'STEP 01', title: 'بيسألك أول', rows: [{ label: 'الهدف والجمهور؟', detail: 'ريل تقني', checked: true }] },
+              { stepCode: 'STEP 02', title: 'بيبني الفيديو', progress: 0.95, progressLabel: '1080×1920 • 60 FPS', rows: [{ label: 'تحريك مداري دقيق', metric: '60 FPS', checked: true }] },
+              { stepCode: 'STEP 03', title: 'بيفحص بالأرقام', rows: [{ label: 'توازن الصوت', metric: '-14.0 LUFS', checked: true }] }
+            ]
+          },
+          {
+            id: 'scene_03_cta',
+            type: 'cta_pill',
+            start: 18.0,
+            end: 26.0,
+            topPill: 'بدك تبدأ اليوم؟',
+            ctaLabel: 'علّق «موشن غرافيك»',
+            subline: 'ورح أبعتلك رابط المهارة عالخاص.',
+            dmPreview: { title: 'رسالة خاصة · رابط المهارة', url: 'ihsanalapsi.dev/store' }
+          },
+          {
+            id: 'scene_04_outro',
+            type: 'monogram_outro',
+            start: 26.0,
+            end: 31.483
+          }
+        ]
+      };
+
+      function boot(sb) {
+        const engine = new window.EditorialOrbitalEngine(stage, sb);
+        const btn = document.getElementById('togglePlay');
+        const scrubber = document.getElementById('scrubber');
+        const readout = document.getElementById('timeReadout');
+        scrubber.max = String(engine.duration);
+
+        const updateHud = (t) => {
+          scrubber.value = String(t);
+          readout.textContent = `${t.toFixed(2)}s / ${engine.duration.toFixed(2)}s`;
+        };
+        engine.onTimeUpdate = updateHud;
+        updateHud(0);
+
+        btn.addEventListener('click', () => {
+          if (engine.playing) { engine.pause(); btn.textContent = 'Play'; }
+          else { engine.play(); btn.textContent = 'Pause'; }
+        });
+        scrubber.addEventListener('input', (e) => {
+          engine.pause();
+          btn.textContent = 'Play';
+          const t = parseFloat(e.target.value);
+          engine.seekTo(t);
+          updateHud(t);
+        });
+
+        window.__engine = engine;
+        window.__seekTo = (t) => { engine.seekTo(t); updateHud(t); };
+      }
+
+      const sbUrl = params.get('storyboard') || '../sample-project/storyboard.json';
+      fetch(sbUrl)
+        .then((r) => (r.ok ? r.json() : Promise.reject(new Error('HTTP ' + r.status))))
+        .then(boot)
+        .catch(() => boot(fallbackStoryboard));
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,194 @@
+{
+  "meta": {
+    "title": "كيف تمنتج بأي وكيل برمجة — Editorial Orbital SaaS",
+    "language": "ar",
+    "direction": "rtl",
+    "width": 1080,
+    "height": 1920,
+    "fps": 60,
+    "durationSeconds": 31.483,
+    "loudnessTargetLufs": -14.0,
+    "truePeakDbtp": -1.5,
+    "creator": {
+      "name": "إحسان العيسى",
+      "handle": "ihsanalapsi.dev",
+      "monogram": "IA"
+    }
+  },
+  "audioCues": [
+    { "time": 0.05, "sfx": "pulse_hit", "gainDb": -10 },
+    { "time": 0.45, "sfx": "soft_pop", "gainDb": -11 },
+    { "time": 2.25, "sfx": "step_slide", "gainDb": -12 },
+    { "time": 3.40, "sfx": "tick", "gainDb": -13 },
+    { "time": 6.05, "sfx": "soft_pop", "gainDb": -11 },
+    { "time": 8.00, "sfx": "connector_whoosh", "gainDb": -13 },
+    { "time": 10.05, "sfx": "connector_whoosh", "gainDb": -11 },
+    { "time": 12.25, "sfx": "pulse_hit", "gainDb": -12 },
+    { "time": 13.70, "sfx": "tick", "gainDb": -14 },
+    { "time": 15.10, "sfx": "tick", "gainDb": -14 },
+    { "time": 16.60, "sfx": "tick", "gainDb": -14 },
+    { "time": 18.45, "sfx": "step_slide", "gainDb": -11 },
+    { "time": 19.85, "sfx": "step_slide", "gainDb": -11 },
+    { "time": 21.25, "sfx": "step_slide", "gainDb": -11 },
+    { "time": 22.65, "sfx": "soft_pop", "gainDb": -11 },
+    { "time": 26.25, "sfx": "pulse_hit", "gainDb": -10 },
+    { "time": 29.45, "sfx": "pulse_hit", "gainDb": -11 }
+  ],
+  "scenes": [
+    {
+      "id": "scene_01_hero",
+      "type": "orbital_hero",
+      "start": 0.0,
+      "end": 2.2,
+      "topPill": "كيف تمنتج بأي وكيل برمجة",
+      "headline": "عم تدوّر كيف تعمل مونتاج",
+      "highlightWords": ["مونتاج"],
+      "highlightStyle": "crimson",
+      "sfxOnEnter": "pulse_hit",
+      "badges": [
+        { "label": "AUDIO", "sublabel": "-14 LUFS", "icon": "audio", "tiltDeg": -7, "x": 150, "y": 235, "variant": "light" },
+        { "label": "60 FPS", "sublabel": "9:16 VERTICAL", "icon": "clapper", "tiltDeg": 5, "x": 380, "y": 205, "variant": "light" },
+        { "label": "Claude", "sublabel": "AGENT", "icon": "spark", "tiltDeg": -4, "x": 610, "y": 225, "variant": "light" },
+        { "label": "TIMELINE", "sublabel": "AUTO SYNC", "icon": "timeline", "tiltDeg": 6, "x": 820, "y": 250, "variant": "dark" }
+      ]
+    },
+    {
+      "id": "scene_02_comparison",
+      "type": "comparison_stack",
+      "start": 2.2,
+      "end": 6.0,
+      "topPill": "المشكلة المتكررة",
+      "headline": "بيطلعلك نفس الشكل الجامد كل مرة",
+      "highlightWords": ["نفس", "الشكل", "الجامد"],
+      "highlightStyle": "crimson",
+      "sfxOnEnter": "step_slide",
+      "comparisonCards": [
+        { "filename": "clip_01_default.mp4", "badge": "نفس القالب", "progress": 0.72 },
+        { "filename": "clip_02_default.mp4", "badge": "نسخة مكررة", "progress": 0.56 },
+        { "filename": "clip_03_default.mp4", "badge": "بدون هوية", "progress": 0.44 }
+      ]
+    },
+    {
+      "id": "scene_03_grid",
+      "type": "orbital_grid",
+      "start": 6.0,
+      "end": 10.0,
+      "headline": "المشكلة مش بالأداة. المشكلة بلا نظام.",
+      "highlightWords": ["بالأداة", "نظام"],
+      "highlightStyle": "underline",
+      "sfxOnEnter": "soft_pop",
+      "badges": [
+        { "label": "Claude", "icon": "spark", "tiltDeg": 0, "x": 160, "y": 250, "variant": "light", "checked": true },
+        { "label": "OpenCode", "icon": "node", "tiltDeg": 0, "x": 380, "y": 250, "variant": "light", "checked": true },
+        { "label": "Antigravity", "icon": "delta", "tiltDeg": 0, "x": 600, "y": 250, "variant": "light", "checked": true },
+        { "label": "Codex", "icon": "code", "tiltDeg": 0, "x": 815, "y": 250, "variant": "light", "checked": true }
+      ]
+    },
+    {
+      "id": "scene_04_signpost",
+      "type": "signpost_split",
+      "start": 10.0,
+      "end": 12.2,
+      "headline": "لما تعطيه مهارة موشن غرافيك النتيجة بتتغير",
+      "highlightWords": ["مهارة", "موشن", "غرافيك"],
+      "highlightStyle": "crimson",
+      "sfxOnEnter": "connector_whoosh",
+      "signpost": {
+        "negativeLabel": "أمر عشوائي",
+        "positiveLabel": "مهارة موشن"
+      }
+    },
+    {
+      "id": "scene_05_orbital_hub",
+      "type": "orbital_hub",
+      "start": 12.2,
+      "end": 18.4,
+      "topPill": "Claude Code",
+      "hubLabel": "SKILL.md",
+      "hubSublabel": "موشن غرافيك",
+      "headline": "المهارة بتشتغل على كل الوكلاء",
+      "highlightWords": ["كل", "الوكلاء"],
+      "highlightStyle": "crimson",
+      "sfxOnEnter": "pulse_hit",
+      "nodes": [
+        { "id": "claude", "label": "Claude Code", "angleDeg": -90, "radius": 270, "activeAt": 0.0 },
+        { "id": "opencode", "label": "OpenCode", "angleDeg": 0, "radius": 270, "activeAt": 1.45 },
+        { "id": "antigravity", "label": "Antigravity", "angleDeg": 90, "radius": 270, "activeAt": 2.9 },
+        { "id": "codex", "label": "Codex", "angleDeg": 180, "radius": 270, "activeAt": 4.35 }
+      ]
+    },
+    {
+      "id": "scene_06_steps",
+      "type": "step_carousel",
+      "start": 18.4,
+      "end": 22.6,
+      "headline": "نظام من ثلاث خطوات واضحة",
+      "highlightWords": ["ثلاث", "خطوات"],
+      "highlightStyle": "crimson",
+      "sfxOnEnter": "step_slide",
+      "steps": [
+        {
+          "stepCode": "STEP 01",
+          "title": "بيسألك أول",
+          "rows": [
+            { "label": "الهدف والجمهور؟", "detail": "ريل تقني · 31 ثانية", "checked": true },
+            { "label": "الهوية والألوان؟", "detail": "Crimson Orbit · #F6F3EC", "checked": true },
+            { "label": "الأسلوب والإيقاع؟", "detail": "SaaS Editorial · 60 FPS", "checked": true }
+          ]
+        },
+        {
+          "stepCode": "STEP 02",
+          "title": "بيبني الفيديو",
+          "progress": 0.95,
+          "progressLabel": "1080×1920 • 60 FPS",
+          "rows": [
+            { "label": "تحريك مداري دقيق", "detail": "cubic-bezier(0.22, 1, 0.36, 1)", "metric": "60 FPS", "checked": true },
+            { "label": "نصوص RTL متزامنة", "detail": "IBM Plex Sans Arabic", "metric": "RTL OK", "checked": true }
+          ]
+        },
+        {
+          "stepCode": "STEP 03",
+          "title": "بيفحص بالأرقام",
+          "rows": [
+            { "label": "توازن الصوت", "metric": "-14.0 LUFS", "checked": true },
+            { "label": "توقيت الترجمة", "metric": "100% SYNC", "checked": true },
+            { "label": "فحص التسليم", "metric": "27 / 27 PASS", "checked": true }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "scene_07_device",
+      "type": "device_stack",
+      "start": 22.6,
+      "end": 26.2,
+      "headline": "أي وكيل برمجة على جهازك بيصير استوديو",
+      "highlightWords": ["استوديو"],
+      "highlightStyle": "obsidian_pill",
+      "sfxOnEnter": "soft_pop",
+      "roleChips": ["إخراج", "مونتاج", "هندسة صوت", "تدقيق جودة"],
+      "activeRoleIndex": 0
+    },
+    {
+      "id": "scene_08_cta",
+      "type": "cta_pill",
+      "start": 26.2,
+      "end": 29.4,
+      "topPill": "بدك تبدأ اليوم؟",
+      "ctaLabel": "علّق «موشن غرافيك»",
+      "subline": "ورح أبعتلك رابط المهارة عالخاص.",
+      "sfxOnEnter": "pulse_hit",
+      "dmPreview": {
+        "title": "رسالة خاصة · رابط مهارة موشن غرافيك",
+        "url": "ihsanalapsi.dev/store"
+      }
+    },
+    {
+      "id": "scene_09_outro",
+      "type": "monogram_outro",
+      "start": 29.4,
+      "end": 31.483,
+      "sfxOnEnter": "pulse_hit"
+    }
+  ]
+}

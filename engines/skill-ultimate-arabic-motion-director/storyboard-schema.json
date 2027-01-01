@@ -1,0 +1,86 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Ultimate Arabic Motion Storyboard",
+  "type": "object",
+  "required": ["project", "fps", "width", "height", "duration", "scenes"],
+  "properties": {
+    "project": { "type": "string", "minLength": 1 },
+    "locale": { "type": "string", "default": "ar-XA" },
+    "fps": { "type": "integer", "minimum": 24, "maximum": 60 },
+    "width": { "type": "integer", "minimum": 360 },
+    "height": { "type": "integer", "minimum": 360 },
+    "duration": { "type": "number", "exclusiveMinimum": 0 },
+    "audio": {
+      "type": "object",
+      "properties": {
+        "voiceover": { "type": "string" },
+        "targetLufs": { "type": "number" },
+        "sfxEvents": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["file", "at", "gainDb"],
+            "properties": {
+              "file": { "type": "string" },
+              "at": { "type": "number", "minimum": 0 },
+              "gainDb": { "type": "number" }
+            }
+          }
+        }
+      }
+    },
+    "scenes": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["id", "mode", "start", "end", "components"],
+        "properties": {
+          "id": { "type": "string" },
+          "mode": {
+            "type": "string",
+            "enum": [
+              "mirsat-editorial",
+              "keyed-dark-orbital",
+              "parallax-25d",
+              "earn-halftone",
+              "v1-studio-depth"
+            ]
+          },
+          "start": { "type": "number", "minimum": 0 },
+          "end": { "type": "number", "exclusiveMinimum": 0 },
+          "transition": {
+            "type": "string",
+            "enum": ["cut", "whip", "fade", "iris", "glitch"]
+          },
+          "components": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "required": ["type"],
+              "properties": {
+                "type": {
+                  "type": "string",
+                  "enum": [
+                    "KashidaStretchTitle",
+                    "SelectionBoxReveal",
+                    "MultiPlaneParallaxScene",
+                    "NewspaperCutoutCard",
+                    "ClotheslineStoryboard",
+                    "HalftoneSpotlightStage",
+                    "PriceStrikeContrast",
+                    "DepthBehindSubjectTitle",
+                    "StickerTapeLayer",
+                    "GlossyOrbitalBadge"
+                  ]
+                },
+                "props": { "type": "object" }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

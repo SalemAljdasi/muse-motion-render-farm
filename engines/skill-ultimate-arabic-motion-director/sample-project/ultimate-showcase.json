@@ -1,0 +1,180 @@
+{
+  "project": "Ultimate Arabic Motion Showcase",
+  "locale": "ar-XA",
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "duration": 17.6,
+  "audio": {
+    "voiceover": "ultimate_demo_vo.wav",
+    "targetLufs": -14.0,
+    "sfxEvents": [
+      { "file": "sub_hit.wav", "at": 0.0, "gainDb": -5.0 },
+      { "file": "ui_pop.wav", "at": 0.45, "gainDb": -7.0 },
+      { "file": "paper_slap.wav", "at": 1.6, "gainDb": -6.0 },
+      { "file": "whoosh_heavy.wav", "at": 4.5, "gainDb": -6.0 },
+      { "file": "glitch_tick.wav", "at": 4.95, "gainDb": -8.0 },
+      { "file": "sub_hit.wav", "at": 6.1, "gainDb": -6.0 },
+      { "file": "chime_reveal.wav", "at": 6.5, "gainDb": -7.5 },
+      { "file": "whoosh_heavy.wav", "at": 8.2, "gainDb": -5.5 },
+      { "file": "tape_rip.wav", "at": 8.7, "gainDb": -6.5 },
+      { "file": "paper_slap.wav", "at": 9.3, "gainDb": -5.5 },
+      { "file": "camera_shutter.wav", "at": 10.6, "gainDb": -6.5 },
+      { "file": "whoosh_heavy.wav", "at": 13.3, "gainDb": -5.5 },
+      { "file": "sub_hit.wav", "at": 13.6, "gainDb": -6.0 },
+      { "file": "chime_reveal.wav", "at": 16.0, "gainDb": -6.0 }
+    ]
+  },
+  "scenes": [
+    {
+      "id": "scene-01-mirsat-kashida",
+      "mode": "mirsat-editorial",
+      "start": 0.0,
+      "end": 4.6,
+      "transition": "cut",
+      "components": [
+        {
+          "type": "KashidaStretchTitle",
+          "props": {
+            "englishAccent": "dynamic arabic kashida",
+            "prefix": "اصنع فيديو موشن",
+            "word": "كبير",
+            "accentWord": true,
+            "pill": "أعطيني ٤ ثواني بس",
+            "top": 240,
+            "maxTatweels": 7,
+            "stretchStart": 0.45,
+            "stretchEnd": 3.4
+          }
+        },
+        {
+          "type": "ClotheslineStoryboard",
+          "props": {
+            "top": 860,
+            "cards": [
+              { "label": "01", "caption": "الكشيدة", "color": "#F2542D" },
+              { "label": "02", "caption": "الستايل", "color": "#181818" },
+              { "label": "03", "caption": "الصوت", "color": "#D92B2B" }
+            ]
+          }
+        },
+        {
+          "type": "StickerTapeLayer",
+          "props": {
+            "items": [
+              { "file": "sparkle_4pt.svg", "x": 14, "y": 14, "width": 52, "rotate": 12, "spin": 18, "opacity": 0.85 },
+              { "file": "curved_arrow.svg", "x": 19, "y": 42, "width": 140, "rotate": -15, "delay": 0.6, "opacity": 0.9 }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "scene-02-keyed-orbital",
+      "mode": "keyed-dark-orbital",
+      "start": 4.6,
+      "end": 8.3,
+      "transition": "whip",
+      "components": [
+        {
+          "type": "GlossyOrbitalBadge",
+          "props": { "icon": "✦" }
+        },
+        {
+          "type": "SelectionBoxReveal",
+          "props": {
+            "text": "عرض الإطلاق الخاص",
+            "top": 520,
+            "fontSize": 66,
+            "accent": "#F2643B"
+          }
+        },
+        {
+          "type": "PriceStrikeContrast",
+          "props": {
+            "oldLabel": "بدل",
+            "oldValue": "$75",
+            "newLabel": "صار بـ",
+            "newValue": "$25",
+            "top": 900
+          }
+        },
+        {
+          "type": "StickerTapeLayer",
+          "props": {
+            "items": [
+              { "file": "curved_arrow.svg", "x": 80, "y": 62, "width": 150, "rotate": 135, "delay": 0.85 }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "scene-03-earn-parallax",
+      "mode": "earn-halftone",
+      "start": 8.3,
+      "end": 13.4,
+      "transition": "glitch",
+      "components": [
+        {
+          "type": "MultiPlaneParallaxScene",
+          "props": {
+            "stamp": "٢٠٢٦",
+            "title": "الكشيدة • العمق • الجرائد"
+          }
+        },
+        {
+          "type": "HalftoneSpotlightStage",
+          "props": {
+            "label": "نظام موحّد للإخراج",
+            "top": 430
+          }
+        },
+        {
+          "type": "NewspaperCutoutCard",
+          "props": {
+            "masthead": "أرشيف الموشن",
+            "headline": "التحريك بالكود",
+            "meta": "ARCHIVE CUTOUT — VOL. 01",
+            "top": 670
+          }
+        },
+        {
+          "type": "StickerTapeLayer",
+          "props": {
+            "items": [
+              { "file": "sparkle_4pt.svg", "x": 16, "y": 24, "width": 44, "rotate": 12, "spin": 15, "opacity": 0.65 },
+              { "file": "curved_arrow.svg", "x": 86, "y": 78, "width": 120, "rotate": -95, "delay": 0.55, "opacity": 0.85 }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "scene-04-v1-studio-depth",
+      "mode": "v1-studio-depth",
+      "start": 13.4,
+      "end": 17.6,
+      "transition": "whip",
+      "components": [
+        {
+          "type": "DepthBehindSubjectTitle",
+          "props": {
+            "giantWord": "إبداع",
+            "cards": ["كشيدة", "عمق 2.5D", "-14 LUFS"],
+            "subtitle": "مهارة واحدة تحوّل فكرتك لإخراج متكامل"
+          }
+        },
+        {
+          "type": "StickerTapeLayer",
+          "props": {
+            "items": [
+              { "file": "masking_tape.svg", "x": 18, "y": 14, "width": 200, "rotate": -12, "delay": 0.25 },
+              { "file": "sparkle_4pt.svg", "x": 84, "y": 22, "width": 44, "rotate": 0, "spin": 24, "opacity": 0.65 }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

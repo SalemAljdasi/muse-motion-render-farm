@@ -1,0 +1,99 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://skills.local/skill-1-crimson-glow-3d-ui/storyboard-schema.json",
+  "title": "Crimson Glow 3D UI Reel Storyboard",
+  "description": "Strict schema governing the 4-beat, 8-second, 1080x1920 @ 60fps Arabic RTL reel.",
+  "type": "object",
+  "required": ["meta", "brand", "scenes", "audioCues"],
+  "additionalProperties": false,
+  "properties": {
+    "meta": {
+      "type": "object",
+      "required": ["title", "width", "height", "fps", "duration", "direction", "lang", "targetLufs"],
+      "properties": {
+        "title": { "type": "string", "minLength": 1 },
+        "width": { "type": "integer", "const": 1080 },
+        "height": { "type": "integer", "const": 1920 },
+        "fps": { "type": "integer", "enum": [30, 60] },
+        "duration": { "type": "number", "minimum": 6.0, "maximum": 15.0 },
+        "direction": { "type": "string", "const": "rtl" },
+        "lang": { "type": "string", "const": "ar" },
+        "targetLufs": { "type": "number", "const": -14.0 }
+      }
+    },
+    "brand": {
+      "type": "object",
+      "required": ["displayNameAr", "displayNameLat", "handle", "monogram"],
+      "properties": {
+        "displayNameAr": { "type": "string", "minLength": 1 },
+        "displayNameLat": { "type": "string", "minLength": 1 },
+        "handle": { "type": "string", "minLength": 1 },
+        "monogram": { "type": "string", "minLength": 1, "maxLength": 4 },
+        "avatarImage": { "type": "string" }
+      }
+    },
+    "scenes": {
+      "type": "array",
+      "minItems": 4,
+      "maxItems": 4,
+      "items": {
+        "type": "object",
+        "required": ["id", "type", "phase", "start", "end", "text"],
+        "properties": {
+          "id": { "type": "string" },
+          "type": {
+            "type": "string",
+            "enum": ["extruded_title_3d", "floating_glass_cards", "interactive_cursor_cta", "profile_end_card"]
+          },
+          "phase": { "type": "string", "enum": ["dark", "light"] },
+          "start": { "type": "number", "minimum": 0 },
+          "end": { "type": "number", "minimum": 0.5 },
+          "text": {
+            "type": "object",
+            "required": ["primary"],
+            "properties": {
+              "primary": { "type": "string", "minLength": 1 },
+              "highlight": { "type": "string" },
+              "secondary": { "type": "string" },
+              "tertiary": { "type": "string" },
+              "badge": { "type": "string" }
+            }
+          },
+          "cards": {
+            "type": "array",
+            "minItems": 3,
+            "maxItems": 3,
+            "items": {
+              "type": "object",
+              "required": ["slot", "iconType", "label"],
+              "properties": {
+                "slot": { "type": "string", "enum": ["left", "center", "right"] },
+                "iconType": { "type": "string", "enum": ["bezier_curve", "text_crop", "kinetic_glyphs", "spark_bolt", "layers"] },
+                "label": { "type": "string" }
+              }
+            }
+          },
+          "switchAt": { "type": "number" },
+          "clickAt": { "type": "number" }
+        }
+      }
+    },
+    "audioCues": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["sfx", "at", "gainDb"],
+        "properties": {
+          "sfx": {
+            "type": "string",
+            "enum": ["whoosh", "pop", "ui_click", "ribbon_wipe", "chime_outro"]
+          },
+          "at": { "type": "number", "minimum": 0 },
+          "gainDb": { "type": "number", "minimum": -36, "maximum": 6 },
+          "note": { "type": "string" }
+        }
+      }
+    }
+  }
+}

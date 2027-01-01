@@ -1,0 +1,24 @@
+/* Archival Blueprint Documentary — Arabic RTL Typography Config */
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800;900&family=IBM+Plex+Mono:wght@500;600&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap');
+
+@font-face {
+  font-family: 'Cairo Local Fallback';
+  src: local('Cairo Black'), local('Cairo-Black'), local('Noto Sans Arabic Black'), local('DejaVu Sans Bold');
+  font-weight: 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'IBM Plex Sans Arabic Local Fallback';
+  src: local('IBM Plex Sans Arabic'), local('Noto Sans Arabic'), local('Geeza Pro'), local('DejaVu Sans');
+  font-weight: 400 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --font-display: 'Cairo', 'Cairo Local Fallback', 'IBM Plex Sans Arabic', sans-serif;
+  --font-body: 'IBM Plex Sans Arabic', 'IBM Plex Sans Arabic Local Fallback', 'Cairo', sans-serif;
+  --font-mono: 'IBM Plex Mono', 'IBM Plex Sans Arabic', monospace;
+}

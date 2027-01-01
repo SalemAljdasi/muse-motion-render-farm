@@ -1,0 +1,102 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://local.skills/skill-3-archival-blueprint-doc/storyboard-schema.json",
+  "title": "Archival Blueprint Documentary Storyboard Schema",
+  "description": "Schema defining scenes, timing, RTL typography, blueprint diagrams, hardware showcases, and SFX cues for 1080x1920 @ 60fps archival documentary videos.",
+  "type": "object",
+  "required": ["projectId", "title", "direction", "language", "fps", "resolution", "durationMs", "audio", "scenes"],
+  "properties": {
+    "projectId": {
+      "type": "string",
+      "pattern": "^[a-z0-9-]+$"
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1
+    },
+    "direction": {
+      "type": "string",
+      "const": "rtl"
+    },
+    "language": {
+      "type": "string",
+      "const": "ar"
+    },
+    "fps": {
+      "type": "integer",
+      "const": 60
+    },
+    "resolution": {
+      "type": "object",
+      "required": ["width", "height"],
+      "properties": {
+        "width": { "type": "integer", "const": 1080 },
+        "height": { "type": "integer", "const": 1920 }
+      }
+    },
+    "durationMs": {
+      "type": "integer",
+      "minimum": 3000,
+      "maximum": 120000
+    },
+    "audio": {
+      "type": "object",
+      "required": ["targetLufs", "maxTruePeakDbtp", "bedTrack", "sfxCues"],
+      "properties": {
+        "targetLufs": { "type": "number", "const": -14.0 },
+        "maxTruePeakDbtp": { "type": "number", "maximum": -1.0 },
+        "bedTrack": { "type": "string" },
+        "bedGainDb": { "type": "number", "default": -26.0 },
+        "sfxCues": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["timeMs", "sfxId", "gainDb"],
+            "properties": {
+              "timeMs": { "type": "integer", "minimum": 0 },
+              "sfxId": {
+                "type": "string",
+                "enum": ["sub_hit", "paper_slap", "paper_tear", "shutter_click", "tape_hiss"]
+              },
+              "gainDb": { "type": "number", "minimum": -48, "maximum": 6 },
+              "note": { "type": "string" }
+            }
+          }
+        }
+      }
+    },
+    "scenes": {
+      "type": "array",
+      "minItems": 2,
+      "items": {
+        "type": "object",
+        "required": ["id", "type", "startMs", "endMs", "transitionIn", "content"],
+        "properties": {
+          "id": { "type": "string" },
+          "type": {
+            "type": "string",
+            "enum": ["concrete-stamp", "polaroid-collage", "blueprint-reveal", "hardware-showcase", "outro-stamp"]
+          },
+          "startMs": { "type": "integer", "minimum": 0 },
+          "endMs": { "type": "integer", "minimum": 500 },
+          "transitionIn": {
+            "type": "string",
+            "enum": ["hard-cut", "stamp-impact", "whip-zoom", "paper-tear", "iris-fade"]
+          },
+          "camera": {
+            "type": "object",
+            "properties": {
+              "zoomStart": { "type": "number", "minimum": 0.8, "maximum": 2.5 },
+              "zoomEnd": { "type": "number", "minimum": 0.8, "maximum": 2.5 },
+              "shakeIntensity": { "type": "number", "minimum": 0, "maximum": 2.0 }
+            }
+          },
+          "content": {
+            "type": "object",
+            "additionalProperties": true
+          }
+        }
+      }
+    }
+  }
+}

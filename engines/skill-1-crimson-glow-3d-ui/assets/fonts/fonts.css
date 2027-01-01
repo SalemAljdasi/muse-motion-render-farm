@@ -1,0 +1,27 @@
+/* Font configuration for Skill 1: Crimson Glow 3D UI Reel
+ * Primary: Cairo (Geometric Bold Arabic, weights 700-900)
+ * Secondary: IBM Plex Sans Arabic (Crisp UI Arabic, weights 600-700)
+ */
+
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800;900&family=IBM+Plex+Sans+Arabic:wght@500;600;700&display=swap');
+
+@font-face {
+  font-family: 'Cairo Local Fallback';
+  src: local('Cairo Black'), local('Cairo-Black'), local('Cairo Bold'), local('Cairo-Bold'), local('DejaVu Sans Bold');
+  font-weight: 700 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'IBM Plex Sans Arabic Local Fallback';
+  src: local('IBM Plex Sans Arabic Bold'), local('IBMPlexSansArabic-Bold'), local('IBM Plex Sans Arabic SemiBold'), local('DejaVu Sans');
+  font-weight: 500 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --font-display: 'Cairo', 'Cairo Local Fallback', 'IBM Plex Sans Arabic', 'Noto Sans Arabic', 'DejaVu Sans', sans-serif;
+  --font-ui: 'IBM Plex Sans Arabic', 'IBM Plex Sans Arabic Local Fallback', 'Cairo', 'Noto Sans Arabic', 'DejaVu Sans', sans-serif;
+}
