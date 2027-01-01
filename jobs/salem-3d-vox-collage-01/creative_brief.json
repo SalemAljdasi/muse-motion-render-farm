@@ -1,0 +1,40 @@
+{
+ "skill_used": "salem-documentary-vox-3d + salem-torn-paper-collage + salem-3d-kinetic-master (named engines/assets only)",
+ "concept_metaphors": [
+  "torn paper sheet",
+  "marker swipe",
+  "red circle",
+  "real yemen geojson border",
+  "route arcs",
+  "archival dossier",
+  "magnifying glass",
+  "shield",
+  "crimson stamp"
+ ],
+ "asset_sources": [
+  "assets/textures/torn-paper-light.png",
+  "assets/textures/editorial-grain.png",
+  "assets/textures/editorial-dark.webp",
+  "assets/maps/yemen.geojson",
+  "assets/maps/arabia-region-countries.geojson",
+  "assets/fonts/Alexandria-ExtraBold.ttf",
+  "assets/fonts/Amiri-Bold.ttf",
+  "assets/fonts/IBMPlexSansArabic-Regular.ttf"
+ ],
+ "sfx_sources": [
+  "assets/sfx/paper-05-ripping-paper.wav",
+  "assets/sfx/ui-pop-sticker-02.wav",
+  "assets/sfx/typewriter-latch-mech-07.wav",
+  "assets/sfx/tick-05-metal-tick-1.wav",
+  "assets/sfx/whoosh-fast-thin-03.wav",
+  "assets/sfx/Key_Lock_Door_01.wav"
+ ],
+ "sfx_ffmpeg_mix": true,
+ "visual_objects": [
+  "dossier RoundedBoxGeometry",
+  "magnifier torus",
+  "shield extrude",
+  "stamp"
+ ],
+ "uniqueness_note": "One bespoke Three.js documentary collage film; real textures, real GeoJSON parsed at runtime, Alexandria/Amiri/IBMPlexSansArabic, Charon local voice, zero music, no One Light Motion, no CSS shapes."
+}

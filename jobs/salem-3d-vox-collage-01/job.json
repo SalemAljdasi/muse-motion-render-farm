@@ -1,0 +1,17 @@
+{
+ "engine": "threejs",
+ "scene_entry": "jobs/salem-3d-vox-collage-01/scene/film.js",
+ "source_files": [
+  "jobs/salem-3d-vox-collage-01/scene/film.js",
+  "scenes/phishing-v2/engine/vendor/three.module.min.js",
+  "scenes/phishing-v2/engine/vendor/RoundedBoxGeometry.js"
+ ],
+ "duration": 28.5,
+ "fps": 30,
+ "width": 1080,
+ "height": 1920,
+ "zero_music": true,
+ "target_lufs": -15.0,
+ "target_tp": -1.2,
+ "title": "salem-3d-vox-collage-01"
+}
