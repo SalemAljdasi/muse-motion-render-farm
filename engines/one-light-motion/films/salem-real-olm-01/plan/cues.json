@@ -1,0 +1,79 @@
+[
+ {
+  "t": 2.55,
+  "file": "assets/sfx/whoosh_soft_air_01.wav",
+  "db": -18,
+  "at": "peak",
+  "len": 0.7,
+  "fade": 0.2,
+  "why": "orb becomes line"
+ },
+ {
+  "t": 5.95,
+  "file": "assets/sfx/whoosh-fast-thin-03.wav",
+  "db": -16,
+  "at": "peak",
+  "len": 0.15,
+  "why": "zip transition"
+ },
+ {
+  "t": 11.62,
+  "file": "assets/sfx/ui_click_mechanical_soft_01.wav",
+  "db": -18,
+  "at": "hit",
+  "len": 0.25,
+  "fade": 0.08,
+  "why": "aman counter"
+ },
+ {
+  "t": 12.96,
+  "file": "assets/sfx/ui_click_mechanical_soft_01.wav",
+  "db": -18,
+  "at": "hit",
+  "len": 0.25,
+  "fade": 0.08,
+  "why": "waey counter"
+ },
+ {
+  "t": 14.14,
+  "file": "assets/sfx/ui_click_mechanical_soft_01.wav",
+  "db": -17,
+  "at": "hit",
+  "len": 0.3,
+  "fade": 0.08,
+  "why": "automation counter"
+ },
+ {
+  "t": 15.25,
+  "file": "assets/sfx/whoosh-fast-thin-03.wav",
+  "db": -14,
+  "at": "peak",
+  "len": 0.15,
+  "why": "diagonal slice"
+ },
+ {
+  "t": 15.75,
+  "file": "assets/sfx/Key_Lock_Door_01.wav",
+  "db": -20,
+  "at": "hit",
+  "len": 0.8,
+  "fade": 0.3,
+  "why": "identity lock"
+ },
+ {
+  "t": 17.7,
+  "file": "assets/sfx/ui-pop-sticker-02.wav",
+  "db": -18,
+  "at": "hit",
+  "len": 0.12,
+  "why": "selection handles"
+ },
+ {
+  "t": 20.55,
+  "file": "assets/sfx/notification-02-chime-notification.wav",
+  "db": -20,
+  "at": "hit",
+  "len": 0.32,
+  "why": "closing chime"
+ }
+]
