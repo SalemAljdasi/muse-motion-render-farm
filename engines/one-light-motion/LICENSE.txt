@@ -1,0 +1,43 @@
+ONE LIGHT MOTION: PERSONAL LICENCE 1.0
+Copyright (c) 2026 majdhkeem. All rights reserved except as granted below.
+
+"The Skill" means the files in this folder that carry the notice "© 2026 majdhkeem" and the texts of this skill
+(SKILL.md, the guides in references/, the guideline document). It does not mean the parts made by others that are
+listed in NOTICE.md; those keep their own licences.
+
+1. WHO MAY USE IT
+   Any person who received the Skill from majdhkeem, directly or with majdhkeem's permission.
+
+2. WHAT YOU MAY DO, FREE OF CHARGE
+   a) Use the Skill on your own computers for personal work and for paid client work.
+   b) Own, publish and sell every video you make with it. No credit is required in your videos.
+   c) Change the Skill for your own use, and keep backups.
+   d) Give the project folder of a film to the client of that film, including the copy of the engine inside it,
+      so that the film can be rendered again.
+
+3. WHAT YOU MAY NOT DO WITHOUT WRITTEN PERMISSION FROM MAJDHKEEM
+   a) Sell, rent or publish the Skill, or pass it on to others, changed or unchanged, whole or in large parts.
+   b) Offer it under another name or say that somebody else made it.
+   c) Remove the name majdhkeem or this licence from copies of the Skill.
+
+4. NAME
+   This licence does not allow you to use the name majdhkeem to advertise your own products or services.
+
+5. NO WARRANTY
+   The Skill is provided "as is", without warranty of any kind, express or implied. As far as the law allows,
+   majdhkeem is not liable for any damage or loss that comes from using it. You are responsible for having the
+   rights to the voices, fonts, logos, pictures, music and names you use in your videos.
+
+6. END
+   These permissions end if you break section 3 and do not correct it after being asked. Your finished videos
+   remain yours.
+
+Nothing here limits rights that the law gives you and that cannot be excluded.
+
+------------------------------------------------------------------------------------------------------------------
+ملخّص بالعربي (للتوضيح، والنص الإنكليزي هو المعتمد)
+© 2026 majdhkeem. جميع الحقوق محفوظة عدا ما يلي:
+مسموح: استخدام السكيل لشغلك الشخصي ولزبائنك، وبيع ونشر الفيديوهات يلي بتعملها، وتعديله لاستخدامك الخاص.
+غير مسموح بلا إذن مكتوب من majdhkeem: بيعه أو نشره أو إعطاؤه لغيرك، معدّلاً أو كما هو، أو تغيير اسمه، أو حذف اسم majdhkeem منه.
+الأجزاء يلي عملها آخرون (three.js والخطوط) إلها تراخيصها الخاصة، وهي مكتوبة بملف NOTICE.md.
+السكيل مقدّم كما هو، بلا أي ضمان.

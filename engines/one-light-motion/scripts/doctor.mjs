@@ -1,0 +1,7 @@
+#!/usr/bin/env node
+// One Light Motion · © 2026 majdhkeem · see LICENSE.txt
+// Looks at what this computer has. Installs nothing, changes nothing, sends nothing.
+import { spawnSync } from 'node:child_process'; import { findChrome } from '../engine/render.mjs';
+const try1 = (c, a) => { const r = spawnSync(c, a, { encoding: 'utf8' }); return r.status === 0 ? (r.stdout || r.stderr).split('\n')[0].trim() : ''; }, py = ['python', 'python3', 'py'].find(c => try1(c, ['--version'])), mod = m => !!(py && try1(py, ['-c', `import ${m}; print("ok")`]));
+const rows = [['Node 22 or newer', +process.versions.node.split('.')[0] >= 22, process.versions.node, 'https://nodejs.org', true], ['Chrome or Edge', !!findChrome(), findChrome() ?? '', 'https://www.google.com/chrome', true], ['ffmpeg', !!try1(process.env.FFMPEG || 'ffmpeg', ['-version']), try1(process.env.FFMPEG || 'ffmpeg', ['-version']).slice(0, 40), 'https://ffmpeg.org/download.html', true], ['Python 3', !!py, py ? try1(py, ['--version']) : '', 'https://python.org', false], ['numpy + scipy (voice, sound)', mod('numpy') && mod('scipy'), '', 'pip install numpy scipy', false], ['faster-whisper (word timing)', mod('faster_whisper'), '', 'pip install faster-whisper', false]];
+for (const [n, ok, v, fix, must] of rows) console.log(`${ok ? 'OK     ' : must ? 'MISSING' : 'optional'}  ${n.padEnd(32)} ${ok ? v : '→ ' + fix}`); if (rows.some(r => !r[1] && r[4])) process.exitCode = 1;

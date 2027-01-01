@@ -1,0 +1,99 @@
+name: render-one-light-motion
+# One Light Motion © 2026 majdhkeem — installed with the owner's full permission
+# for Salem's personal use. LICENSE.txt and NOTICE.md are preserved untouched
+# inside engines/one-light-motion/. This workflow renders the EXACT unmodified
+# starter film; it does not redesign or rewrite starter/src/film.js.
+on:
+  workflow_dispatch:
+
+jobs:
+  proof:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Install ffmpeg and Chrome
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg > /dev/null
+          if ! command -v google-chrome-stable >/dev/null && ! command -v google-chrome >/dev/null; then
+            wget -q https://dl.google.com/linux/direct/google-chrome-stable_current_amd64.deb -O /tmp/chrome.deb
+            sudo apt-get install -y -qq /tmp/chrome.deb > /dev/null
+          fi
+          google-chrome-stable --version || google-chrome --version
+          ffmpeg -version | head -1
+          node --version
+          nproc; free -m | head -2
+
+      - name: Secret scan (must be zero)
+        run: |
+          python3 - <<'PY'
+          import os, re, sys
+          pats = [r'gh[pousr]_[A-Za-z0-9_]{20,}', r'sk-[A-Za-z0-9]{20,}',
+                  r'AKIA[0-9A-Z]{16}', r'-----BEGIN [A-Z ]*PRIVATE KEY-----',
+                  r'(?i)(api[_-]?key|access[_-]?token|password)\s*[:=]\s*["\'][^"\']{8,}']
+          hits = 0
+          for base in ('engines/one-light-motion', '.github/workflows/render-one-light-motion.yml'):
+              files = [base] if os.path.isfile(base) else [
+                  os.path.join(dp, f) for dp, _, fn in os.walk(base) for f in fn]
+              for p in files:
+                  try:
+                      s = open(p, encoding='utf-8').read()
+                  except Exception:
+                      continue
+                  for pat in pats:
+                      if re.search(pat, s):
+                          print('SECRET_HIT', p); hits += 1
+          print(f'SECRET_SCAN_HITS={hits}')
+          sys.exit(1 if hits else 0)
+          PY
+
+      - name: Chrome headless wrapper (only CI adaptation, skill code untouched)
+        run: |
+          REAL_CHROME="$(command -v google-chrome-stable || command -v google-chrome)"
+          mkdir -p "$RUNNER_TEMP/olm"
+          printf '#!/bin/sh\nexec %s --no-sandbox --disable-dev-shm-usage --use-angle=swiftshader "$@"\n' "$REAL_CHROME" > "$RUNNER_TEMP/olm/chrome-wrapper.sh"
+          chmod +x "$RUNNER_TEMP/olm/chrome-wrapper.sh"
+          echo "CHROME=$RUNNER_TEMP/olm/chrome-wrapper.sh" >> "$GITHUB_ENV"
+          echo "Wrapper diff (1 line): exec $REAL_CHROME --no-sandbox --disable-dev-shm-usage --use-angle=swiftshader"
+
+      - name: Doctor (literal stdout)
+        run: node engines/one-light-motion/scripts/doctor.mjs
+
+      - name: Scaffold EXACT unmodified starter film 1080x1920
+        run: |
+          node engines/one-light-motion/scripts/new_film.mjs "$RUNNER_TEMP/olm/proof" --size 1080x1920 --dark "#0e4027" --light "#f6f0e4"
+          echo "--- starter/src/film.js sha256 (repo vs scaffolded project) ---"
+          sha256sum engines/one-light-motion/starter/src/film.js "$RUNNER_TEMP/olm/proof/src/film.js"
+          echo "--- scaffolded src/config.js ---"
+          cat "$RUNNER_TEMP/olm/proof/src/config.js"
+
+      - name: Render starter proof video (original engine, workers 3, crf 18)
+        run: |
+          mkdir -p out
+          START=$(date +%s)
+          cd "$RUNNER_TEMP/olm/proof"
+          node engine/render.mjs video "$GITHUB_WORKSPACE/out/one-light-motion-proof.mp4" --scale 1 --workers 3 --crf 18 --force
+          echo "render_seconds=$(( $(date +%s) - START ))" | tee "$GITHUB_WORKSPACE/out/render-seconds.txt"
+
+      - name: Verification stills 0.8s 3.6s 7.4s
+        run: |
+          cd "$RUNNER_TEMP/olm/proof"
+          node engine/render.mjs still 0.8,3.6,7.4 "$GITHUB_WORKSPACE/out/stills" --scale 1
+          ls -la "$GITHUB_WORKSPACE/out" "$GITHUB_WORKSPACE/out/stills"
+          ffprobe -v error -show_entries stream=width,height,r_frame_rate,codec_name -show_entries format=duration,size -of default=nw=1 "$GITHUB_WORKSPACE/out/one-light-motion-proof.mp4" | tee "$GITHUB_WORKSPACE/out/probe.txt"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: one-light-motion-proof
+          path: |
+            out/one-light-motion-proof.mp4
+            out/stills/*.png
+            out/probe.txt
+            out/render-seconds.txt
+          retention-days: 14
