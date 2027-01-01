@@ -72,7 +72,34 @@ def pre(job):
  if any(a.endswith('yemen.geojson') for a in asset_files):
   if 'yemen.geojson' not in code: return fail('code-truth geojson: yemen.geojson not read/imported in source')
   if re.search(r'["\']M\d[\d ,.LMZ-]{400,}["\']',code): return fail('code-truth geojson: huge inline hardcoded Yemen path string banned; parse real yemen.geojson')
- svg=len(re.findall(r'<svg\b',text)); prim=len(re.findall(r'<(?:path|polygon|circle|rect|line)\b',text))
+ # TASTE-BIBLE-V2 gate (2027-01-01): director/showcase must use real lib modules
+ if any(k in tags for k in ('director','showcase')) or brief.get('taste_bible_v2'):
+  for mod in ('ArabicKineticType','GuidingHeroDot'):
+   if not re.search(r'import[^;]*'+mod,code) or ('<'+mod) not in code:
+    return fail(f'taste-bible-v2 module missing: {mod} import + JSX required')
+  if not re.search(r'import[^;]*VoxEffects',code) or len([x for x in ('<MarkerSwipe','<TornPaperCaption','<MaskingTape','<LateStamp','<TypedForm') if x in code])<2:
+   return fail('taste-bible-v2 module missing: VoxEffects import + >=2 VOX components required')
+  if not re.search(r'import[^;]*StickmanPro',code) or '<StickmanPro' not in code:
+   return fail('taste-bible-v2: StickmanPro import + JSX required')
+  if 'yemen.geojson' not in code: return fail('taste-bible-v2: yemen.geojson required')
+  if audio_tags==0: return fail('taste-bible-v2: <Audio> SFX required')
+  # finale label->source mapping: Yemen cell must be geojson/map clip, never encrypted-drive clip
+  cells=re.findall(r"src:\s*'([^']+)'[^}]*label:\s*'([^']+)'",code)
+  for src,label in cells:
+   if label=='خريطة اليمن' and not ('yemen.geojson' in src or 'yemen-map' in src):
+    return fail(f'finale label mismatch: خريطة اليمن -> {src} (encrypted-drive clip banned)')
+  for cell in brief.get('finale_cells') or []:
+   if cell.get('label')=='خريطة اليمن' and not ('yemen.geojson' in str(cell.get('src')) or 'yemen-map' in str(cell.get('src'))):
+    return fail(f"finale brief mismatch: خريطة اليمن -> {cell.get('src')}")
+  # duplicate/unsynced counter: StickmanPro embedded beside an outer /3 counter
+  # requires single-source progress prop (and hidden inner counter)
+  if '<StickmanPro' in code and ('/3' in code or 'LiquidCounter' in code):
+   if 'progress=' not in code or 'hideCounter' not in code:
+    return fail('duplicate/unsynced counter: StickmanPro needs progress= + hideCounter single-source counter')
+  if re.search(r'(?<![أإآ])ارقام',code): return fail('hamza: ارقام must be أرقام')
+  if 'الفاتحة' in code and 'fatiha' not in tags and 'الفاتحة' not in str(brief.get('surah','')):
+   return fail('basmalah label: الفاتحة banned on non-Fatihah pieces; use البسملة')
+ svg=len(re.findall(r'<svg\b',main_code)); prim=len(re.findall(r'<(?:path|polygon|circle|rect|line)\b',main_code))
  if svg>2 and prim>2: return fail(f'anti-SVG-stub: inline svg={svg} primitives={prim}')
  print(f'CI_QUALITY_GATE PRE PASS job={job} engine={eng} lines={nonempty} stickman_import={"StickmanPro" in code} motion_calls={motion_calls} audio_tags={audio_tags} geojson={"yemen.geojson" in code} inline_svg={svg} primitives={prim}')
  return 0

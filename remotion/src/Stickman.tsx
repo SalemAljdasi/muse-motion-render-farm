@@ -87,7 +87,7 @@ const Character:React.FC<{t:number;frame:number}> = ({t,frame})=>{
   </svg>;
 };
 
-export const StickmanPro:React.FC=()=>{
+export const StickmanPro:React.FC<{progress?:number;hideCounter?:boolean}>=({progress,hideCounter})=>{
   const frame=useCurrentFrame(); const {fps}=useVideoConfig(); const t=frame/fps;
   const [h]=useState(()=>delayRender('fonts'));
   useEffect(()=>{const fs=[800,500].map(w=>new FontFace('Alexandria',`url(${staticFile(w===800?'fonts/Alexandria-ExtraBold.ttf':'fonts/Alexandria-Medium.ttf')})`,{weight:String(w)}));Promise.all(fs.map(f=>f.load().then(x=>document.fonts.add(x)))).then(()=>continueRender(h)).catch(()=>continueRender(h));},[h]);
@@ -128,9 +128,9 @@ export const StickmanPro:React.FC=()=>{
     <div style={{position:'absolute',left:56,right:56,bottom:52,background:'rgba(255,255,255,.92)',border:`5px solid ${INK}`,borderRadius:42,overflow:'hidden',padding:'26px 32px 20px',boxShadow:'0 24px 0 rgba(31,36,48,.14)'}}>
       <div style={{display:'flex',justifyContent:'space-between',alignItems:'center',marginBottom:14}}>
         <span style={{fontSize:38,fontWeight:800,color:INK}}>٣ حركات توقفه الآن</span>
-        <span dir="ltr" style={{fontSize:32,fontWeight:800,color:COBALT,direction:'ltr',unicodeBidi:'isolate'}}>{STEPS.filter(s=>t>=s.done).length}/3</span>
+        <span dir="ltr" style={{display:hideCounter?'none':'inline',fontSize:32,fontWeight:800,color:COBALT,direction:'ltr',unicodeBidi:'isolate'}}>{(progress!==undefined?progress:STEPS.filter(s=>t>=s.done).length)}/3</span>
       </div>
-      {STEPS.map((s,i)=>{const shown=t>=s.at;const active=shown&&t<s.done;const done=t>=s.done;const k=spring({frame:Math.max(0,(t-s.at)*fps),fps,config:{damping:12,stiffness:160}});const ck=spring({frame:Math.max(0,(t-s.done)*fps),fps,config:{damping:8,stiffness:220}});
+      {STEPS.map((s,i)=>{const shown=progress!==undefined?true:t>=s.at;const active=progress!==undefined?i===progress:(shown&&t<s.done);const done=progress!==undefined?i<progress:t>=s.done;const k=progress!==undefined?1:spring({frame:Math.max(0,(t-s.at)*fps),fps,config:{damping:12,stiffness:160}});const ck=progress!==undefined?1:spring({frame:Math.max(0,(t-s.done)*fps),fps,config:{damping:8,stiffness:220}});
         return <div key={i} style={{display:'flex',alignItems:'center',gap:20,padding:'13px 18px',marginBottom:10,borderRadius:26,background:active?'#dbe7ff':done?'#dcf5e6':'#f3f4f6',border:`4px solid ${active?COBALT:done?GREEN:'#d1d5db'}`,opacity:shown?(done?0.82:1):0.32,transform:`translateX(${shown?(1-k)*-140:-60}px) scale(${active?1.025:1})`,direction:'rtl'}}>
           <div style={{width:64,height:64,flex:'0 0 64px',borderRadius:'50%',background:done?GREEN:active?COBALT:'#9ca3af',color:'#fff',display:'flex',alignItems:'center',justifyContent:'center',fontSize:36,fontWeight:800,transform:`scale(${done?0.7+0.45*ck:1})`}}>{done?<Check size={42} strokeWidth={3.4}/>:i+1}</div>
           <div style={{textAlign:'right'}}>

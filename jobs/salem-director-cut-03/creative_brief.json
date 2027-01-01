@@ -1,0 +1,76 @@
+{
+ "skill_used": "director-cut showcase promo hybrid: salem-3d-kinetic-master + salem-torn-paper-collage + salem-documentary-vox-3d + skill-islamic + real StickmanPro",
+ "skill_sha256": {
+  "salem-3d-kinetic-master": "b1c577f3040e5fe388cadc0ecc984f66d2932dbf1ff5f1b48ff5f3c83758a650",
+  "salem-torn-paper-collage": "ca62031baffb2b8dbfc25d97cc4eeadce182e7d8fb211b4c186a9b5cb103fd62",
+  "salem-documentary-vox-3d": "65116d5c5c421f67a65e0b318ae94ec6ec330875ae7fe9c653991e73033d3765",
+  "skill-islamic": "fcd2d73c4fbeafe6cc59386b55751e5790a8a6076a4d758bbce9674cb920e52e"
+ },
+ "concept_metaphors": [
+  "golden hero spark",
+  "live waveform",
+  "spiral identity rings",
+  "real yemen geojson parsed at runtime",
+  "torn paper collage",
+  "real StickmanPro checklist",
+  "amiri arch",
+  "real clip finale grid"
+ ],
+ "asset_sources": [
+  "assets/maps/yemen.geojson",
+  "assets/textures/editorial-grain.png",
+  "assets/textures/torn-paper-light.png",
+  "assets/sfx/whoosh-fast-thin-03.wav",
+  "assets/sfx/comic-pop-click-05.wav",
+  "assets/sfx/ui-click-02-sfx-ui-button-click.wav",
+  "remotion/public/clips/clip-3d.mp4",
+  "remotion/public/clips/clip-stickman.mp4",
+  "remotion/public/clips/clip-collage.mp4",
+  "remotion/public/clips/clip-checklist.mp4",
+  "remotion/public/clips/clip-amiri.mp4"
+ ],
+ "sfx_sources": [
+  "whoosh-fast-thin-03.wav",
+  "comic-pop-click-05.wav",
+  "ui-click-02-sfx-ui-button-click.wav"
+ ],
+ "sfx_ffmpeg_mix": "premixed into jobs/salem-director-cut-02/audio.wav at volume 0.09-0.10 plus <Audio> cues in DirectorCutV2.tsx",
+ "uniqueness_note": "Taste Bible V2: ArabicKineticType elastic kashida + GuidingHeroDot + VoxEffects first 20s, single LiquidCounter synced via StickmanPro progress prop (inner counter hidden), finale Yemen cell = parsed maps/yemen.geojson, hamza أرقام, zero hand-drawn stickman",
+ "visual_objects": [
+  "spark",
+  "waveform",
+  "spiral",
+  "yemen map",
+  "collage",
+  "StickmanPro",
+  "arch",
+  "clip grid"
+ ],
+ "taste_bible_v2": true,
+ "finale_cells": [
+  {
+   "label": "ثلاثي الأبعاد",
+   "src": "clips/clip-3d.mp4"
+  },
+  {
+   "label": "خريطة اليمن",
+   "src": "maps/yemen.geojson"
+  },
+  {
+   "label": "الشخصية الحية",
+   "src": "clips/clip-stickman.mp4"
+  },
+  {
+   "label": "الكولاج الورقي",
+   "src": "clips/clip-collage.mp4"
+  },
+  {
+   "label": "القائمة الحية",
+   "src": "clips/clip-checklist.mp4"
+  },
+  {
+   "label": "الخط القرآني",
+   "src": "clips/clip-amiri.mp4"
+  }
+ ]
+}

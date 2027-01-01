@@ -1,0 +1,19 @@
+{
+ "engine": "remotion",
+ "composition": "DirectorCutV3",
+ "source_files": [
+  "remotion/src/DirectorCutV3.tsx",
+  "remotion/src/Stickman.tsx",
+  "remotion/src/lib/ArabicKineticType.tsx",
+  "remotion/src/lib/GuidingHeroDot.tsx",
+  "remotion/src/lib/VoxEffects.tsx"
+ ],
+ "duration": 49.53,
+ "fps": 30,
+ "width": 1080,
+ "height": 1920,
+ "zero_music": true,
+ "target_lufs": -15.0,
+ "target_tp": -1.2,
+ "title": "salem-director-cut-03 showcase promo taste-bible-v2"
+}
