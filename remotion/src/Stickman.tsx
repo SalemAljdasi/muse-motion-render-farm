@@ -41,7 +41,7 @@ const Character:React.FC<{t:number;frame:number}> = ({t,frame})=>{
   const jump=celebrate*Math.abs(Math.sin((t-27.44)*5.2))*70;
   const bob=Math.sin(t*10)*8*walking + Math.sin(t*2.4)*4;
   const shake=panic*Math.sin(t*38)*7;
-  const groundY=1180, hipY=groundY-300-jump+bob, hipX=x+shake;
+  const groundY=1005, hipY=groundY-300-jump+bob, hipX=x+shake;
   const lean=mix(10*walking, -6, panic)+celebrate*-4+Math.sin(t*2.2)*2;
   const neckX=hipX+lean*2.2, neckY=hipY-240;
   const headX=neckX+lean*1.4, headY=neckY-105;
@@ -107,7 +107,7 @@ export const StickmanPro:React.FC=()=>{
     <div style={{position:'absolute',top:64,left:56,right:56,minHeight:250,textAlign:'center',lineHeight:1.45}}>
       <div style={{fontSize:34,fontWeight:800,color:COBALT,letterSpacing:1,marginBottom:8}}>كيف يسرق هاتفك ساعتين؟</div>
       <div style={{fontSize:66,fontWeight:800,color:INK,lineHeight:1.45}}>
-        {phrase.words.map((wd,i)=>{const on=t>=wd.at;const active=on&&(i===phrase.words.length-1||t<phrase.words[i+1].at);const k=clamp((t-wd.at)*6);return <span key={i} style={{opacity:on?1:0.14,color:active?'#b45309':INK,display:'inline-block',margin:'0 7px',transform:`translateY(${on?(1-k)*18:10}px) scale(${active?1.08:1})`,textShadow:active?'0 4px 0 rgba(245,158,11,.35)':'none'}}>{wd.w}</span>;})}
+        {phrase.words.map((wd,i)=>{const on=t>=wd.at;const active=on&&(i===phrase.words.length-1||t<phrase.words[i+1].at);const k=clamp((t-wd.at)*6);return <span key={i} style={{opacity:on?1:0,color:active?'#b45309':INK,display:'inline-block',margin:'0 7px',transform:`translateY(${on?(1-k)*18:10}px) scale(${active?1.08:1})`,textShadow:active?'0 4px 0 rgba(245,158,11,.35)':'none'}}>{wd.w}</span>;})}
       </div>
     </div>
     {/* stage with camera */}
