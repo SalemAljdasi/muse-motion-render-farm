@@ -1,0 +1,32 @@
+[
+ {
+  "at": 4.6,
+  "file": "ui_click_mechanical_soft_01.wav",
+  "volume": 0.1
+ },
+ {
+  "at": 12.2,
+  "file": "ui_click_mechanical_soft_01.wav",
+  "volume": 0.1
+ },
+ {
+  "at": 19.1,
+  "file": "ui_click_mechanical_soft_01.wav",
+  "volume": 0.1
+ },
+ {
+  "at": 25.5,
+  "file": "tick-05-metal-tick-1.wav",
+  "volume": 0.08
+ },
+ {
+  "at": 32.9,
+  "file": "whoosh-fast-thin-03.wav",
+  "volume": 0.1
+ },
+ {
+  "at": 38.8,
+  "file": "Key_Lock_Door_01.wav",
+  "volume": 0.08
+ }
+]

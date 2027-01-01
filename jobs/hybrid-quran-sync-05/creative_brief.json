@@ -1,0 +1,27 @@
+{
+ "skill_used": "quran ash-sharh verified reciter faster-whisper word glow breathing light arch, no checklist",
+ "hybrid_skills": [
+  "quran ash-sharh verified reciter faster-whisper word glow breathing light arch, no checklist"
+ ],
+ "concept_metaphors": [
+  "quran ash-sharh verified reciter faster-whisper word glow breathing light arch, no checklist"
+ ],
+ "asset_sources": [
+  "assets/textures/editorial-grain.png",
+  "assets/fonts/Amiri-Bold.ttf",
+  "assets/fonts/Alexandria-ExtraBold.ttf"
+ ],
+ "sfx_sources": [],
+ "sfx_ffmpeg_mix": true,
+ "uniqueness_note": "bespoke hybrid-quran-sync-05 fusion, banned template not used, real word timings, zero music",
+ "visual_objects": [
+  "orb",
+  "paper",
+  "map",
+  "typography"
+ ],
+ "has_basmalah": true,
+ "basmalah_label": "البسملة",
+ "alignment_source": "whisper",
+ "surah": "الشرح 94"
+}

@@ -1,0 +1,123 @@
+name: render-fusion-20shard
+# Parallel matrix: 20 shards render frame ranges concurrently, merge concatenates.
+# Arabic typography baseline: line-height >= 1.35
+on:
+  workflow_dispatch:
+    inputs:
+      job_id: {description: "Job folder under jobs/", required: true}
+      shards: {description: "Shard count (fixed matrix 20)", required: false, default: "20"}
+jobs:
+  prepare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    outputs:
+      duration: ${{ steps.meta.outputs.duration }}
+      composition: ${{ steps.meta.outputs.composition }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Pre gate and metadata
+        id: meta
+        run: |
+          python3 scripts/ci_quality_gate.py --mode pre --job "${{ inputs.job_id }}"
+          python3 - <<'PY' >> "$GITHUB_OUTPUT"
+          import json
+          c=json.load(open("jobs/${{ inputs.job_id }}/job.json"))
+          assert c["engine"]=="remotion"
+          print(f"duration={c['duration']}")
+          print(f"composition={c['composition']}")
+          PY
+  shard:
+    needs: prepare
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: "20.18.0", cache: "npm", cache-dependency-path: remotion/package.json}
+      - name: Install ffmpeg Chromium fonts (NO TTS)
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-noto-core fonts-hosny-amiri time > /dev/null
+          nproc; free -m | head -2
+      - name: Render shard range
+        run: |
+          mkdir -p out; START=$(date +%s)
+          DUR=${{ needs.prepare.outputs.duration }}; N=20; I=${{ matrix.shard }}
+          TOTAL=$(python3 -c "import math;print(math.ceil($DUR*30))")
+          FROM=$(python3 -c "print($TOTAL*$I//$N)"); TO=$(python3 -c "print(min($TOTAL-1,$TOTAL*($I+1)//$N-1))")
+          echo "shard=$I frames=$FROM-$TO total=$TOTAL"
+          (cd remotion && npm install --no-audit --no-fund && npx remotion browser ensure)
+          (cd remotion && /usr/bin/time -v npx remotion render src/index.ts "${{ needs.prepare.outputs.composition }}" ../out/shard.mp4 --frames="$FROM-$TO" --codec=h264 --crf=18 --concurrency=4 --overwrite) 2>out/render-time.txt
+          { echo "shard=$I"; echo "from=$FROM"; echo "to=$TO"; echo "render_seconds=$(( $(date +%s)-START ))"; grep -E 'Maximum resident|Elapsed' out/render-time.txt || true; echo "nproc=$(nproc)"; free -m | sed -n 2p; ffprobe -v error -show_entries format=duration,size -of default=nw=1 out/shard.mp4; } | tee out/telemetry-shard.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: shard-${{ matrix.shard }}
+          path: |
+            out/shard.mp4
+            out/telemetry-shard.txt
+          retention-days: 7
+  merge:
+    needs: [prepare, shard]
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install ffmpeg
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg > /dev/null
+      - uses: actions/download-artifact@v4
+        with: {pattern: "shard-*", path: shards}
+      - name: Concat shards, loudnorm local audio, QA, post gate
+        env: {JOB_ID: "${{ inputs.job_id }}"}
+        run: |
+          mkdir -p out; START=$(date +%s)
+          for i in $(seq 0 19); do echo "file '$PWD/shards/shard-$i/shard.mp4'"; done > out/list.txt
+          cat out/list.txt
+          ffmpeg -y -v error -f concat -safe 0 -i out/list.txt -c:v libx264 -preset medium -crf 18 -pix_fmt yuv420p -r 30 out/video.mp4
+          VDUR=$(ffprobe -v error -show_entries format=duration -of csv=p=0 out/video.mp4)
+          ADUR=$(ffprobe -v error -show_entries format=duration -of csv=p=0 "jobs/$JOB_ID/audio.wav")
+          DUR=$VDUR
+          ffmpeg -y -v error -i "jobs/$JOB_ID/audio.wav" -af "apad,atrim=0:$DUR" out/voice_pad.wav
+          ffmpeg -i out/voice_pad.wav -af loudnorm=I=-15:TP=-1.2:LRA=11:print_format=json -f null - 2> out/ln1.txt || true
+          python3 - <<'PYEOF'
+          import json,re
+          s=open("out/ln1.txt").read(); m=re.search(r"\{[^{}]*\"input_i\"[^{}]*\}",s,re.S); d=json.loads(m.group(0)) if m else {}
+          f=("loudnorm=I=-13.2:TP=-1.6:LRA=11:measured_I={input_i}:measured_TP={input_tp}:measured_LRA={input_lra}:measured_thresh={input_thresh}:offset={target_offset}:linear=true").format(**d) if d else "loudnorm=I=-13.2:TP=-1.6:LRA=11"
+          open("out/ln_filter.txt","w").write(f); print(f)
+          PYEOF
+          ffmpeg -y -v error -i out/video.mp4 -i out/voice_pad.wav -filter_complex "[1:a]$(cat out/ln_filter.txt)[a]" -map 0:v -map "[a]" -c:v copy -c:a aac -b:a 192k -shortest out/final.mp4
+          ffmpeg -i out/final.mp4 -af loudnorm=print_format=json -f null - 2> out/loudness.txt || true
+          grep -A12 '"input_i"' out/loudness.txt || true
+          python3 - <<'PYEOF2'
+          import json,re,subprocess
+          for attempt in range(3):
+              s=open("out/loudness.txt").read(); m=re.search(r"\{[^{}]*\"input_i\"[^{}]*\}",s,re.S)
+              if not m: break
+              d=json.loads(m.group(0)); i,tp=float(d["input_i"]),float(d["input_tp"])
+              print(f"loudness attempt {attempt}: {i} LUFS TP {tp}")
+              if abs(i+15)<=0.2 and tp<=-1.2: break
+              gain=-15.0-i  # alimiter ceiling 0.85 (-1.41dB) guards TP
+              print(f"applying gain {gain:.2f} dB with limiter")
+              subprocess.run(["ffmpeg","-y","-v","error","-i","out/final.mp4","-af",f"volume={gain:.2f}dB,alimiter=limit=0.85:level=false","-c:v","copy","-c:a","aac","-b:a","192k","out/final2.mp4"],check=True)
+              subprocess.run(["mv","out/final2.mp4","out/final.mp4"],check=True)
+              with open("out/loudness.txt","w") as f:
+                  subprocess.run(["ffmpeg","-i","out/final.mp4","-af","loudnorm=print_format=json","-f","null","-"],stderr=f)
+          PYEOF2
+          grep -A12 '"input_i"' out/loudness.txt || true
+          FDUR=$(ffprobe -v error -show_entries format=duration -of csv=p=0 out/final.mp4)
+          for spec in "0.5 qa1" "$(python3 -c "print($FDUR*0.25)") qa2" "$(python3 -c "print($FDUR/2)") qa3" "$(python3 -c "print($FDUR*0.75)") qa4" "$(python3 -c "print($FDUR-0.5)") qa5"; do set -- $spec; ffmpeg -y -v error -ss "$1" -i out/final.mp4 -frames:v 1 "out/qa-$2.jpg"; done
+          ffprobe -v error -show_format -show_streams -of json out/final.mp4 > out/probe.json
+          { echo "job_id=$JOB_ID"; echo "shards=20"; echo "merge_seconds=$(( $(date +%s)-START ))"; for i in $(seq 0 19); do echo "--- shard $i"; cat "shards/shard-$i/telemetry-shard.txt"; done; } | tee out/telemetry.txt
+          python3 scripts/ci_quality_gate.py --mode post --job "$JOB_ID"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: render-${{ inputs.job_id }}-fusion20
+          path: |
+            out/final.mp4
+            out/qa-*.jpg
+            out/probe.json
+            out/loudness.txt
+            out/telemetry.txt
+          retention-days: 14

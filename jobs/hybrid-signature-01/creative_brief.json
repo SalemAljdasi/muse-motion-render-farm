@@ -1,0 +1,43 @@
+{
+ "skill_used": "one-light-motion orb zip slice + torn-paper VOX + real yemen geojson + glass closing card",
+ "hybrid_skills": [
+  "one-light-motion orb zip slice",
+  "torn-paper VOX",
+  "real yemen geojson",
+  "glass closing card"
+ ],
+ "concept_metaphors": [
+  "one-light-motion orb zip slice + torn-paper VOX + real yemen geojson + glass closing card"
+ ],
+ "asset_sources": [
+  "assets/maps/yemen.geojson",
+  "assets/textures/editorial-grain.png",
+  "assets/textures/torn-paper-light.png",
+  "assets/fonts/Alexandria-ExtraBold.ttf",
+  "assets/fonts/IBMPlexSansArabic-Bold.ttf",
+  "assets/sfx/whoosh_soft_air_01.wav",
+  "assets/sfx/paper-05-ripping-paper.wav",
+  "assets/sfx/ui-pop-sticker-02.wav",
+  "assets/sfx/tick-05-metal-tick-1.wav",
+  "assets/sfx/whoosh-fast-thin-03.wav",
+  "assets/sfx/notification-02-chime-notification.wav",
+  "assets/sfx/Key_Lock_Door_01.wav"
+ ],
+ "sfx_sources": [
+  "assets/sfx/whoosh_soft_air_01.wav",
+  "assets/sfx/paper-05-ripping-paper.wav",
+  "assets/sfx/ui-pop-sticker-02.wav",
+  "assets/sfx/tick-05-metal-tick-1.wav",
+  "assets/sfx/whoosh-fast-thin-03.wav",
+  "assets/sfx/notification-02-chime-notification.wav",
+  "assets/sfx/Key_Lock_Door_01.wav"
+ ],
+ "sfx_ffmpeg_mix": true,
+ "uniqueness_note": "bespoke hybrid-signature-01 fusion, banned template not used, real word timings, zero music",
+ "visual_objects": [
+  "orb",
+  "paper",
+  "map",
+  "typography"
+ ]
+}

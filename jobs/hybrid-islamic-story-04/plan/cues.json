@@ -1,0 +1,22 @@
+[
+ {
+  "at": 0.5,
+  "file": "whoosh_soft_air_01.wav",
+  "volume": 0.06
+ },
+ {
+  "at": 15.9,
+  "file": "chime_warm_01.wav",
+  "volume": 0.06
+ },
+ {
+  "at": 22.8,
+  "file": "paper-sheet-flip-01.wav",
+  "volume": 0.08
+ },
+ {
+  "at": 34,
+  "file": "chime_warm_01.wav",
+  "volume": 0.06
+ }
+]

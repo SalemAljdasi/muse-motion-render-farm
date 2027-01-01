@@ -1,0 +1,41 @@
+{
+ "skill_used": "halftone torn-paper VOX marker stamp typed form + arabia geojson arcs + light orb zoom",
+ "hybrid_skills": [
+  "halftone torn-paper VOX marker stamp typed form",
+  "arabia geojson arcs",
+  "light orb zoom"
+ ],
+ "concept_metaphors": [
+  "halftone torn-paper VOX marker stamp typed form + arabia geojson arcs + light orb zoom"
+ ],
+ "asset_sources": [
+  "assets/maps/arabia-region-countries.geojson",
+  "assets/textures/editorial-grain.png",
+  "assets/textures/torn-paper-light.png",
+  "assets/fonts/Alexandria-ExtraBold.ttf",
+  "assets/sfx/paper-05-ripping-paper.wav",
+  "assets/sfx/whoosh-fast-thin-03.wav",
+  "assets/sfx/tick-05-metal-tick-1.wav",
+  "assets/sfx/ui-pop-sticker-02.wav",
+  "assets/sfx/typewriter-latch-mech-07.wav",
+  "assets/sfx/ui_click_mechanical_soft_01.wav",
+  "assets/sfx/Key_Lock_Door_01.wav"
+ ],
+ "sfx_sources": [
+  "assets/sfx/paper-05-ripping-paper.wav",
+  "assets/sfx/whoosh-fast-thin-03.wav",
+  "assets/sfx/tick-05-metal-tick-1.wav",
+  "assets/sfx/ui-pop-sticker-02.wav",
+  "assets/sfx/typewriter-latch-mech-07.wav",
+  "assets/sfx/ui_click_mechanical_soft_01.wav",
+  "assets/sfx/Key_Lock_Door_01.wav"
+ ],
+ "sfx_ffmpeg_mix": true,
+ "uniqueness_note": "bespoke hybrid-vox-doc-02 fusion, banned template not used, real word timings, zero music",
+ "visual_objects": [
+  "orb",
+  "paper",
+  "map",
+  "typography"
+ ]
+}

@@ -1,0 +1,37 @@
+[
+ {
+  "at": 0.4,
+  "file": "whoosh_soft_air_01.wav",
+  "volume": 0.1
+ },
+ {
+  "at": 11.9,
+  "file": "paper-05-ripping-paper.wav",
+  "volume": 0.14
+ },
+ {
+  "at": 15.3,
+  "file": "ui-pop-sticker-02.wav",
+  "volume": 0.1
+ },
+ {
+  "at": 21.3,
+  "file": "tick-05-metal-tick-1.wav",
+  "volume": 0.08
+ },
+ {
+  "at": 29.4,
+  "file": "whoosh-fast-thin-03.wav",
+  "volume": 0.1
+ },
+ {
+  "at": 38.9,
+  "file": "notification-02-chime-notification.wav",
+  "volume": 0.08
+ },
+ {
+  "at": 43.5,
+  "file": "Key_Lock_Door_01.wav",
+  "volume": 0.08
+ }
+]

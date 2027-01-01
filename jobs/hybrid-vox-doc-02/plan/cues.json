@@ -1,0 +1,37 @@
+[
+ {
+  "at": 0.3,
+  "file": "paper-05-ripping-paper.wav",
+  "volume": 0.12
+ },
+ {
+  "at": 7.7,
+  "file": "whoosh-fast-thin-03.wav",
+  "volume": 0.1
+ },
+ {
+  "at": 12.3,
+  "file": "tick-05-metal-tick-1.wav",
+  "volume": 0.08
+ },
+ {
+  "at": 20.7,
+  "file": "ui-pop-sticker-02.wav",
+  "volume": 0.1
+ },
+ {
+  "at": 23.3,
+  "file": "typewriter-latch-mech-07.wav",
+  "volume": 0.1
+ },
+ {
+  "at": 28,
+  "file": "ui_click_mechanical_soft_01.wav",
+  "volume": 0.09
+ },
+ {
+  "at": 36.6,
+  "file": "Key_Lock_Door_01.wav",
+  "volume": 0.08
+ }
+]

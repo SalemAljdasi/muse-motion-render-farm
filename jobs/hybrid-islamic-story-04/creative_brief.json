@@ -1,0 +1,34 @@
+{
+ "skill_used": "islamic illustrated scenes desert mosque arch open book dawn + serene light orb + Amiri calligraphy, no checklist",
+ "hybrid_skills": [
+  "islamic illustrated scenes desert mosque arch open book dawn",
+  "serene light orb",
+  "Amiri calligraphy, no checklist"
+ ],
+ "concept_metaphors": [
+  "islamic illustrated scenes desert mosque arch open book dawn + serene light orb + Amiri calligraphy, no checklist"
+ ],
+ "asset_sources": [
+  "assets/textures/editorial-grain.png",
+  "assets/fonts/Amiri-Bold.ttf",
+  "assets/fonts/Alexandria-ExtraBold.ttf",
+  "assets/sfx/whoosh_soft_air_01.wav",
+  "assets/sfx/chime_warm_01.wav",
+  "assets/sfx/paper-sheet-flip-01.wav",
+  "assets/sfx/chime_warm_01.wav"
+ ],
+ "sfx_sources": [
+  "assets/sfx/whoosh_soft_air_01.wav",
+  "assets/sfx/chime_warm_01.wav",
+  "assets/sfx/paper-sheet-flip-01.wav",
+  "assets/sfx/chime_warm_01.wav"
+ ],
+ "sfx_ffmpeg_mix": true,
+ "uniqueness_note": "bespoke hybrid-islamic-story-04 fusion, banned template not used, real word timings, zero music",
+ "visual_objects": [
+  "orb",
+  "paper",
+  "map",
+  "typography"
+ ]
+}

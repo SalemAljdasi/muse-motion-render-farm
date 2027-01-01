@@ -1,0 +1,38 @@
+{
+ "skill_used": "css 3d shield phone drive props + StickmanPro imported + single liquid counter + light orb slice",
+ "hybrid_skills": [
+  "css 3d shield phone drive props",
+  "StickmanPro imported",
+  "single liquid counter",
+  "light orb slice"
+ ],
+ "concept_metaphors": [
+  "css 3d shield phone drive props + StickmanPro imported + single liquid counter + light orb slice"
+ ],
+ "asset_sources": [
+  "assets/textures/editorial-grain.png",
+  "assets/fonts/Alexandria-ExtraBold.ttf",
+  "assets/sfx/ui_click_mechanical_soft_01.wav",
+  "assets/sfx/ui_click_mechanical_soft_01.wav",
+  "assets/sfx/ui_click_mechanical_soft_01.wav",
+  "assets/sfx/tick-05-metal-tick-1.wav",
+  "assets/sfx/whoosh-fast-thin-03.wav",
+  "assets/sfx/Key_Lock_Door_01.wav"
+ ],
+ "sfx_sources": [
+  "assets/sfx/ui_click_mechanical_soft_01.wav",
+  "assets/sfx/ui_click_mechanical_soft_01.wav",
+  "assets/sfx/ui_click_mechanical_soft_01.wav",
+  "assets/sfx/tick-05-metal-tick-1.wav",
+  "assets/sfx/whoosh-fast-thin-03.wav",
+  "assets/sfx/Key_Lock_Door_01.wav"
+ ],
+ "sfx_ffmpeg_mix": true,
+ "uniqueness_note": "bespoke hybrid-3d-stickman-03 fusion, banned template not used, real word timings, zero music",
+ "visual_objects": [
+  "orb",
+  "paper",
+  "map",
+  "typography"
+ ]
+}

@@ -1,0 +1,18 @@
+{
+ "engine": "remotion",
+ "composition": "HybridQuranSync05",
+ "source_files": [
+  "remotion/src/FusionFilms.tsx",
+  "remotion/src/Stickman.tsx",
+  "remotion/src/lib/GuidingHeroDot.tsx",
+  "remotion/src/lib/VoxEffects.tsx"
+ ],
+ "duration": 52,
+ "fps": 30,
+ "width": 1080,
+ "height": 1920,
+ "zero_music": true,
+ "target_lufs": -15.0,
+ "target_tp": -1.2,
+ "title": "hybrid-quran-sync-05"
+}
