@@ -1,0 +1,22 @@
+{
+ "skill_used": "salem-talking-head-pro motion language + Remotion Pro (lucide-react)",
+ "concept_metaphors": [
+  "rigged articulated stickman runs in, panics at notifications, points at live tracker, celebrates",
+  "dynamic reactive 3-step tracker sliding/highlighting/checking on spoken words",
+  "beat props swapping every 1.5-3s: smartphone, bell, clock, hourglass, bell-off, moon, eye-off, timer, sparkles, shield-check"
+ ],
+ "asset_sources": [
+  "lucide-react icons: BellRing BellOff Smartphone Timer Clock EyeOff Check Sparkles Hourglass ShieldCheck Moon Zap",
+  "local: assets/icons/bell-off.svg bell-ring.svg timer.svg eye-off.svg clock.svg shield-check.svg sparkles.svg",
+  "local: assets/textures/editorial-grain.png",
+  "local: assets/fonts/Alexandria-ExtraBold.ttf Alexandria-Medium.ttf"
+ ],
+ "uniqueness_note": "Warm cream/charcoal/cobalt/amber editorial palette, living stickman kinematics + reactive list, zero recycled phishing/Yemen layout, word-by-word captions from Whisper timestamps, line-height 1.45.",
+ "visual_objects": [
+  "articulated stickman rig",
+  "reactive tracker",
+  "lucide beat props",
+  "notification cards",
+  "confetti burst"
+ ]
+}
