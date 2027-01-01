@@ -1,0 +1,41 @@
+name: web-luxury-qa
+on: {workflow_dispatch: {}}
+jobs:
+  qa:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {name: desktop, w: 1440, h: 900}
+          - {name: mobile, w: 390, h: 844}
+          - {name: tablet, w: 834, h: 1112}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: "22"}
+      - name: Serve and screenshot with Playwright
+        run: |
+          npm init -y >/dev/null && npm i playwright-core >/dev/null
+          python3 -m http.server 8765 >/dev/null 2>&1 &
+          sleep 2
+          cat > shot.mjs <<'JS'
+          import {chromium} from 'playwright-core';
+          const exe=process.env.CHROME_PATH;
+          const b=await chromium.launch({executablePath:exe,args:['--no-sandbox','--use-angle=swiftshader']});
+          const p=await b.newPage({viewport:{width:${{matrix.w}},height:${{matrix.h}}}});
+          const errs=[];p.on('console',m=>{if(m.type()==='error')errs.push(m.text())});p.on('pageerror',e=>errs.push(String(e)));
+          await p.goto('http://127.0.0.1:8765/web/salem-luxury-3d/',{waitUntil:'networkidle'});
+          await p.waitForTimeout(3500);
+          const overflow=await p.evaluate(()=>document.documentElement.scrollWidth-innerWidth);
+          const gl=await p.evaluate(()=>{const c=document.getElementById('gl');return c?c.width+'x'+c.height:'none'});
+          console.log('VIEW=${{matrix.name}} OVERFLOW='+overflow+' CANVAS='+gl+' ERRORS='+JSON.stringify(errs));
+          await p.screenshot({path:'qa-${{matrix.name}}.png'});
+          await p.evaluate(()=>scrollTo(0,innerHeight*1.1));await p.waitForTimeout(1500);
+          await p.screenshot({path:'qa-${{matrix.name}}-mid.png'});
+          await b.close();
+          if(overflow>0||errs.length)process.exit(1);
+          JS
+          CHROME_PATH=$(which google-chrome-stable || which google-chrome || which chromium-browser || which chromium) node shot.mjs
+      - uses: actions/upload-artifact@v4
+        with: {name: "qa-${{matrix.name}}", path: "qa-*.png"}

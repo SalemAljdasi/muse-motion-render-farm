@@ -4,8 +4,6 @@ on:
   workflow_dispatch:
     inputs:
       job_id: {description: "Job folder under jobs/", required: true}
-  push:
-    paths: ["jobs/*/job.json"]
 jobs:
   render:
     runs-on: ubuntu-latest
