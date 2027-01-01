@@ -1,0 +1,117 @@
+{
+  "skillName": "skill-3-archival-blueprint-doc",
+  "version": "1.0.0",
+  "referenceVideo": "VID_20261224_030305_474.mp4",
+  "canvas": {
+    "width": 1080,
+    "height": 1920,
+    "aspectRatio": "9:16",
+    "fps": 60,
+    "direction": "rtl",
+    "language": "ar",
+    "safeMarginsPx": {
+      "top": 180,
+      "bottom": 260,
+      "left": 72,
+      "right": 72
+    }
+  },
+  "colors": {
+    "weatheredConcrete": "#6E7376",
+    "deepSlate": "#262A2E",
+    "cyanotypeBlueprintBlue": "#1464B4",
+    "deepCobaltStudio": "#0E4D92",
+    "archivalStampRed": "#D92B2B",
+    "vintageLabelYellow": "#F2C94C",
+    "maskingTapeCream": "#E8E1D3",
+    "photoBorderWhite": "#F7F5F0",
+    "inkCharcoal": "#1C1F22",
+    "blueprintGridLine": "rgba(247, 245, 240, 0.18)",
+    "blueprintGridMajor": "rgba(247, 245, 240, 0.34)"
+  },
+  "shadows": {
+    "polaroidDrop": "0 18px 40px rgba(0, 0, 0, 0.45)",
+    "stampInkDepth": "0 2px 0 rgba(28, 31, 34, 0.35), 0 0 1px rgba(217, 43, 43, 0.55)",
+    "tapeContact": "0 4px 10px rgba(0, 0, 0, 0.25)",
+    "blueprintSheet": "0 24px 56px rgba(0, 0, 0, 0.52)",
+    "hardwarePedestal": "0 30px 70px rgba(0, 0, 0, 0.58)"
+  },
+  "textures": {
+    "concreteNoiseOpacity": 0.28,
+    "blueprintGridSizePx": 36,
+    "blueprintMajorEvery": 4,
+    "filmGrainOpacity": 0.09,
+    "filmGrainBlendMode": "overlay",
+    "vignetteGradient": "radial-gradient(circle at 50% 45%, rgba(0,0,0,0) 42%, rgba(14,18,22,0.68) 100%)",
+    "stampDistressOpacity": 0.88
+  },
+  "typography": {
+    "displayFamily": "'Cairo', 'IBM Plex Sans Arabic', sans-serif",
+    "bodyFamily": "'IBM Plex Sans Arabic', 'Cairo', sans-serif",
+    "monoAnnotationFamily": "'IBM Plex Mono', 'IBM Plex Sans Arabic', monospace",
+    "weights": {
+      "display": 900,
+      "subhead": 800,
+      "body": 600,
+      "annotation": 500
+    },
+    "scalesPx": {
+      "stampTitle": 132,
+      "dateStrip": 54,
+      "blueprintTitle": 96,
+      "polaroidCaption": 34,
+      "schematicAnnotation": 28,
+      "hardwareLabel": 44,
+      "outroHandle": 40
+    },
+    "arabicLetterSpacing": "0px",
+    "lineHeightDisplay": 1.05,
+    "lineHeightBody": 1.38
+  },
+  "motionPhysics": {
+    "primaryCurve": "cubic-bezier(0.16, 1, 0.3, 1)",
+    "whipZoomCurve": "cubic-bezier(0.7, 0, 0.2, 1)",
+    "spring": {
+      "stiffness": 280,
+      "damping": 22,
+      "mass": 0.9
+    },
+    "camera": {
+      "zPushStart": 1.0,
+      "zPushEnd": 1.12,
+      "perspectivePx": 1200,
+      "handheldShakeAmplitudePx": 2.4,
+      "handheldShakeRotationDeg": 0.32,
+      "handheldShakeFrequencyHz": 1.4
+    },
+    "polaroidSlap": {
+      "durationMs": 420,
+      "initialScale": 1.32,
+      "initialTranslateZ": 260,
+      "settleRotationRangeDeg": [-6, 6]
+    },
+    "blueprintLineDraw": {
+      "durationMs": 1400,
+      "staggerMs": 160
+    },
+    "whipZoom": {
+      "durationMs": 520,
+      "peakBlurPx": 14,
+      "peakScale": 2.15
+    }
+  },
+  "audio": {
+    "targetLufs": -14.0,
+    "maxTruePeakDbtp": -1.5,
+    "targetLra": 11.0,
+    "sampleRateHz": 48000,
+    "channels": 2,
+    "sfxAssets": {
+      "subHit": "assets/sfx/sub_hit.wav",
+      "paperSlap": "assets/sfx/paper_slap.wav",
+      "paperTear": "assets/sfx/paper_tear.wav",
+      "shutterClick": "assets/sfx/shutter_click.wav",
+      "tapeHiss": "assets/sfx/tape_hiss.wav"
+    }
+  }
+}

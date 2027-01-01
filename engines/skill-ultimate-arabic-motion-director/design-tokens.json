@@ -1,0 +1,121 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "name": "skill-ultimate-arabic-motion-director",
+  "version": "1.0.0",
+  "canvas": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 60,
+    "previewFps": 30,
+    "aspectRatio": "9:16",
+    "safeZones": {
+      "top": 140,
+      "bottom": 220,
+      "left": 72,
+      "right": 72,
+      "titleMaxWidth": 936
+    }
+  },
+  "audio": {
+    "sampleRate": 48000,
+    "channels": 2,
+    "targetLufs": -14.0,
+    "truePeakDb": -1.5,
+    "lra": 11.0,
+    "voDuckingDb": -6.0
+  },
+  "modes": {
+    "mirsat-editorial": {
+      "label": "Mirsat Editorial & Kashida",
+      "bg": "#F4F2EE",
+      "bgSecondary": "#E7E3DC",
+      "ink": "#181818",
+      "accent": "#F2542D",
+      "accentGlow": "rgba(242, 84, 45, 0.42)",
+      "muted": "#6E6A63",
+      "cardBg": "#FFFFFF",
+      "tagBg": "#F2542D",
+      "tagInk": "#FFFFFF",
+      "dotColor": "rgba(24, 24, 24, 0.08)",
+      "preferredFont": "var(--font-kashida-arabic)"
+    },
+    "keyed-dark-orbital": {
+      "label": "KEYED Dark Orbital",
+      "bg": "#141414",
+      "bgSecondary": "#1E1E1E",
+      "ink": "#F7F7F5",
+      "accent": "#F2643B",
+      "accentGlow": "rgba(242, 100, 59, 0.48)",
+      "positive": "#22C55E",
+      "strike": "#EF4444",
+      "ringColor": "rgba(255, 255, 255, 0.14)",
+      "muted": "#9CA3AF",
+      "preferredFont": "var(--font-display-arabic)"
+    },
+    "parallax-25d": {
+      "label": "2.5D Multi-Plane Parallax",
+      "bg": "#171A1E",
+      "bgSecondary": "#262B32",
+      "ink": "#F4EFE6",
+      "accent": "#D92B2B",
+      "accentGlow": "rgba(217, 43, 43, 0.45)",
+      "gold": "#C99A5B",
+      "muted": "#A9A295",
+      "preferredFont": "var(--font-editorial-arabic)"
+    },
+    "earn-halftone": {
+      "label": "Earn.Edits Documentary Halftone",
+      "bg": "#0F1012",
+      "bgSecondary": "#1B1D21",
+      "ink": "#F4F1EA",
+      "accent": "#E6392E",
+      "accentGlow": "rgba(230, 57, 46, 0.42)",
+      "amber": "#F59E0B",
+      "paper": "#EFE6D5",
+      "paperInk": "#1C1917",
+      "preferredFont": "var(--font-display-arabic)"
+    },
+    "v1-studio-depth": {
+      "label": "v1_forge Clean Studio Depth",
+      "bg": "#F7F5F2",
+      "bgSecondary": "#ECE8E1",
+      "ink": "#181818",
+      "accent": "#9E1B1B",
+      "accentLight": "#D92B2B",
+      "accentGlow": "rgba(158, 27, 27, 0.28)",
+      "muted": "#6B655D",
+      "preferredFont": "var(--font-display-arabic)"
+    }
+  },
+  "typography": {
+    "heroSizePx": 116,
+    "headlineSizePx": 86,
+    "subheadSizePx": 48,
+    "bodySizePx": 38,
+    "pillSizePx": 30,
+    "englishAccentSizePx": 32,
+    "lineHeightArabic": 1.18,
+    "kashidaMaxTatweels": 8
+  },
+  "motion": {
+    "curves": {
+      "editorial": "cubic-bezier(0.22, 1, 0.36, 1)",
+      "snap": "cubic-bezier(0.16, 1, 0.3, 1)",
+      "elastic": "cubic-bezier(0.34, 1.56, 0.64, 1)",
+      "documentary": "cubic-bezier(0.25, 0.8, 0.25, 1)",
+      "kashida": "cubic-bezier(0.2, 0.9, 0.25, 1)"
+    },
+    "springDefaults": {
+      "stiffness": 280,
+      "damping": 22,
+      "mass": 1
+    },
+    "parallaxDepths": {
+      "background": 0.18,
+      "midground": 0.55,
+      "subject": 1.0,
+      "foreground": 1.45,
+      "particles": 1.85
+    }
+  }
+}

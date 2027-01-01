@@ -1,0 +1,125 @@
+{
+  "skillId": "skill-1-crimson-glow-3d-ui",
+  "version": "1.0.0",
+  "canvas": {
+    "width": 1080,
+    "height": 1920,
+    "aspectRatio": "9:16",
+    "fps": 60,
+    "durationSeconds": 8.0,
+    "totalFrames": 480,
+    "direction": "rtl",
+    "lang": "ar"
+  },
+  "safeZones": {
+    "topPx": 140,
+    "bottomPx": 260,
+    "leftPx": 84,
+    "rightPx": 84,
+    "contentWidthPx": 912,
+    "contentHeightPx": 1520
+  },
+  "colors": {
+    "obsidianBg": "#0B0506",
+    "crimsonGlow": "#E02418",
+    "accentVermilion": "#FF3B1F",
+    "crimsonDeep": "#6F0E0A",
+    "crimsonHighlight": "#FF7A63",
+    "lightCanvas": "#F4F6FA",
+    "lightCanvasEdge": "#E8ECF3",
+    "pureCardWhite": "#FFFFFF",
+    "inkDark": "#121212",
+    "secondaryGray": "#666B75",
+    "hairlineLight": "rgba(18, 18, 18, 0.08)",
+    "hairlineDark": "rgba(255, 255, 255, 0.14)",
+    "orbitalArc": "rgba(255, 92, 69, 0.34)"
+  },
+  "gradients": {
+    "darkBackdrop": "radial-gradient(circle at 50% 48%, rgba(224, 36, 24, 0.56) 0%, rgba(111, 14, 10, 0.28) 32%, #0B0506 72%)",
+    "heroTextFace": "linear-gradient(180deg, #FF9D8A 0%, #FF3B1F 42%, #C91A12 100%)",
+    "glassCardFace": "linear-gradient(145deg, rgba(255, 86, 56, 0.94) 0%, rgba(224, 36, 24, 0.88) 48%, rgba(155, 18, 14, 0.92) 100%)",
+    "glassCardSheen": "linear-gradient(125deg, rgba(255, 255, 255, 0.42) 0%, rgba(255, 255, 255, 0.06) 44%, rgba(255, 255, 255, 0.0) 65%)",
+    "ribbonPrimary": "linear-gradient(96deg, #A3120D 0%, #E02418 32%, #FF5B3F 58%, #E02418 82%, #7D0C08 100%)",
+    "pillBadge": "linear-gradient(180deg, #FF4D33 0%, #E02418 100%)",
+    "lightBackdrop": "radial-gradient(circle at 50% 45%, #FFFFFF 0%, #F4F6FA 62%, #E8ECF3 100%)"
+  },
+  "shadows": {
+    "title3dGlow": "0 24px 64px rgba(224, 36, 24, 0.58), 0 4px 14px rgba(0, 0, 0, 0.65)",
+    "glassCardHero": "0 34px 80px rgba(0, 0, 0, 0.62), 0 0 60px rgba(255, 59, 31, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.65)",
+    "glassCardSide": "0 24px 54px rgba(0, 0, 0, 0.52), 0 0 38px rgba(224, 36, 24, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.48)",
+    "ctaPill": "0 22px 60px rgba(18, 18, 18, 0.14), 0 8px 20px rgba(224, 36, 24, 0.08)",
+    "ctaButton": "0 12px 26px rgba(224, 36, 24, 0.42)",
+    "avatarCard": "0 24px 56px rgba(18, 18, 18, 0.22), 0 0 34px rgba(224, 36, 24, 0.38)",
+    "ribbonDrop": "0 18px 34px rgba(163, 18, 13, 0.26)"
+  },
+  "radius": {
+    "card": 34,
+    "avatar": 42,
+    "pill": 999,
+    "badge": 999,
+    "iconBox": 22
+  },
+  "typography": {
+    "primaryFamily": "'Cairo', 'IBM Plex Sans Arabic', sans-serif",
+    "secondaryFamily": "'IBM Plex Sans Arabic', 'Cairo', sans-serif",
+    "weights": {
+      "semibold": 600,
+      "bold": 700,
+      "extrabold": 800,
+      "black": 900
+    },
+    "scale": {
+      "hero3dPx": 236,
+      "beatHeadlinePx": 98,
+      "badgePx": 60,
+      "ctaMainPx": 76,
+      "ctaSubPx": 66,
+      "ctaCaptionPx": 48,
+      "profileNamePx": 86,
+      "profileLatinPx": 52,
+      "handlePx": 46
+    },
+    "lineHeight": {
+      "tight": 1.08,
+      "normal": 1.24
+    }
+  },
+  "motion": {
+    "spring": {
+      "stiffness": 320,
+      "damping": 22,
+      "mass": 0.9
+    },
+    "bezier": {
+      "ribbonSweep": [0.22, 1.0, 0.36, 1.0],
+      "cardFloat": [0.45, 0.0, 0.55, 1.0],
+      "cursorMove": [0.16, 1.0, 0.3, 1.0],
+      "rippleExpand": [0.0, 0.0, 0.2, 1.0]
+    },
+    "timelineSeconds": {
+      "beat1Start": 0.0,
+      "beat1End": 1.05,
+      "beat2Start": 1.05,
+      "beat2End": 3.05,
+      "beat3Start": 3.05,
+      "beat3End": 5.25,
+      "beat4Start": 5.25,
+      "beat4SubSwitch": 6.65,
+      "beat4End": 8.0
+    }
+  },
+  "audio": {
+    "targetLufs": -14.0,
+    "truePeakDbtp": -1.5,
+    "loudnessRange": 11.0,
+    "sampleRate": 48000,
+    "channels": 2,
+    "sfxMap": {
+      "whoosh": "assets/sfx/whoosh.wav",
+      "pop": "assets/sfx/pop.wav",
+      "ui_click": "assets/sfx/ui_click.wav",
+      "ribbon_wipe": "assets/sfx/ribbon_wipe.wav",
+      "chime_outro": "assets/sfx/chime_outro.wav"
+    }
+  }
+}

@@ -1,0 +1,115 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "name": "skill-2-editorial-orbital-saas",
+  "version": "1.0.0",
+  "style": "Editorial Orbital SaaS Technical Explainer (Cream & Crimson)",
+  "reference": {
+    "source": "Video by ihsanalapsi.dev [DgRBpXOhlYS].mp4",
+    "durationSeconds": 31.483,
+    "width": 1080,
+    "height": 1920,
+    "aspectRatio": "9:16",
+    "fps": 60
+  },
+  "colors": {
+    "canvas": "#F6F3EC",
+    "canvasVignetteEdge": "#EAE5DA",
+    "card": "#FFFFFF",
+    "crimson": "#D82E2F",
+    "crimsonDark": "#B72021",
+    "crimsonRing": "rgba(216, 46, 47, 0.18)",
+    "crimsonRingStrong": "rgba(216, 46, 47, 0.42)",
+    "crimsonGlowSoft": "rgba(216, 46, 47, 0.12)",
+    "obsidian": "#141414",
+    "obsidianElevated": "#1E1E1D",
+    "muted": "#6E6A63",
+    "borderSubtle": "rgba(20, 18, 15, 0.08)",
+    "borderDark": "rgba(20, 18, 15, 0.16)"
+  },
+  "elevation": {
+    "cardShadow": "0 12px 32px rgba(20, 18, 15, 0.08)",
+    "cardShadowDeep": "0 20px 52px rgba(20, 18, 15, 0.14)",
+    "pillShadow": "0 8px 22px rgba(20, 18, 15, 0.07)",
+    "ctaShadow": "0 14px 30px rgba(216, 46, 47, 0.28)"
+  },
+  "radii": {
+    "card": "18px",
+    "cardLarge": "24px",
+    "badge": "20px",
+    "pill": "9999px",
+    "code": "10px"
+  },
+  "layout": {
+    "canvasWidth": 1080,
+    "canvasHeight": 1920,
+    "safeZone": {
+      "top": 150,
+      "bottom": 220,
+      "left": 72,
+      "right": 72
+    },
+    "minNegativeSpaceRatio": 0.45
+  },
+  "orbitalRings": {
+    "centerX": 540,
+    "centerY": 960,
+    "radiiPx": [210, 340, 470, 620],
+    "strokeWidthPx": 1.5,
+    "dashPattern": "6 8",
+    "rotationSpeedDegPerSec": [2.4, -1.8, 1.2, -0.8]
+  },
+  "typography": {
+    "direction": "rtl",
+    "arabicFamily": "'IBM Plex Sans Arabic', 'Noto Sans Arabic', sans-serif",
+    "latinCodeFamily": "'Inter', 'IBM Plex Sans Arabic', system-ui, sans-serif",
+    "monoFamily": "'JetBrains Mono', ui-monospace, SFMono-Regular, monospace",
+    "weights": {
+      "medium": 500,
+      "semibold": 600,
+      "bold": 700,
+      "extrabold": 800
+    },
+    "scalePx": {
+      "heroTitle": 78,
+      "sceneTitle": 64,
+      "subtitle": 34,
+      "cardTitle": 32,
+      "pillLabel": 26,
+      "body": 24,
+      "meta": 18,
+      "stepTag": 16
+    },
+    "lineHeight": {
+      "display": 1.22,
+      "body": 1.48
+    }
+  },
+  "motion": {
+    "fps": 60,
+    "editorialBezier": [0.22, 1, 0.36, 1],
+    "editorialBezierCss": "cubic-bezier(0.22, 1, 0.36, 1)",
+    "spring": {
+      "stiffness": 240,
+      "damping": 26,
+      "mass": 1.0
+    },
+    "wordRevealStaggerMs": 115,
+    "svgPathDrawMs": 680,
+    "carouselSlideMs": 540,
+    "depthBlurPx": 14
+  },
+  "audio": {
+    "sampleRate": 48000,
+    "channels": 2,
+    "targetLufs": -14.0,
+    "truePeakDbtp": -1.5,
+    "loudnessRange": 7.0,
+    "sfxLibrary": {
+      "soft_pop": "assets/sfx/soft_pop.wav",
+      "tick": "assets/sfx/tick.wav",
+      "step_slide": "assets/sfx/step_slide.wav",
+      "connector_whoosh": "assets/sfx/connector_whoosh.wav",
+      "pulse_hit": "assets/sfx/pulse_hit.wav"
+    }
+  }
+}
