@@ -29,6 +29,18 @@ def pre(job):
   refs=('assets/maps/','assets/textures/','assets/icons/','three','d3-geo','lucide-react')
   local=list((d/'assets').rglob('*')) if (d/'assets').exists() else []
   if not any(p.is_file() for p in local) and not any(x in text or x in json.dumps(brief) for x in refs): return fail('remotion job references zero real assets')
+ # Template-integrity + real word-sync gate (2027-01-01 quarantine lesson)
+ if any('BufferModes' in x for x in sources): return fail('template-integrity: shared BufferModes Scene banned; build a bespoke composition per piece')
+ if re.search(r'dur\s*/\s*c\.lines\.length|durationInFrames\s*/\s*.*lines',text): return fail('fake-sync: equal-segment line timing banned; use real word timestamps')
+ wj=load(d/'words.json')
+ if not wj: return fail('words.json missing: real word-level timestamps required')
+ words=wj if isinstance(wj,list) else wj.get('words') or []
+ if len(words)<3: return fail('words.json has fewer than 3 timed words')
+ prev=-1
+ for w in words:
+  st,en=w.get('start'),w.get('end')
+  if st is None or en is None or en<st or st<prev-0.01: return fail(f'words.json non-monotonic timing at {w}')
+  prev=st
  svg=len(re.findall(r'<svg\b',text)); prim=len(re.findall(r'<(?:path|polygon|circle|rect|line)\b',text))
  if svg>2 and prim>2: return fail(f'anti-SVG-stub: inline svg={svg} primitives={prim}')
  print(f'CI_QUALITY_GATE PRE PASS job={job} engine={eng} inline_svg={svg} primitives={prim}')

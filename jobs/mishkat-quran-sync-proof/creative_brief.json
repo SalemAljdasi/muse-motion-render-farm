@@ -1,0 +1,20 @@
+{
+ "skill_used": "skill-islamic QURAN mode bespoke",
+ "concept_metaphors": [
+  "dawn mihrab arch",
+  "Amiri ayah word reveal synced to reciter",
+  "floating dust light"
+ ],
+ "asset_sources": [
+  "assets/textures/editorial-grain.png",
+  "Amiri-Bold font",
+  "Ash-Sharh 94:1-8 reciter Aaqib Azeez CC0 Wikimedia",
+  "words.json whisper+silence boundaries"
+ ],
+ "uniqueness_note": "Bespoke QuranSync composition, no shared Scene, no checklist, no icon card; real ayah-boundary word sync",
+ "visual_objects": [
+  "mihrab arch",
+  "dawn glow",
+  "dust particles"
+ ]
+}
