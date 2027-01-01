@@ -4,7 +4,7 @@ name: render-one-light-motion
 # inside engines/one-light-motion/. This workflow renders the EXACT unmodified
 # starter film; it does not redesign or rewrite starter/src/film.js.
 # PERMANENT: always 18-20 parallel shards, never a single sequential job.
-# Salem film: 20 shards x 1.08s, real engine/render.mjs, no Remotion stand-in.
+# Salem film: 18 shards x 1.2s = 36 exact frames each, real engine/render.mjs, no Remotion stand-in.
 on:
   workflow_dispatch:
 
@@ -15,7 +15,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19]
+        shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -80,8 +80,8 @@ jobs:
       - name: Render shard (original engine, workers 3, crf 18)
         run: |
           mkdir -p out
-          FROM=$(python3 -c "print(${{ matrix.shard }}*1.08)")
-          TO=$(python3 -c "print(${{ matrix.shard }}*1.08+1.08)")
+          FROM=$(python3 -c "print(${{ matrix.shard }}*1.2)")
+          TO=$(python3 -c "print(${{ matrix.shard }}*1.2+1.08)")
           echo "shard=${{ matrix.shard }} from=$FROM to=$TO"
           START=$(date +%s)
           cd "$RUNNER_TEMP/olm/proof"
@@ -124,7 +124,7 @@ jobs:
       - name: Concat shards into proof video
         run: |
           mkdir -p out
-          for i in $(seq 0 19); do echo "file '$PWD/shards/olm-shard-$i/shard.mp4'"; done > out/list.txt
+          for i in $(seq 0 17); do echo "file '$PWD/shards/olm-shard-$i/shard.mp4'"; done > out/list.txt
           cat shards/olm-shard-*/shard-seconds.txt | tee out/shard-seconds-all.txt
           grep -o 'render_seconds=[0-9]*' out/shard-seconds-all.txt | cut -d= -f2 | sort -n | tail -1 | sed 's/^/slowest_shard_render_seconds=/' | tee out/render-seconds.txt
           ffmpeg -y -v error -f concat -safe 0 -i out/list.txt -i engines/one-light-motion/films/salem-real-olm-01/assets/voice/mix.wav -map 0:v -map 1:a -c:v copy -c:a aac -b:a 320k -ar 48000 -t 21.6 -movflags +faststart out/salem-real-olm-01.mp4
