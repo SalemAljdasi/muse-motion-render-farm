@@ -80,11 +80,11 @@ const identity = {
         { s: 'أمن', at: T.glow, wt: 700, color: P.white }, { s: 'رقمي', at: T.glow + .18, wt: 400, color: P.haze },
         { s: '·', at: T.oneLight, wt: 400, color: P.warm }, { s: 'موشن', at: T.oneLight + .12, wt: 700, color: P.white },
         { s: '·', at: T.impact, wt: 400, color: P.warm }, { s: 'أتمتة', at: T.impact + .12, wt: 700, grad: [P.white, P.light] }] });
-      row(g, a.S, t, { x: 0, y: 205, size: 52, maxW: w * .84, gap: .3, words: [
+      row(g, a.S, t, { x: 0, y: 175, size: 52, maxW: w * .84, gap: .3, words: [
         { s: 'SalemAljdasi.github.io/CV', at: T.stays, wt: 400, color: P.haze }] });
       g.restore();
     }
-    caption(a, t, { y: CY + 430, leadSize: 82, keySize: 132, gap: 146, out: 99,
+    caption(a, t, { y: CY + 420, leadSize: 82, keySize: 132, gap: 164, out: 99,
       lead: [['فكرة', T.idea], ['واحدة', T.oneIdea], ['ضوء', T.glow], ['واحد', T.oneLight]],
       key: [['وأثر', T.impact], ['يبقى', T.stays]] });
   }
@@ -107,12 +107,12 @@ const drop = light({
   keys: [
     [-.2, W * .84, H * .18, 14], [T.salem, W * .72, H * .30, 34, ease.outCubic, .15],
     [T.family + .2, CX, CY - 105, 28, ease.inOutCubic, .14], [T.pr, W * .9, CY + 70, 25, ease.inOutCubic, -.1],
-    [T.degree, W * .18, CY + 70, 24, ease.inOutCubic, .08], [T.honor, CX, CY + 300, 30, ease.inOutCubic, .14],
+    [T.degree, W * .18, CY + 70, 24, ease.inOutCubic, .08], [T.honor, CX, CY + 190, 30, ease.inOutCubic, .14],
     [T.zip, W * 1.05, CY + 70, 24, ease.inOutCubic, -.15],
     [T.zip + .36, t => [go.zipHead(zipP(t), -1, W) - 20, CY + 70], 0, 24],
-    [T.build, W * .78, CY + 520, 24, ease.outCubic, .12], [T.sites, W * .59, CY + 520, 24, ease.outCubic, .12],
-    [T.motion, W * .41, CY + 520, 24, ease.outCubic, .12], [T.auto, W * .22, CY + 520, 24, ease.outCubic, .12],
-    [T.cut - .5, W * .22, CY + 520, 24], [T.cut - .26, W * 1.06, CY + 420, 26, ease.inCubic],
+    [T.build, W * .78, CY + 430, 24, ease.outCubic, .12], [T.sites, W * .59, CY + 430, 24, ease.outCubic, .12],
+    [T.motion, W * .41, CY + 430, 24, ease.outCubic, .12], [T.auto, W * .22, CY + 430, 24, ease.outCubic, .12],
+    [T.cut - .5, W * .22, CY + 430, 24], [T.cut - .26, W * 1.06, CY + 420, 26, ease.inCubic],
     [T.cut - .2, W * .68, -80, 24], [T.cut - .04, W * .575, H * .1, 24, ease.outCubic],
     [T.cut + .1, W * .545, H * 1.15, 20, ease.inQuad], [T.cut + .6, W * .7, -80, 24],
     [T.cut + .84, W * .575, H * .1, 24, ease.outCubic], [T.cut + 1.0, W * .545, H * 1.15, 20, ease.inQuad],
