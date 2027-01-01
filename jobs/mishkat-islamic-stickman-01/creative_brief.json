@@ -1,0 +1,28 @@
+{
+ "skill_used": "skill-islamic (Mishkat-Stickman-Black) hybrid Stickman Pro reactive-list engine",
+ "hybrid_skills": [
+  "skill-islamic",
+  "stickman-pro reactive checklist"
+ ],
+ "concept_metaphors": [
+  "dignified black thobe silhouette, serene posture, prayer beads, gentle dua hands at payoff",
+  "live evolving 3-lesson checklist sliding/highlighting/checking on spoken words, counter dir=ltr 0/3 to 3/3",
+  "crescent, stars, mosque skyline, beat icons swapping with meaning"
+ ],
+ "asset_sources": [
+  "lucide-react icons: Moon Heart ShieldCheck BookOpen Sparkles Clock Check",
+  "local: assets/icons/clock.svg shield-check.svg sparkles.svg check.svg",
+  "local: assets/textures/editorial-grain.png",
+  "local: assets/fonts/Amiri-Bold.ttf Alexandria-ExtraBold.ttf Alexandria-Medium.ttf",
+  "authentic human voice: Sheikh Muhammad ibn Salih al-Uthaymeen excerpt (local mawiza10, zero music)"
+ ],
+ "uniqueness_note": "Warm ivory/parchment + obsidian + emerald/gold; black-silhouette Islamic stickman distinct from soso stickman palette/character; word-by-word captions from verified timings, line-height 1.45, floating icons outside head box.",
+ "visual_objects": [
+  "black thobe silhouette character",
+  "reactive checklist",
+  "crescent and mosque skyline",
+  "lucide beat props",
+  "prayer beads"
+ ],
+ "islamic_source": "Quran 2:152 on screen; voice excerpt Sheikh Muhammad ibn Salih al-Uthaymeen, dhikr of the heart"
+}

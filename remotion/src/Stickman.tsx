@@ -32,8 +32,9 @@ const BEATS:[number,any,string,string][]=[
 
 const Character:React.FC<{t:number;frame:number}> = ({t,frame})=>{
   // horizontal journey: runs in, panic center, steps left-of-prop, celebrate center
-  let x=mix(900,430,ss(t,0,1.4));
-  x=mix(x,350,ss(t,8.26,9.2)); x=mix(x,540,ss(t,27.44,28.4));
+  // POLISH LOCK: head/face box stays left of floating side icons (icon x>=766) at ALL t incl. t=0
+  let x=mix(150,360,ss(t,0,1.4));
+  x=mix(x,330,ss(t,8.26,9.2)); x=mix(x,430,ss(t,27.44,28.4));
   const panic=ss(t,4.62,5.0)*(1-ss(t,7.9,8.26));
   const celebrate=ss(t,27.44,28.0);
   const pointing=ss(t,8.26,8.8)*(1-ss(t,26.8,27.44));
@@ -127,7 +128,7 @@ export const StickmanPro:React.FC=()=>{
     <div style={{position:'absolute',left:56,right:56,bottom:52,background:'rgba(255,255,255,.92)',border:`5px solid ${INK}`,borderRadius:42,padding:'26px 32px 20px',boxShadow:'0 24px 0 rgba(31,36,48,.14)'}}>
       <div style={{display:'flex',justifyContent:'space-between',alignItems:'center',marginBottom:14}}>
         <span style={{fontSize:38,fontWeight:800,color:INK}}>٣ حركات توقفه الآن</span>
-        <span style={{fontSize:32,fontWeight:800,color:COBALT}}>{STEPS.filter(s=>t>=s.done).length} / 3</span>
+        <span dir="ltr" style={{fontSize:32,fontWeight:800,color:COBALT,direction:'ltr',unicodeBidi:'isolate'}}>{STEPS.filter(s=>t>=s.done).length}/3</span>
       </div>
       {STEPS.map((s,i)=>{const shown=t>=s.at;const active=shown&&t<s.done;const done=t>=s.done;const k=spring({frame:Math.max(0,(t-s.at)*fps),fps,config:{damping:12,stiffness:160}});const ck=spring({frame:Math.max(0,(t-s.done)*fps),fps,config:{damping:8,stiffness:220}});
         return <div key={i} style={{display:'flex',alignItems:'center',gap:20,padding:'13px 18px',marginBottom:10,borderRadius:26,background:active?'#dbe7ff':done?'#dcf5e6':'#f3f4f6',border:`4px solid ${active?COBALT:done?GREEN:'#d1d5db'}`,opacity:shown?(done?0.82:1):0.32,transform:`translateX(${shown?(1-k)*140:60}px) scale(${active?1.025:1})`,direction:'rtl'}}>
