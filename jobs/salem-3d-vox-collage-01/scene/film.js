@@ -47,7 +47,7 @@ function fadePanel(G, p, { x = 0, y = 0, z = 0, at = 0, out = 99, s = 1, rz = 0 
   G.add(p);
   G.parts.push(t => {
     const a = tw(t, at, .45) * (1 - tw(t, out, .3, E.inQ));
-    p.set({ x, y: y - (1 - tw(t, at, .6, E.outC)) * 46, z, a, s: s * lerp(.94, 1, tw(t, at, .6, E.outC)), rz, e: .1, g: .12 });
+    p.set({ x, y: y - (1 - tw(t, at, .6, E.outC)) * 46, z, a, s: s * lerp(.94, 1, tw(t, at, .6, E.outC)), rz, e: 0, g: 0 });
   });
   return p;
 }
@@ -106,13 +106,13 @@ export default film({
       G.add(marker);
       G.parts.push(t => {
         const p = tw(t, 2.5, .55, E.outC);
-        marker.set({ x: -380 * (1 - p), y: 118, z: 18, a: p * (1 - tw(t, 7.1, .3)), sx: Math.max(.01, p), sy: 1, rz: -.015, e: 0, g: .1 });
+        marker.set({ x: -380 * (1 - p), y: 368, z: 18, a: p * (1 - tw(t, 7.1, .3)), sx: Math.max(.01, p), sy: 1, rz: -.015, e: 0, g: .1 });
       });
-      fadePanel(G, label(['كيف تُغيّر خريطة واحدة', 'قراءة الخبر؟'], { w: 940, h: 430, font: 'Alexandria', size: 104, color: '#111315' }),
+      fadePanel(G, label(['كيف تُغيّر خريطة واحدة', 'قراءة الخبر؟'], { w: 940, h: 430, font: 'Alexandria', size: 80, color: '#111315' }),
         { x: 0, y: 300, z: 34, at: 1.0, out: 7.1 });
       const ring = mesh(new THREE.TorusGeometry(215, 13, 16, 90), M.crimson);
       ring.scale.set(1.28, .62, 1);
-      anim(G, ring, { x: -105, y: 112, z: 52, at: 3.1, out: 7.15, rz: -.04 });
+      anim(G, ring, { x: 55, y: 218, z: 52, s: .82, at: 3.1, out: 7.15, rz: -.04 });
       fadePanel(G, label(['لا نبدأ بالعنوان… بل بالمكان'], { w: 860, h: 150, font: 'Amiri', size: 66, color: '#7c2d12', weight: 700 }),
         { x: 0, y: -250, z: 34, at: 4.5, out: 7.1 });
       captions(G, ['خريطة', 'واحدة', 'قد', 'تغيّر', 'قراءة', 'الخبر', 'كله'], [0, .84, 1.48, 1.94, 2.32, 2.96, 3.36], -690, 7.15);
@@ -125,7 +125,7 @@ export default film({
       backdrop(G);
       const sheet = panel(960, 1180, 6, { map: tornTex, order: 5, fa: .94 });
       G.add(sheet);
-      G.parts.push(t => sheet.set({ x: 0, y: 210, z: -120, a: tw(t, 7.45, .45) * (1 - tw(t, 15.55, .3)), rz: .018, e: .18, g: .16 }));
+      G.parts.push(t => sheet.set({ x: 0, y: 275, z: -120, a: tw(t, 7.45, .45) * (1 - tw(t, 15.55, .3)), rz: .018, e: .18, g: .16 }));
       const polys = gj => {
         const out = [];
         const walk = c => { if (typeof c[0] === 'number') return; if (typeof c[0][0] === 'number') out.push(c); else c.forEach(walk); };
@@ -156,7 +156,7 @@ export default film({
       }
       // arched route lines + nodes (Marib → Aden → Sanaa, projected from real lon/lat)
       const city = { marib: proj([45.32, 15.47], 30), aden: proj([45.03, 12.79], 30), sanaa: proj([44.21, 15.37], 30) };
-      const arc = (a, b) => tube([a, [(a[0] + b[0]) / 2, Math.max(a[1], b[1]) + 150, 90], b], 4, M.crimson, 60);
+      const arc = (a, b) => tube([a, [(a[0] + b[0]) / 2, Math.max(a[1], b[1]) + 65, 90], b], 4, M.crimson, 60);
       mapG.add(arc(city.marib, city.aden), arc(city.marib, city.sanaa));
       for (const c of Object.values(city)) mapG.add(mesh(new THREE.SphereGeometry(17, 24, 18), M.crimson, ...c));
       G.parts.push(t => {
@@ -169,7 +169,7 @@ export default film({
       fadePanel(G, label(['اليمن — حدود حقيقية من GeoJSON'], { w: 820, h: 105, font: 'IBMPlexSansArabic', size: 42, color: '#F1E8D8', weight: 400 }),
         { x: 0, y: 790, z: 40, at: 8.0, out: 15.5 });
       fadePanel(G, label(['«نتتبع الطريق، ونقارن', 'التاريخ بالمصدر»'], { w: 900, h: 330, font: 'Amiri', size: 74, color: '#F1E8D8', weight: 700 }),
-        { x: 0, y: -430, z: 40, at: 9.4, out: 15.5 });
+        { x: 0, y: -535, z: 40, at: 9.4, out: 15.5 });
       captions(G, ['نرسم', 'الحدود', 'كما', 'هي', 'نتتبع', 'الطريق'], [7.61, 8.14, 8.58, 8.94, 9.16, 10.14], -710, 15.55);
       F.dot(7.6, city.marib); F.dot(10.2, city.aden, { arc: 160 }); F.dot(12.2, city.sanaa, { arc: 140 }); F.dot(15.6, [0, -430], { arc: 80 });
       F.hit(10.2, { R: 260, n: 20, p: .5 }); F.hit(12.2, { R: 260, n: 20, p: .5 });
@@ -198,7 +198,7 @@ export default film({
       front.position.z = 30;
       const spine = mesh(new RoundedBoxGeometry(56, 800, 70, 5, 18), M.crimson, -300, 0, 0);
       dossier.add(body, front, spine);
-      anim(G, dossier, { x: -95, y: 230, z: 0, at: 16.0, out: 99, ry: .22, rz: -.03 });
+      anim(G, dossier, { x: -155, y: 250, z: 0, at: 16.0, out: 99, s: .92, ry: .22, rz: -.03 });
       // magnifying glass: torus rim + glass disc + cylinder handle
       const mag = group(
         mesh(new THREE.TorusGeometry(205, 26, 22, 90), M.brass),
@@ -206,7 +206,7 @@ export default film({
       );
       const handle = mesh(new THREE.CylinderGeometry(30, 36, 360, 28), M.ink, 205, -300, 0);
       handle.rotation.z = .72; mag.add(handle);
-      anim(G, mag, { x: 235, y: 330, z: 150, at: 17.4, out: 99, ry: -.18, rz: .1 });
+      anim(G, mag, { x: 285, y: 405, z: 150, at: 17.4, out: 99, s: .88, ry: -.18, rz: .1 });
       // shield: extruded shape
       const sh = new THREE.Shape();
       sh.moveTo(0, 190); sh.quadraticCurveTo(150, 150, 165, 60); sh.quadraticCurveTo(160, -110, 0, -210);
@@ -214,7 +214,7 @@ export default film({
       const shield = mesh(new THREE.ExtrudeGeometry(sh, { depth: 42, bevelEnabled: true, bevelThickness: 10, bevelSize: 10, bevelSegments: 3 }), M.amber);
       const check = tube([[-78, -8, 62], [-24, -72, 62], [92, 82, 62]], 17, M.cream, 40);
       anim(G, group(shield, check), { x: 300, y: -235, z: 60, at: 19.2, out: 99, ry: -.25, s: .92 });
-      fadePanel(G, label(['من انطباع سريع… إلى دليل يُفحص'], { w: 920, h: 150, font: 'Alexandria', size: 62, color: '#F1E8D8' }),
+      fadePanel(G, label(['من انطباع سريع… إلى دليل يُفحص'], { w: 920, h: 150, font: 'Alexandria', size: 50, color: '#F1E8D8' }),
         { x: 0, y: -560, z: 60, at: 20.4, out: 99 });
       // crimson stamp slam
       const stamp = group(
