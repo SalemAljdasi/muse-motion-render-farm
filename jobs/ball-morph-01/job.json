@@ -1,0 +1,15 @@
+{
+ "engine": "remotion",
+ "composition": "BallMorph",
+ "source_files": [
+  "remotion/src/BallMorph.tsx"
+ ],
+ "duration": 18,
+ "fps": 30,
+ "width": 1080,
+ "height": 1920,
+ "zero_music": true,
+ "target_lufs": -15.0,
+ "target_tp": -1.2,
+ "title": "ball-morph-01 single hero ball"
+}

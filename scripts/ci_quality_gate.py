@@ -29,6 +29,9 @@ def pre(job):
   refs=('assets/maps/','assets/textures/','assets/icons/','three','d3-geo','lucide-react')
   local=list((d/'assets').rglob('*')) if (d/'assets').exists() else []
   if not any(p.is_file() for p in local) and not any(x in text or x in json.dumps(brief) for x in refs): return fail('remotion job references zero real assets')
+ # BANNED_TEMPLATE (Salem 2027-01-01): DirectorCut template/style forgotten permanently
+ if any('DirectorCut' in x for x in sources) or 'directorcut' in (json.dumps(brief,ensure_ascii=False).lower()+job.lower()): return fail('banned-template: DirectorCut routing quarantined by Salem; build a new bespoke composition')
+ if '\\u0640' in text or chr(0x640) in text: return fail('banned-style: kashida tatweel stretch banned by Salem 2027-01-01')
  # Template-integrity + real word-sync gate (2027-01-01 quarantine lesson)
  if any('BufferModes' in x for x in sources): return fail('template-integrity: shared BufferModes Scene banned; build a bespoke composition per piece')
  if re.search(r'dur\s*/\s*c\.lines\.length|durationInFrames\s*/\s*.*lines',text): return fail('fake-sync: equal-segment line timing banned; use real word timestamps')

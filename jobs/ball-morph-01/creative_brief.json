@@ -1,0 +1,25 @@
+{
+ "skill_used": "bespoke ball morph studied from 15 Salem references: leading dot, squash-stretch studio object, red glass orb, orange ball camera lead",
+ "concept_metaphors": [
+  "one ball dot to sphere to orange to split trio to glass orb to liquid wave to final dot"
+ ],
+ "asset_sources": [
+  "assets/textures/editorial-grain.png",
+  "assets/sfx/whoosh-fast-thin-03.wav",
+  "assets/sfx/comic-pop-click-05.wav",
+  "assets/sfx/ui-click-02-sfx-ui-button-click.wav"
+ ],
+ "sfx_sources": [
+  "whoosh-fast-thin-03.wav",
+  "comic-pop-click-05.wav",
+  "ui-click-02-sfx-ui-button-click.wav"
+ ],
+ "uniqueness_note": "single continuous ball, no paper no checklist no kashida no icon boxes, old template quarantined",
+ "visual_objects": [
+  "ball",
+  "trail",
+  "grid floor",
+  "satellites",
+  "glass ring"
+ ]
+}
