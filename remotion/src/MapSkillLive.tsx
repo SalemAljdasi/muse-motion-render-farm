@@ -13,7 +13,7 @@ useEffect(()=>{const fs=[new FontFace('Alexandria',`url(${staticFile('fonts/Alex
 Promise.all(fs.map(f=>f.load().then(x=>document.fonts.add(x)))).then(()=>continueRender(h)).catch(()=>continueRender(h));},[h]);}
 type Pt=[number,number];
 const cities:{name:string;lon:number;lat:number}[]=[{name:'جدة',lon:39.17,lat:21.49},{name:'الرياض',lon:46.68,lat:24.71},{name:'دبي',lon:55.27,lat:25.2}];
-const proj=(lon:number,lat:number):Pt=>[90+(lon-32)/(63-32)*900,760-(lat-12)/(33-12)*620];
+const proj=(lon:number,lat:number):Pt=>[30+(lon-32)/(63-32)*1020,800-(lat-12)/(33-12)*700];
 const cityPts=cities.map(c=>proj(c.lon,c.lat));
 function useGeo(file:string){const[paths,setPaths]=useState<string[]>([])
 const[h]=useState(()=>delayRender(file))
@@ -156,7 +156,7 @@ const bg=t<5.2?'radial-gradient(900px 700px at 50% 38%,#ffffff,#E8EAF2 72%)':mod
 <div style={{fontSize:104,fontWeight:800,lineHeight:1.35,color:mode===1?'#171006':'#fff',border:'5px dashed #E11D2E',borderRadius:18,padding:'4px 34px 14px',position:'relative'}}>{mode===0?'ليلي':mode===1?'ورقي':'نيون'}<span style={{position:'absolute',right:-18,top:-18,width:34,height:34,borderRadius:'50%',background:'#E11D2E',border:'6px solid #fff'}}/></div>
     </div>
   </>}
-{t>=12.7&&t<18.8&&<div style={{position:'absolute',bottom:300,left:300,right:300,textAlign:'center',background:'rgba(4,8,28,.9)',border:'3px solid rgba(34,211,238,.75)',borderRadius:28,padding:'22px 20px 28px',boxShadow:'0 34px 80px rgba(0,0,0,.55)',opacity:ss(t,12.8,13.5)*(1-ss(t,18.1,18.8)),transform:`translateY(${(1-ss(t,12.8,13.6))*90}px)`,zIndex:14}}>
+{t>=12.7&&t<18.8&&<div style={{position:'absolute',bottom:370,left:300,right:300,textAlign:'center',background:'rgba(4,8,28,.9)',border:'3px solid rgba(34,211,238,.75)',borderRadius:28,padding:'22px 20px 28px',boxShadow:'0 34px 80px rgba(0,0,0,.55)',opacity:ss(t,12.8,13.5)*(1-ss(t,18.1,18.8)),transform:`translateY(${(1-ss(t,12.8,13.6))*90}px)`,zIndex:14}}>
     <div dir="ltr" style={{fontSize:82,fontWeight:800,color:'#fff',lineHeight:1.25}}>{dist.toLocaleString('en-US')} <span style={{fontSize:42,color:'#22D3EE'}}>كم</span></div>
     <div style={{fontSize:34,color:'#CBD5E1'}}>جدة ← الرياض ← دبي</div>
   </div>}
