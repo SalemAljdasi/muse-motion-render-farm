@@ -1,0 +1,16 @@
+{
+ "engine": "remotion",
+ "composition": "MishkatDua01",
+ "source_files": [
+  "remotion/src/BufferModes.tsx",
+  "assets/textures/editorial-grain.png"
+ ],
+ "duration": 17.4,
+ "fps": 30,
+ "width": 1080,
+ "height": 1920,
+ "zero_music": true,
+ "target_lufs": -15.0,
+ "target_tp": -1.2,
+ "title": "mishkat-dua-01"
+}

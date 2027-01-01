@@ -1,0 +1,16 @@
+{
+ "engine": "remotion",
+ "composition": "Soso3d02",
+ "source_files": [
+  "remotion/src/BufferModes.tsx",
+  "assets/textures/editorial-grain.png"
+ ],
+ "duration": 49.9,
+ "fps": 30,
+ "width": 1080,
+ "height": 1920,
+ "zero_music": true,
+ "target_lufs": -15.0,
+ "target_tp": -1.2,
+ "title": "soso-3d-02"
+}
