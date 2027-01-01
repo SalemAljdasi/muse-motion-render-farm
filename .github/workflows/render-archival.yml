@@ -99,7 +99,7 @@ jobs:
           grep -o "ConcreteStampTitle\|TapedPolaroidCutout\|CyanotypeBlueprintCard\|VintageHardwareShowcase\|FilmGrainOverlay" engines/skill-3-archival-blueprint-doc/films/archival-salem-01/film.js | sort | uniq -c
           echo REAL_ENGINE=engines/skill-3-archival-blueprint-doc/templates/motion-engine.js
           echo COMPLETE_PRODUCT=archival-salem-01
-echo VOICE=Leda
+          echo VOICE=Leda
           python3 engines/skill-3-archival-blueprint-doc/scripts/qa_verify.py --mode static
       - name: Render shard frames with original template
         env:
