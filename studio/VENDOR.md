@@ -1,0 +1,4 @@
+# Vendor candidates (checked 2027-01-02, gh api)
+Installed lightweight MIT: iart-ai/motion-skills eaa73411fc299ef205c89ada88f0d74f018378d1 (4058 stars); iart-ai/map-animation-skills b612231d0c3b084dca47cc244c6802728d68d4c1; cbevss/claude-kinetic-typography f375980032d0382fba5f914983ca3898be5ba158; salomonMuriel/media-production-skills 6ba42845c9d355776fb10091e47ee32e035509fc; Darkshanu/motion-graphics-skills f8f00960ad425190cd30b41a12ded8936cb7a0ac.
+Not installed: LEVYJOHAN/motion-director MIT 45MB 0 stars; SousekiL/vox-style-video MIT 67MB duplicate vox; Dayword/paper-collage-skill MIT 25MB 0 stars; mrgoraya/vox-style-suite MIT 134MB; heygen-com/hyperframes Apache-2.0 617MB (future renderer candidate).
+Remotion licence: source-available, free small teams; GSAP proprietary-free. Skill MIT does not override renderer licence.

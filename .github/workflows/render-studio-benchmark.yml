@@ -1,0 +1,100 @@
+name: render-studio-benchmark
+on:
+  workflow_dispatch:
+jobs:
+  shard:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        film: [BenchCollage, BenchDocumentary, BenchKinetic, BenchMotion]
+        shard: [0, 1, 2, 3, 4, 5]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: "22", cache: npm, cache-dependency-path: studio/benchmark/package.json}
+      - name: Install ffmpeg
+        run: command -v ffmpeg >/dev/null || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg)
+      - name: Secret scan typecheck QA stills
+        if: matrix.shard == 0
+        working-directory: studio/benchmark
+        run: |
+          python3 - <<'PY'
+          import os,re,sys
+          pats=[r'gh[pousr]_[A-Za-z0-9_]{20,}',r'sk-[A-Za-z0-9]{20,}',r'AKIA[0-9A-Z]{16}',r'-----BEGIN [A-Z ]*PRIVATE KEY-----']
+          hits=sum(any(re.search(x,open(os.path.join(dp,f),encoding='utf-8',errors='ignore').read()) for x in pats) for dp,_,fs in os.walk('../..') if 'node_modules' not in dp and '.git' not in dp for f in fs if f.endswith(('.ts','.tsx','.js','.json','.md','.yml')))
+          print(f'SECRET_SCAN_HITS={hits}');sys.exit(1 if hits else 0)
+          PY
+          npm install --no-audit --no-fund
+          npm run typecheck
+          mkdir -p out/qa
+          for fr in 30 120 210 330; do npx remotion still src/index.ts ${{ matrix.film }} out/qa/${{ matrix.film }}-$fr.png --frame=$fr; done
+          ls -lh out/qa; nproc; free -m | head -2
+      - uses: actions/upload-artifact@v4
+        if: matrix.shard == 0
+        with:
+          name: bench-qa-${{ matrix.film }}
+          path: studio/benchmark/out/qa/*.png
+          retention-days: 14
+      - name: Render shard
+        env: {SHARD: "${{ matrix.shard }}", FILM: "${{ matrix.film }}"}
+        working-directory: studio/benchmark
+        run: |
+          npm install --no-audit --no-fund
+          mkdir -p out; START=$((SHARD*60)); END=$((START+59)); T0=$(date +%s)
+          echo "REAL_ENGINE=studio/benchmark film=$FILM shard=$SHARD frames=$START-$END"
+          npx remotion render src/index.ts $FILM out/shard.mp4 --frames=$START-$END --concurrency=4 --overwrite
+          echo "film=$FILM shard=$SHARD render_seconds=$(( $(date +%s)-T0 ))" | tee out/shard-seconds.txt
+          ffprobe -v error -show_entries stream=width,height,r_frame_rate,codec_name,nb_frames -show_entries format=duration,size -of default=nw=1 out/shard.mp4
+      - uses: actions/upload-artifact@v4
+        with:
+          name: bench-${{ matrix.film }}-${{ matrix.shard }}
+          path: |
+            studio/benchmark/out/shard.mp4
+            studio/benchmark/out/shard-seconds.txt
+          retention-days: 7
+  merge:
+    needs: shard
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      matrix:
+        film: [BenchCollage, BenchDocumentary, BenchKinetic, BenchMotion]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install ffmpeg
+        run: command -v ffmpeg >/dev/null || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg)
+      - uses: actions/download-artifact@v4
+        with: {pattern: "bench-${{ matrix.film }}-*", path: shards}
+      - name: Merge master -15 contact sheet probe
+        env: {FILM: "${{ matrix.film }}"}
+        run: |
+          mkdir -p out/stills
+          for i in 0 1 2 3 4 5; do echo "file '$GITHUB_WORKSPACE/shards/bench-$FILM-$i/shard.mp4'"; done > out/list.txt
+          cat shards/bench-$FILM-*/shard-seconds.txt | tee out/shard-seconds-all.txt
+          ffmpeg -y -v error -f concat -safe 0 -i out/list.txt -c copy out/merged.mp4
+          ffmpeg -hide_banner -i out/merged.mp4 -af loudnorm=I=-15:TP=-1.2:LRA=11:print_format=json -f null - 2> out/loudnorm.json; cat out/loudnorm.json
+          python3 - <<'PY'
+          import json,re
+          s=open('out/loudnorm.json').read(); m=re.search(r'\{[^{}]*"input_i"[^{}]*\}',s,re.S); d=json.loads(m.group(0)); print('INPUT_LUFS',d['input_i'])
+          open('out/filter.txt','w').write(f"loudnorm=I=-15:TP=-1.2:LRA=11:measured_I={d['input_i']}:measured_TP={d['input_tp']}:measured_LRA={d['input_lra']}:measured_thresh={d['input_thresh']}:offset={d['target_offset']}:linear=true")
+          PY
+          ffmpeg -y -v error -i out/merged.mp4 -af "$(cat out/filter.txt)" -c:v copy -c:a aac -b:a 320k -ar 48000 -movflags +faststart out/$FILM.mp4
+          ffmpeg -y -v error -i out/$FILM.mp4 -vf "fps=1/2,scale=270:-1,tile=3x2" -frames:v 1 out/contact-sheet.jpg
+          ffmpeg -hide_banner -i out/$FILM.mp4 -af ebur128=peak=true:framelog=quiet -f null - 2>&1 | tail -20 | tee out/audio-report.txt
+          ffmpeg -hide_banner -i out/$FILM.mp4 -vf blackdetect=d=0.05:pix_th=0.02 -an -f null - 2>&1 | grep -i black || echo ZERO_BLACK_FRAMES
+          ffprobe -v error -show_entries stream=width,height,r_frame_rate,codec_name,nb_frames -show_entries format=duration,size -of default=nw=1 out/$FILM.mp4 | tee out/probe.txt
+          for t in 1.0 4.0 7.0 11.0; do ffmpeg -y -v error -ss $t -i out/$FILM.mp4 -frames:v 1 out/stills/$t.jpg; done
+          ls -lh out out/stills
+      - uses: actions/upload-artifact@v4
+        with:
+          name: bench-final-${{ matrix.film }}
+          path: |
+            out/${{ matrix.film }}.mp4
+            out/contact-sheet.jpg
+            out/stills/*.jpg
+            out/probe.txt
+            out/audio-report.txt
+            out/shard-seconds-all.txt
+          retention-days: 14
