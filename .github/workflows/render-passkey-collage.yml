@@ -89,7 +89,9 @@ jobs:
           if ! command -v google-chrome-stable >/dev/null && ! command -v google-chrome >/dev/null; then wget -q https://dl.google.com/linux/direct/google-chrome-stable_current_amd64.deb -O /tmp/chrome.deb; sudo apt-get update -qq; sudo apt-get install -y -qq /tmp/chrome.deb >/dev/null; fi
           pip install -q numpy scipy pillow
       - uses: actions/download-artifact@v4
-        with: {pattern: passkey-shard-${{ matrix.film }}-*, path: shards}
+        with:
+          pattern: passkey-shard-${{ matrix.film }}-*
+          path: shards
       - name: Merge lint sound master -15 QA
         env:
           FILM: ${{ matrix.film }}
