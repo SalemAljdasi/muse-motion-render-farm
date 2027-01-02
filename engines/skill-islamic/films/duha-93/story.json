@@ -1,1 +1,331 @@
-{"meta":{"handle":"@mishkat.aldhikr","kicker":"سورة الضحى","palette":"midnight","safe":true,"speaker":"محمود خليل الحصري","title":"سورة الضحى 3-5","whoosh":false},"scenes":[{"ambient":"stars","art":[{"at":0,"style":"hill","type":"ground","y":1500},{"at":0.05,"enter":"fade","enterDur":1.0,"glow":0.8,"r":70,"type":"moon","x":800,"y":820},{"at":0.2,"do":[{"at":"رَبُّكَ","dur":1.2,"glow":1.4}],"enter":"rise","enterDur":0.9,"glow":0.6,"len":180,"sway":1,"type":"lantern","x":300,"y":900},{"at":0.1,"do":[{"at":"رَبُّكَ","dur":1.0,"face":"peace","pose":"lookup"},{"at":"قَلَىٰ","dur":1.0,"glow":0.8,"pose":"dua"}],"enter":"fade","enterDur":0.9,"face":"closed","pose":"sad","s":1.5,"type":"figure","x":540,"y":1500},{"area":[240,800,600,650],"at":"رَبُّكَ","color":"light","count":36,"dir":"up","enterDur":1.2,"size":5,"speed":36,"type":"particles"}],"beats":[{"cite":"الضحى: ٣","style":"quran","text":"مَا وَدَّعَكَ رَبُّكَ|وَمَا قَلَىٰ"}],"camera":{"focus":[540,1150],"zoom":0.05},"id":"s1","palette":"midnight"},{"ambient":"motes","art":[{"at":0,"style":"hill","type":"ground","y":1500},{"at":0.05,"color":"#FFF4D2","do":[{"at":"خَيْرٌۭ","dur":2.2,"ease":"inOut","glow":1.5,"y":1080}],"enter":"fade","glow":0.7,"r":56,"type":"orb","x":540,"y":1380},{"angle":-90,"at":"خَيْرٌۭ","count":18,"enter":"fade","enterDur":1.4,"intensity":0.5,"len":260,"soft":true,"spread":360,"type":"rays","x":540,"y":1080},{"at":0.1,"do":[{"at":"ٱلْأُولَىٰ","dur":1.2,"glow":1.0,"pose":"armsup"}],"enter":"fade","face":"peace","pose":"dua","s":1.5,"type":"figure","x":540,"y":1500},{"area":[220,780,640,680],"at":"خَيْرٌۭ","color":"light","count":44,"dir":"up","enterDur":1.2,"size":5,"speed":44,"type":"particles"}],"beats":[{"cite":"الضحى: ٤","style":"quran","text":"وَلَلْءَاخِرَةُ خَيْرٌۭ لَّكَ|مِنَ ٱلْأُولَىٰ"}],"camera":{"focus":[540,1120],"zoom":0.06},"id":"s2","palette":"dawn","transition":{"dur":0.8,"type":"rise"}},{"ambient":"motes","art":[{"at":0,"style":"hill","type":"ground","y":1500},{"at":0.05,"do":[{"at":"يُعْطِيكَ","dur":2.0,"ease":"inOut","glow":1.5,"open":0.85}],"enter":"rise","enterDur":1.0,"glow":0.5,"h":520,"open":0.15,"type":"door","w":300,"x":540,"y":1500},{"angle":-90,"at":"يُعْطِيكَ","count":20,"enter":"fade","enterDur":1.4,"intensity":0.6,"len":300,"soft":true,"spread":300,"type":"rays","x":540,"y":1120},{"at":0.15,"do":[{"at":"فَتَرْضَىٰٓ","dur":1.4,"glow":1.2,"pose":"armsup"}],"enter":"fade","face":"peace","pose":"dua","s":1.35,"type":"figure","x":540,"y":1500},{"at":"يُعْطِيكَ-0.3","do":[{"at":"فَتَرْضَىٰٓ","beat":1,"dur":1.2,"fill":1,"glow":1.2}],"enter":"pop","fill":0,"lw":4,"outline":"accent","size":40,"type":"heart","x":540,"y":1215},{"area":[200,760,680,700],"at":"يُعْطِيكَ","color":"light","count":50,"dir":"up","enterDur":1.2,"size":5,"speed":48,"type":"particles"}],"beats":[{"cite":"الضحى: ٥","style":"quran","text":"وَلَسَوْفَ يُعْطِيكَ رَبُّكَ|فَتَرْضَىٰٓ"}],"camera":{"focus":[540,1100],"zoom":0.07},"id":"s3","palette":"olive","transition":{"at":[540,1080],"dur":0.8,"type":"iris"}}]}
+{
+ "meta": {
+  "handle": "@mishkat.aldhikr",
+  "kicker": "سورة الضحى",
+  "palette": "midnight",
+  "safe": true,
+  "speaker": "محمود خليل الحصري",
+  "title": "سورة الضحى 3-5",
+  "whoosh": false
+ },
+ "scenes": [
+  {
+   "ambient": "stars",
+   "art": [
+    {
+     "at": 0,
+     "style": "hill",
+     "type": "ground",
+     "y": 1500
+    },
+    {
+     "at": 0.05,
+     "enter": "fade",
+     "enterDur": 1.0,
+     "glow": 0.8,
+     "r": 70,
+     "type": "moon",
+     "x": 800,
+     "y": 820
+    },
+    {
+     "at": 0.2,
+     "do": [
+      {
+       "at": "رَبُّكَ",
+       "dur": 1.2,
+       "glow": 1.4
+      }
+     ],
+     "enter": "rise",
+     "enterDur": 0.9,
+     "glow": 0.6,
+     "len": 180,
+     "sway": 1,
+     "type": "lantern",
+     "x": 300,
+     "y": 900
+    },
+    {
+     "at": 0.1,
+     "do": [
+      {
+       "at": "رَبُّكَ",
+       "dur": 1.0,
+       "face": "peace",
+       "pose": "lookup"
+      },
+      {
+       "at": "قَلَىٰ",
+       "dur": 1.0,
+       "glow": 0.8,
+       "pose": "dua"
+      }
+     ],
+     "enter": "fade",
+     "enterDur": 0.9,
+     "face": "closed",
+     "pose": "sad",
+     "s": 1.5,
+     "type": "figure",
+     "x": 540,
+     "y": 1500
+    },
+    {
+     "area": [
+      240,
+      800,
+      600,
+      650
+     ],
+     "at": "رَبُّكَ",
+     "color": "light",
+     "count": 36,
+     "dir": "up",
+     "enterDur": 1.2,
+     "size": 5,
+     "speed": 36,
+     "type": "particles"
+    }
+   ],
+   "beats": [
+    {
+     "cite": "الضحى: ٣",
+     "style": "quran",
+     "text": "مَا وَدَّعَكَ رَبُّكَ|وَمَا قَلَىٰ"
+    }
+   ],
+   "camera": {
+    "focus": [
+     540,
+     1150
+    ],
+    "zoom": 0.05
+   },
+   "id": "s1",
+   "palette": "midnight"
+  },
+  {
+   "ambient": "motes",
+   "art": [
+    {
+     "at": 0,
+     "style": "hill",
+     "type": "ground",
+     "y": 1500
+    },
+    {
+     "at": 0.05,
+     "color": "#FFF4D2",
+     "do": [
+      {
+       "at": "خَيْرٌۭ",
+       "dur": 2.2,
+       "ease": "inOut",
+       "glow": 1.5,
+       "y": 980
+      }
+     ],
+     "enter": "fade",
+     "glow": 0.7,
+     "r": 56,
+     "type": "orb",
+     "x": 790,
+     "y": 1380
+    },
+    {
+     "angle": -90,
+     "at": "خَيْرٌۭ",
+     "count": 18,
+     "enter": "fade",
+     "enterDur": 1.4,
+     "intensity": 0.5,
+     "len": 260,
+     "soft": true,
+     "spread": 360,
+     "type": "rays",
+     "x": 790,
+     "y": 980
+    },
+    {
+     "at": 0.1,
+     "do": [
+      {
+       "at": "ٱلْأُولَىٰ",
+       "dur": 1.2,
+       "glow": 1.0,
+       "pose": "armsup"
+      }
+     ],
+     "enter": "fade",
+     "face": "peace",
+     "pose": "dua",
+     "s": 1.5,
+     "type": "figure",
+     "x": 540,
+     "y": 1500
+    },
+    {
+     "area": [
+      220,
+      780,
+      640,
+      680
+     ],
+     "at": "خَيْرٌۭ",
+     "color": "light",
+     "count": 44,
+     "dir": "up",
+     "enterDur": 1.2,
+     "size": 5,
+     "speed": 44,
+     "type": "particles"
+    }
+   ],
+   "beats": [
+    {
+     "cite": "الضحى: ٤",
+     "style": "quran",
+     "text": "وَلَلْآخِرَةُ خَيْرٌ لَّكَ|مِنَ الْأُولَىٰ"
+    }
+   ],
+   "camera": {
+    "focus": [
+     540,
+     1120
+    ],
+    "zoom": 0.06
+   },
+   "id": "s2",
+   "palette": "dawn",
+   "transition": {
+    "dur": 0.8,
+    "type": "rise"
+   }
+  },
+  {
+   "ambient": "motes",
+   "art": [
+    {
+     "at": 0,
+     "style": "hill",
+     "type": "ground",
+     "y": 1500
+    },
+    {
+     "at": 0.05,
+     "do": [
+      {
+       "at": "يُعْطِيكَ",
+       "dur": 2.0,
+       "ease": "inOut",
+       "glow": 1.5,
+       "open": 0.85
+      }
+     ],
+     "enter": "rise",
+     "enterDur": 1.0,
+     "glow": 0.5,
+     "h": 520,
+     "open": 0.15,
+     "type": "door",
+     "w": 300,
+     "x": 540,
+     "y": 1500
+    },
+    {
+     "angle": -90,
+     "at": "يُعْطِيكَ",
+     "count": 20,
+     "enter": "fade",
+     "enterDur": 1.4,
+     "intensity": 0.6,
+     "len": 300,
+     "soft": true,
+     "spread": 300,
+     "type": "rays",
+     "x": 540,
+     "y": 1120
+    },
+    {
+     "at": 0.15,
+     "do": [
+      {
+       "at": "فَتَرْضَىٰٓ",
+       "dur": 1.4,
+       "glow": 1.2,
+       "pose": "armsup"
+      }
+     ],
+     "enter": "fade",
+     "face": "peace",
+     "pose": "dua",
+     "s": 1.35,
+     "type": "figure",
+     "x": 540,
+     "y": 1500
+    },
+    {
+     "at": "يُعْطِيكَ-0.3",
+     "do": [
+      {
+       "at": "فَتَرْضَىٰٓ",
+       "beat": 1,
+       "dur": 1.2,
+       "fill": 1,
+       "glow": 1.2
+      }
+     ],
+     "enter": "pop",
+     "fill": 0,
+     "lw": 4,
+     "outline": "accent",
+     "size": 40,
+     "type": "heart",
+     "x": 540,
+     "y": 1215
+    },
+    {
+     "area": [
+      200,
+      760,
+      680,
+      700
+     ],
+     "at": "يُعْطِيكَ",
+     "color": "light",
+     "count": 50,
+     "dir": "up",
+     "enterDur": 1.2,
+     "size": 5,
+     "speed": 48,
+     "type": "particles"
+    }
+   ],
+   "beats": [
+    {
+     "cite": "الضحى: ٥",
+     "style": "quran",
+     "text": "وَلَسَوْفَ يُعْطِيكَ رَبُّكَ|فَتَرْضَىٰ"
+    }
+   ],
+   "camera": {
+    "focus": [
+     540,
+     1100
+    ],
+    "zoom": 0.07
+   },
+   "id": "s3",
+   "palette": "olive",
+   "transition": {
+    "at": [
+     540,
+     1080
+    ],
+    "dur": 0.8,
+    "type": "iris"
+   }
+  }
+ ]
+}

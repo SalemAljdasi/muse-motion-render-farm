@@ -109,7 +109,7 @@ jobs:
           grep -o 'render_seconds=[0-9]*' out/shard-seconds-all.txt | cut -d= -f2 | sort -n | tail -1 | sed 's/^/slowest_shard_render_seconds=/' | tee out/render-seconds.txt
           ffmpeg -y -v error -f concat -safe 0 -i out/list.txt -c:v copy out/silent.mp4
           python3 engines/skill-islamic/qa-and-audio/scripts/master_audio.py engines/skill-islamic/films/duha-93/voice.wav out/mastered.wav --lufs -15.0 --tp -1.2
-          ffmpeg -y -v error -i out/silent.mp4 -i out/mastered.wav -map 0:v -map 1:a -c:v copy -c:a aac -b:a 320k -ar 48000 -t 26.224 -movflags +faststart out/skill-islamic-duha.mp4
+          ffmpeg -y -v error -i out/silent.mp4 -i out/mastered.wav -map 0:v -map 1:a -c:v copy -af apad -c:a aac -b:a 320k -ar 48000 -t 26.224 -movflags +faststart out/skill-islamic-duha.mp4
           python3 engines/skill-islamic/qa-and-audio/scripts/qa_verify.py out/skill-islamic-duha.mp4 --sheet out/qa_sheet.jpg --json out/qa_report.json | tee out/qa-report.txt; cat out/qa_report.json
           ffmpeg -hide_banner -i out/skill-islamic-duha.mp4 -af ebur128=peak=true:framelog=quiet -f null - 2>&1 | tail -20 | tee out/audio-report.txt
           ffprobe -v error -show_entries stream=width,height,r_frame_rate,codec_name,nb_frames -show_entries format=duration,size -of default=nw=1 out/skill-islamic-duha.mp4 | tee out/probe.txt
