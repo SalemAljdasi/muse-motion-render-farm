@@ -37,7 +37,7 @@ jobs:
           python3 ../tools/spring_frames.py
           cd ../vendor/darkshanu-motion-graphics-skills && PYTHONPATH=src python3 -m unittest discover -s tests 2>&1 | tail -3
           cd ../../benchmark-b
-          npm ci --no-audit --no-fund
+          npm install --no-audit --no-fund
           npm run typecheck
           mkdir -p out/qa
           for f in 45 120 210 330 480 600 720 840 960; do npx remotion still src/index.ts SalemB out/qa/$f.png --frame=$f; done
@@ -52,7 +52,7 @@ jobs:
         env: {SHARD: "${{ matrix.shard }}"}
         working-directory: engines/paper-collage-cinematic/benchmark-b
         run: |
-          npm ci --no-audit --no-fund
+          npm install --no-audit --no-fund
           mkdir -p out
           START=$((SHARD*52)); END=$((START+51)); if [ $END -gt 1038 ]; then END=1038; fi
           T0=$(date +%s)
