@@ -1,0 +1,116 @@
+name: render-collage-luxury-03
+# @collage-world Jamalolab original complete Salem CV product, Charon voice exact spoken icons Ihsan CC0 SFX, code SFX, 20 shards, -15 LUFS.
+on:
+  workflow_dispatch:
+jobs:
+  shard:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: "22"}
+      - name: Install ffmpeg Chrome
+        run: |
+          command -v ffmpeg >/dev/null || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null)
+          if ! command -v google-chrome-stable >/dev/null && ! command -v google-chrome >/dev/null; then wget -q https://dl.google.com/linux/direct/google-chrome-stable_current_amd64.deb -O /tmp/chrome.deb; sudo apt-get update -qq; sudo apt-get install -y -qq /tmp/chrome.deb >/dev/null; fi
+          google-chrome-stable --version || google-chrome --version; ffmpeg -version | head -1; node --version; nproc; free -m | head -2
+      - name: Secret scan engine proof lint
+        if: matrix.shard == 0
+        working-directory: engines/collage-world/films/salem-collage-luxury-03
+        run: |
+          python3 - <<'PY'
+          import os,re,sys
+          pats=[r'gh[pousr]_[A-Za-z0-9_]{20,}',r'sk-[A-Za-z0-9]{20,}',r'AKIA[0-9A-Z]{16}',r'-----BEGIN [A-Z ]*PRIVATE KEY-----']
+          hits=0
+          for root in ['../..']:
+           for dp,_,fn in os.walk(root):
+            for f in fn:
+             p=os.path.join(dp,f)
+             try:s=open(p,encoding='utf-8').read()
+             except:continue
+             hits+=any(re.search(x,s) for x in pats)
+          print(f'SECRET_SCAN_HITS={hits}');sys.exit(1 if hits else 0)
+          PY
+          sha256sum ../../assets/world/world.js world.js piece.html ../../SKILL.md
+          echo REAL_ENGINE=engines/collage-world/assets/world/world.js
+          echo COMPLETE_PRODUCT=salem-collage-luxury-03 modern CC0 SFX strong captions; echo VOICE=Charon
+          CHROME_PATH=$(command -v google-chrome-stable || command -v google-chrome) timeout 600 node scripts/render.mjs piece.html --lint | tee lint.txt
+          CHROME_PATH=$(command -v google-chrome-stable || command -v google-chrome) timeout 300 node scripts/render.mjs piece.html --stills 1.2 6.5 10.2 15.7 20.5 24.8 31.4
+          ls -lh stills cues.json
+      - uses: actions/upload-artifact@v4
+        if: matrix.shard == 0
+        with:
+          name: collage-lint-stills
+          path: |
+            engines/collage-world/films/salem-collage-luxury-03/stills/*.png
+            engines/collage-world/films/salem-collage-luxury-03/cues.json
+            engines/collage-world/films/salem-collage-luxury-03/lint.txt
+          retention-days: 14
+      - name: Render shard segment original engine
+        env:
+          SHARD: ${{ matrix.shard }}
+        working-directory: engines/collage-world/films/salem-collage-luxury-03
+        run: |
+          mkdir -p out; START=$(date +%s)
+          FROM=$(python3 -c "print($SHARD*34.63/20)"); TO=$(python3 -c "print(min(34.63,($SHARD+1)*34.63/20))")
+          echo "shard=$SHARD from=$FROM to=$TO"
+          CHROME_PATH=$(command -v google-chrome-stable || command -v google-chrome) timeout 1200 node scripts/render.mjs piece.html out/shard.mp4 $FROM $TO --workers 4
+          echo "shard=$SHARD render_seconds=$(( $(date +%s)-START ))" | tee out/shard-seconds.txt
+          ffprobe -v error -show_entries stream=width,height,r_frame_rate,nb_frames -show_entries format=duration,size -of default=nw=1 out/shard.mp4
+      - uses: actions/upload-artifact@v4
+        with:
+          name: collage-shard-${{ matrix.shard }}
+          path: |
+            engines/collage-world/films/salem-collage-luxury-03/out/shard.mp4
+            engines/collage-world/films/salem-collage-luxury-03/out/shard-seconds.txt
+          retention-days: 7
+  merge:
+    needs: shard
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: "22"}
+      - name: Install ffmpeg Chrome python deps
+        run: |
+          command -v ffmpeg >/dev/null || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null)
+          if ! command -v google-chrome-stable >/dev/null && ! command -v google-chrome >/dev/null; then wget -q https://dl.google.com/linux/direct/google-chrome-stable_current_amd64.deb -O /tmp/chrome.deb; sudo apt-get update -qq; sudo apt-get install -y -qq /tmp/chrome.deb >/dev/null; fi
+          pip install -q numpy scipy pillow
+      - uses: actions/download-artifact@v4
+        with: {pattern: collage-shard-*, path: shards}
+      - name: Merge lint sound master -15 QA
+        working-directory: engines/collage-world/films/salem-collage-luxury-03
+        run: |
+          mkdir -p out/stills
+          for i in $(seq 0 19); do echo "file '$GITHUB_WORKSPACE/shards/collage-shard-$i/shard.mp4'"; done > out/list.txt
+          cat $GITHUB_WORKSPACE/shards/collage-shard-*/shard-seconds.txt | tee out/shard-seconds-all.txt
+          grep -o 'render_seconds=[0-9]*' out/shard-seconds-all.txt | cut -d= -f2 | sort -n | tail -1 | sed 's/^/slowest_shard_render_seconds=/' | tee out/render-seconds.txt
+          ffmpeg -y -v error -f concat -safe 0 -i out/list.txt -c:v copy out/silent.mp4
+          CHROME_PATH=$(command -v google-chrome-stable || command -v google-chrome) timeout 600 node scripts/render.mjs piece.html --lint | tee out/lint.txt
+          python3 sound.py
+          python3 -c "import sys; sys.path.insert(0,'scripts'); from master import master; master(target=-15.0)"
+          ffmpeg -y -v error -i out/silent.mp4 -i audio/mix.wav -map 0:v -map 1:a -c:v libx264 -crf 20 -preset medium -af apad -c:a aac -b:a 320k -ar 48000 -t 34.63 -movflags +faststart out/collage-luxury-03.mp4
+          ffmpeg -hide_banner -i out/collage-luxury-03.mp4 -af ebur128=peak=true:framelog=quiet -f null - 2>&1 | tail -20 | tee out/audio-report.txt
+          ffmpeg -hide_banner -i out/collage-luxury-03.mp4 -vf blackdetect=d=0.05:pix_th=0.02 -an -f null - 2>&1 | grep -i black || echo ZERO_BLACK_FRAMES
+          ffprobe -v error -show_entries stream=width,height,r_frame_rate,codec_name,nb_frames -show_entries format=duration,size -of default=nw=1 out/collage-luxury-03.mp4 | tee out/probe.txt
+          for t in 1.2 6.5 10.2 15.7 20.5 24.8 31.4; do ffmpeg -y -v error -ss $t -i out/collage-luxury-03.mp4 -frames:v 1 out/stills/$t.jpg; done
+          ls -lh out out/stills audio
+      - uses: actions/upload-artifact@v4
+        with:
+          name: collage-world-product
+          path: |
+            engines/collage-world/films/salem-collage-luxury-03/out/collage-luxury-03.mp4
+            engines/collage-world/films/salem-collage-luxury-03/out/stills/*.jpg
+            engines/collage-world/films/salem-collage-luxury-03/out/probe.txt
+            engines/collage-world/films/salem-collage-luxury-03/out/audio-report.txt
+            engines/collage-world/films/salem-collage-luxury-03/out/lint.txt
+            engines/collage-world/films/salem-collage-luxury-03/out/shard-seconds-all.txt
+            engines/collage-world/films/salem-collage-luxury-03/out/render-seconds.txt
+            engines/collage-world/films/salem-collage-luxury-03/cues.json
+          retention-days: 14
