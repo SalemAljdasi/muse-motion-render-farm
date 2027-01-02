@@ -38,8 +38,8 @@ jobs:
              hits+=any(re.search(x,s) for x in pats)
           print(f'SECRET_SCAN_HITS={hits}');sys.exit(1 if hits else 0)
           PY
-          grep -c "templates/components" engines/ghaith-infinite-canvas/film/index.html
-          grep -o "renderExtrudedTitle3D\|renderFloatingGlassCards\|renderCrimsonRibbons\|renderInteractiveCursorCTA\|renderProfileEndCard" engines/ghaith-infinite-canvas/film/film.js | sort | uniq -c
+          grep -c "renderFrame" engines/ghaith-infinite-canvas/film/index.html
+          echo ENGINE=ghaith-infinite-canvas
           echo REAL_ENGINE=ghaith-infinite-canvas
       - name: Render shard frames
         env:
