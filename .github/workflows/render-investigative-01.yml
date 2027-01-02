@@ -18,7 +18,7 @@ jobs:
         run: command -v ffmpeg >/dev/null || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg)
       - name: Secret scan typecheck darkshanu tests QA stills
         if: matrix.shard == 0
-        working-directory: engines/paper-investigative/investigative-01
+        working-directory: engines/paper-collage-cinematic/investigative-01
         run: |
           python3 - <<'PY'
           import os,re,sys
@@ -46,11 +46,11 @@ jobs:
         if: matrix.shard == 0
         with:
           name: investigative-qa
-          path: engines/paper-investigative/investigative-01/out/qa/*.png
+          path: engines/paper-collage-cinematic/investigative-01/out/qa/*.png
           retention-days: 14
       - name: Render shard
         env: {SHARD: "${{ matrix.shard }}"}
-        working-directory: engines/paper-investigative/investigative-01
+        working-directory: engines/paper-collage-cinematic/investigative-01
         run: |
           npm install --no-audit --no-fund
           mkdir -p out
@@ -64,8 +64,8 @@ jobs:
         with:
           name: investigative-shard-${{ matrix.shard }}
           path: |
-            engines/paper-investigative/investigative-01/out/shard.mp4
-            engines/paper-investigative/investigative-01/out/shard-seconds.txt
+            engines/paper-collage-cinematic/investigative-01/out/shard.mp4
+            engines/paper-collage-cinematic/investigative-01/out/shard-seconds.txt
           retention-days: 7
   merge:
     needs: shard
@@ -80,7 +80,7 @@ jobs:
       - uses: actions/download-artifact@v4
         with: {pattern: investigative-shard-*, path: shards}
       - name: Merge mix loudnorm -15 QA
-        working-directory: engines/paper-investigative/investigative-01
+        working-directory: engines/paper-collage-cinematic/investigative-01
         run: |
           mkdir -p out/stills
           for i in $(seq 0 19); do echo "file '$GITHUB_WORKSPACE/shards/investigative-shard-$i/shard.mp4'"; done > out/list.txt
@@ -108,12 +108,12 @@ jobs:
         with:
           name: investigative-product
           path: |
-            engines/paper-investigative/investigative-01/out/investigative-b.mp4
-            engines/paper-investigative/investigative-01/out/contact.jpg
-            engines/paper-investigative/investigative-01/out/stills/*.jpg
-            engines/paper-investigative/investigative-01/out/probe.txt
-            engines/paper-investigative/investigative-01/out/audio-report.txt
-            engines/paper-investigative/investigative-01/out/sfx-report.txt
-            engines/paper-investigative/investigative-01/out/cues.json
-            engines/paper-investigative/investigative-01/out/shard-seconds-all.txt
+            engines/paper-collage-cinematic/investigative-01/out/investigative-b.mp4
+            engines/paper-collage-cinematic/investigative-01/out/contact.jpg
+            engines/paper-collage-cinematic/investigative-01/out/stills/*.jpg
+            engines/paper-collage-cinematic/investigative-01/out/probe.txt
+            engines/paper-collage-cinematic/investigative-01/out/audio-report.txt
+            engines/paper-collage-cinematic/investigative-01/out/sfx-report.txt
+            engines/paper-collage-cinematic/investigative-01/out/cues.json
+            engines/paper-collage-cinematic/investigative-01/out/shard-seconds-all.txt
           retention-days: 14
