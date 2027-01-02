@@ -56,7 +56,7 @@ window.renderFrame=function(raw){
  /* S1 hook phone 0-4.2 */
  show('s1',t,0,4.3);
  const tw=document.querySelector('#s1 .extruded-title-wrap'),p1=spring(t-.1);
- if(tw)tw.style.transform='scale('+lerp(.55,1,p1).toFixed(3)+') rotateY('+lerp(-16,0,clamp(p1,0,1.2)).toFixed(1)+'deg) rotateX('+lerp(14,0,clamp(p1,0,1.2)).toFixed(1)+'deg)';
+ if(tw)tw.style.transform='scale('+lerp(.4,.68,p1).toFixed(3)+') rotateY('+lerp(-16,0,clamp(p1,0,1.2)).toFixed(1)+'deg) rotateX('+lerp(14,0,clamp(p1,0,1.2)).toFixed(1)+'deg)';
  pop('k1',t,.05,40);pop('bd1',t,VO+1.62,60);
  const pp=spring(t-.25), sway=Math.sin(t*2.2)*7, vel=Math.cos(t*2.2)*7;
  $('phone1').style.transform='translateY('+((1-pp)*240+Math.sin(t*1.8)*14).toFixed(1)+'px) rotateY('+(lerp(-38,0,clamp(pp,0,1.2))+sway).toFixed(1)+'deg) rotateX('+lerp(20,4,clamp(pp,0,1.2)).toFixed(1)+'deg) scale('+lerp(.7,1,clamp(pp,0,1.15)).toFixed(3)+')';
@@ -87,7 +87,7 @@ window.renderFrame=function(raw){
  $('counter').textContent=cnt+'/3';pop('counter',t,VO+16.94,40);
  /* S6 closing 21.1-28 */
  show('s6',t,21.1,28);pop('closing',t,VO+20.52,80);pop('sub6',t,VO+23.5,60);
- const card=document.querySelector('#s6 .profile-end-card, #s6 .end-card');
+ const card=document.querySelector('#s6 .outro-stage');
  if(card){const cp=spring(t-(VO+25.06));card.style.opacity=clamp(cp*1.6,0,1).toFixed(3);
   card.style.transform='translateY('+((1-cp)*140).toFixed(1)+'px) scale('+lerp(.85,1,clamp(cp,0,1.12)).toFixed(3)+')';}
  /* captions word sync */

@@ -8,7 +8,7 @@ body{font-family:'Alexandria',sans-serif}
 .sub{font-size:58px;font-weight:700;color:#fff;line-height:1.5}
 .badge{background:#FF3B1F;color:#fff;font-size:46px;font-weight:800;padding:16px 44px;border-radius:999px;box-shadow:0 18px 50px rgba(255,59,31,.45)}
 .phone-wrap{perspective:1400px}
-.phone{width:430px;height:860px;border-radius:64px;background:linear-gradient(145deg,#2b2f3a,#0c0e14);padding:20px;box-sizing:border-box;box-shadow:0 60px 120px rgba(0,0,0,.65),inset 0 0 0 3px rgba(255,255,255,.14);transform-style:preserve-3d;position:relative}
+.phone{width:400px;height:800px;border-radius:64px;background:linear-gradient(145deg,#2b2f3a,#0c0e14);padding:20px;box-sizing:border-box;box-shadow:0 60px 120px rgba(0,0,0,.65),inset 0 0 0 3px rgba(255,255,255,.14);transform-style:preserve-3d;position:relative}
 .screen{width:100%;height:100%;border-radius:48px;background:radial-gradient(circle at 50% 38%,#c77dff,#6a00f4 55%,#2b0057);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:26px;color:#fff;overflow:hidden;position:relative}
 .screen .uv{font-size:120px;font-weight:800;text-shadow:0 0 44px #e0aaff}
 .screen .claim{font-size:44px;font-weight:700;background:rgba(255,255,255,.16);padding:12px 34px;border-radius:999px;backdrop-filter:blur(6px)}
@@ -19,12 +19,12 @@ body{font-family:'Alexandria',sans-serif}
 .spec-labels{display:flex;justify-content:space-between;color:#cfd6ff;font-size:36px;font-weight:700;margin-top:26px;direction:ltr}
 .headline{font-size:76px;font-weight:800;color:#fff;line-height:1.45}
 .headline b{color:#FF3B1F}
-.indicator{width:760px;border-radius:40px;padding:48px;box-sizing:border-box;background:linear-gradient(160deg,#fdfdfd,#d9dee8);color:#141824;box-shadow:0 50px 110px rgba(0,0,0,.55);transform-style:preserve-3d}
-.ind-dot{width:300px;height:300px;border-radius:50%;margin:10px auto 26px;background:#f4f6fb;border:10px dashed #9aa5bd;box-shadow:inset 0 18px 40px rgba(20,24,36,.18)}
+.indicator{width:760px;border-radius:40px;padding:34px;box-sizing:border-box;background:linear-gradient(160deg,#fdfdfd,#d9dee8);color:#141824;box-shadow:0 50px 110px rgba(0,0,0,.55);transform-style:preserve-3d}
+.ind-dot{width:210px;height:210px;border-radius:50%;margin:10px auto 26px;background:#f4f6fb;border:10px dashed #9aa5bd;box-shadow:inset 0 18px 40px rgba(20,24,36,.18)}
 .ind-label{font-size:52px;font-weight:800}
 .ind-sub{font-size:38px;color:#5a6378;font-weight:700;margin-top:10px}
-.steps{display:flex;flex-direction:column;gap:26px;width:820px}
-.step{background:rgba(255,255,255,.08);border:2px solid rgba(255,255,255,.18);border-radius:30px;padding:30px 40px;font-size:54px;font-weight:800;color:#fff;display:flex;align-items:center;gap:26px;backdrop-filter:blur(8px)}
+.steps{display:flex;flex-direction:column;gap:18px;width:820px}
+.step{background:rgba(255,255,255,.08);border:2px solid rgba(255,255,255,.18);border-radius:30px;padding:22px 36px;font-size:48px;font-weight:800;color:#fff;display:flex;align-items:center;gap:26px;backdrop-filter:blur(8px)}
 .step .ic{width:76px;height:76px;border-radius:22px;background:#FF3B1F;display:flex;align-items:center;justify-content:center;font-size:42px;flex:none}
 .counter{font-size:64px;font-weight:800;color:#FFB3A7;direction:ltr}
 .closing{font-size:84px;font-weight:800;color:#fff;line-height:1.5}
