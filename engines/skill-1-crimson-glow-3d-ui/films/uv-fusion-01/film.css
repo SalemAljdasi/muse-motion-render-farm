@@ -32,3 +32,5 @@ body{font-family:'Alexandria',sans-serif}
 #caption{position:absolute;left:60px;right:60px;bottom:120px;text-align:center;font-size:54px;font-weight:800;color:#fff;text-shadow:0 4px 24px rgba(0,0,0,.8);line-height:1.6;z-index:40}
 #caption .on{color:#FFD166}
 .ember{position:absolute;border-radius:50%;background:radial-gradient(circle,#ffb3a7,#ff3b1f 70%,transparent)}
+
+.profile-name-ar{color:#fff!important}
