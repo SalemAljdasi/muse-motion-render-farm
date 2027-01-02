@@ -57,7 +57,7 @@ const Sticker: React.FC<{
 };
 
 const Headline: React.FC<{t: number; start: number; until: number; children: React.ReactNode; color?: string; size?: number; top?: number}> =
-({t, start, until, children, color = INK, size = 104, top = 215}) => {
+({t, start, until, children, color = INK, size = 104, top = 310}) => {
   if (t < start || t > until) return null;
   const s = springAt("soft", t, start);
   const out = 1 - ease(t, until - 0.3, until);
@@ -78,7 +78,7 @@ const Stamp: React.FC<{t: number; start: number; until: number; text: string; x:
   return (
     <div dir="rtl" style={{
       position: "absolute", left: x, top: y, transform: `translate(-50%,-50%) rotate(-9deg) scale(${2.2 - 1.2 * s})`,
-      fontFamily: "KEY", fontSize: 64, color, border: `7px solid ${color}`, borderRadius: 18,
+      fontFamily: "KEY", fontSize: 88, color, border: `7px solid ${color}`, borderRadius: 18,
       padding: "6px 34px 14px", opacity: 0.92 * clamp01(s * 2), mixBlendMode: "multiply",
       clipPath: torn("bottom", 7),
     }}>{text}</div>
@@ -134,49 +134,53 @@ export const SalemB: React.FC = () => {
       <style>{fontCss}</style>
       <div style={{position: "absolute", inset: -70, transform: `scale(${cam}) translateX(${camX}px)`}}>
         <PaperBg tone={CREAM} dots={beat % 2 ? "tl" : "tr"} dotColor={TEAL} />
-        <TornBand top={-30} height={190} color={TEAL} seed={2} rotate={-1.2} />
+        <TornBand top={-30} height={130} color={TEAL} seed={2} rotate={-1.2} />
         <TornBand bottom={-40} height={230} color={GOLD} seed={5} rotate={1} edge="bottom" />
 
+        <div style={{position:"absolute",left:540,top:920,width:860,height:860,transform:"translate(-50%,-50%)",borderRadius:"50%",background:"radial-gradient(circle at 38% 34%, #e8b64c, #c9971c 68%, #a87a12)",boxShadow:"22px 26px 0 rgba(29,26,20,0.18)",opacity:0.92}} />
+        <div style={{position:"absolute",left:0,right:0,bottom:300,height:300,opacity:0.9}}>
+          <Img src={staticFile("pieces/arches.png")} style={{width:"100%",height:"100%",objectFit:"cover",objectPosition:"bottom"}} />
+        </div>
         {/* 1 من مأرب يبدأ الأثر */}
-        <Sticker src="pieces/arches.png" t={t} start={0.1} until={2.3} size={760} x={540} y={900} spring="soft" />
-        <Sticker src="pieces/pin.png" t={t} start={0.32} until={2.3} size={330} x={540} y={760} rotate={-6} />
+        <Sticker src="pieces/arches.png" t={t} start={0.1} until={2.3} size={900} x={540} y={920} spring="soft" />
+        <Sticker src="pieces/pin.png" t={t} start={0.32} until={2.3} size={440} x={540} y={800} rotate={-6} />
         <Headline t={t} start={0.32} until={2.3}>من مأربَ يبدأ الأثر</Headline>
 
         {/* 2 أنا سالم الجداسي */}
-        <Polaroid t={t} start={2.14} until={4.5} />
+        <Sticker src="pieces/camera.png" t={t} start={2.14} until={4.5} size={760} x={540} y={920} spring="soft" rotate={-4} />
         <Stamp t={t} start={2.72} until={4.5} text="سالم" x={800} y={560} />
         <Headline t={t} start={2.72} until={4.5} size={96}>أنا سالم الجداسي</Headline>
 
         {/* 3 أحوّل الفكرة إلى حضور رقمي آمن وفخم */}
-        <Sticker src="pieces/frame.png" t={t} start={4.34} until={6.9} size={640} x={540} y={880} spring="soft" />
-        <Sticker src="pieces/phone.png" t={t} start={5.72} until={6.9} size={430} x={540} y={880} rotate={4} />
-        <Sticker src="pieces/shield.png" t={t} start={6.84} until={8.75} size={600} x={540} y={870} spring="stamp" />
+        <Sticker src="pieces/frame.png" t={t} start={4.34} until={6.9} size={820} x={540} y={920} spring="soft" />
+        <Sticker src="pieces/magnifier.png" t={t} start={5.72} until={6.9} size={520} x={540} y={920} rotate={6} />
+        <Sticker src="pieces/shield.png" t={t} start={6.84} until={8.75} size={800} x={540} y={920} spring="stamp" />
         <Sticker src="pieces/padlock.png" t={t} start={7.1} until={8.75} size={300} x={540} y={900} />
         <Headline t={t} start={4.78} until={8.75} size={92}>حضورٌ رقميٌّ آمنٌ وفخم</Headline>
 
         {/* 4 علاقات عامة وإعلان بتقدير ومرتبة الشرف */}
-        <Sticker src="pieces/camera.png" t={t} start={9.94} until={11.2} size={560} x={540} y={880} rotate={-4} />
-        <Sticker src="pieces/book.png" t={t} start={10.64} until={12.6} size={600} x={540} y={890} spring="soft" />
+        <Sticker src="pieces/camera.png" t={t} start={9.94} until={11.2} size={760} x={540} y={920} rotate={-4} />
+        <Sticker src="pieces/book.png" t={t} start={10.64} until={12.6} size={800} x={540} y={920} spring="soft" />
         <Stamp t={t} start={13.32} until={14.5} text="مرتبة الشرف" x={540} y={880} color={TEAL} />
         <Headline t={t} start={8.6} until={14.5} size={92}>علاقاتٌ عامةٌ وإعلان</Headline>
 
         {/* 5 الخدمات: أيقونة واحدة عند كلمتها */}
         <Sticker src="pieces/camera.png" t={t} start={15.48} until={16.56} size={600} x={540} y={880} />
-        <Sticker src="pieces/house.png" t={t} start={16.56} until={18.06} size={620} x={540} y={880} spring="soft" />
+        <Sticker src="pieces/house.png" t={t} start={16.56} until={18.06} size={820} x={540} y={920} spring="soft" />
         <Sticker src="pieces/birdUp.png" t={t} start={18.06} until={18.68} size={560} x={540} y={850} rotate={-5} />
-        <Sticker src="pieces/key.png" t={t} start={18.68} until={20.14} size={540} x={540} y={880} rotate={8} />
-        <Sticker src="pieces/scissors.png" t={t} start={20.14} until={21.8} size={580} x={540} y={880} rotate={-7} />
+        <Sticker src="pieces/key.png" t={t} start={18.68} until={20.14} size={720} x={540} y={920} rotate={8} />
+        <Sticker src="pieces/scissors.png" t={t} start={20.14} until={21.8} size={780} x={540} y={920} rotate={-7} />
         <Headline t={t} start={14.36} until={21.8} size={92}>محتوى ومواقع وأتمتة</Headline>
 
         {/* 6 من الفكرة إلى الإطلاق */}
         <Sticker src="pieces/birdUp.png" t={t} start={23.22} until={24.5} size={600} x={540} y={840} />
-        <Sticker src="pieces/magnifier.png" t={t} start={24.5} until={26.7} size={580} x={540} y={880} rotate={6} />
+        <Sticker src="pieces/magnifier.png" t={t} start={24.5} until={26.7} size={780} x={540} y={920} rotate={6} />
         <Sticker src="pieces/pin.png" t={t} start={26.7} until={28.45} size={460} x={540} y={860} spring="stamp" />
         <Headline t={t} start={21.64} until={28.45} size={92}>من الفكرةِ إلى الإطلاق</Headline>
 
         {/* 7 الختام */}
-        <Sticker src="pieces/arches.png" t={t} start={28.32} size={820} x={540} y={940} spring="soft" />
-        <Polaroid t={t} start={28.6} until={99} size={520} y={900} />
+        <Sticker src="pieces/arches.png" t={t} start={28.32} size={980} x={540} y={960} spring="soft" />
+        <Sticker src="pieces/camera.png" t={t} start={28.6} size={680} x={540} y={920} spring="soft" rotate={-3} />
         <Stamp t={t} start={31.72} until={99} text="أثرٌ يبقى" x={540} y={1420} color={GOLD} />
         <Headline t={t} start={28.32} until={99} size={100}>حضورٌ يُرى… وأثرٌ يبقى</Headline>
       </div>
