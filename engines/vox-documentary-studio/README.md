@@ -1,0 +1,246 @@
+<div align="center">
+
+# Vox Documentary Studio
+
+**Broadcast-grade Vox, Johnny Harris & archival documentary motion graphics — generated in code with Remotion and directed by your AI agent.**
+
+[![Remotion](https://img.shields.io/badge/Remotion-4.0-0B84F3?style=for-the-badge&logo=react&logoColor=white)](https://www.remotion.dev/)
+[![TypeScript](https://img.shields.io/badge/TypeScript-5.8-3178C6?style=for-the-badge&logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
+[![Formats](https://img.shields.io/badge/Canvas-16%3A9%20%26%209%3A16%20%40%2030fps-161616?style=for-the-badge)](#visual-showcase)
+[![AI Skill](https://img.shields.io/badge/AI%20Agent-Antigravity%20%7C%20Claude%20%7C%20Cursor-F4D03F?style=for-the-badge&labelColor=161616)](#no-code-creator-guide-prompts-only)
+[![License: MIT](https://img.shields.io/badge/License-MIT-C0392B?style=for-the-badge)](LICENSE)
+
+[Visual Showcase](#visual-showcase) • [No-Code Guide (Prompts Only)](#no-code-creator-guide-prompts-only) • [Quickstart](#developer-quickstart) • [Motion Primitives](#reusable-vox-motion-primitives) • [Structure](#repository-structure)
+
+<br />
+
+| Deception Triptych, Whip Pan & Tactical Map | 2D/3D Evidence Corkboard, Yarn & Stamp Slam |
+| :---: | :---: |
+| ![Vox Triptych and Map Preview](docs/assets/vox-preview.gif) | ![Evidence Corkboard and Stamp Preview](docs/assets/corkboard-preview.gif) |
+
+</div>
+
+---
+
+## Why Vox Documentary Studio?
+
+Most AI video tools produce generic slideshows. **Vox Documentary Studio** gives AI coding agents (**Antigravity**, **Claude Code**, **Cursor**, and **Codex**) a complete **Motion Design System** and **Audio-First Director Workflow** ([`AGENTS.md`](AGENTS.md), [`CLAUDE.md`](CLAUDE.md), [`.claude/skills/vox-documentary/SKILL.md`](.claude/skills/vox-documentary/SKILL.md)) to build real, frame-accurate documentary films in **React + TypeScript + SVG + CSS**:
+
+- **Tactile Print & Film Aesthetic:** Persistent 10fps `feTurbulence` paper grain, gate dust, vignettes, editorial serif headlines (`Playfair Display`), condensed impact type (`Oswald`), and `multiply` yellow highlighter sweeps.
+- **Dual-Speed Motion Language:** 8–12fps stop-motion collage wiggle on cutouts and hand-drawn SVG ink lines layered beneath silky-smooth 30fps virtual camera pans and zooms.
+- **Audio-First Frame Sync:** Measures voiceover duration and pause/word boundaries (`scripts/analyze_audio.py`) so every cut, stamp slam, map arrow, and chart reveal hits on the exact spoken syllable.
+- **Zero-Code Creator Friendly:** Designed so non-coders can go from idea -> ChatGPT script -> Google AI Studio voiceover -> images -> finished MP4 purely by talking to the AI agent.
+
+---
+
+## Visual Showcase
+
+### 1. `GhostArmy` — *WWII: The Ghost Army* (`1920×1080`, 30fps, 43.31s)
+*Included ready-to-preview out of the box (`public/audio/WW2.wav` + 8 custom scenes + ducked foley SFX).*
+
+| Opening Scope Hook | Broadsheet Dispatch & Stamp | Deception Arsenal Triptych |
+| :---: | :---: | :---: |
+| ![Ghost Army Hook](docs/assets/ghost-hook.jpg) | ![Ghost Army Broadsheet](docs/assets/ghost-broadsheet.jpg) | ![Ghost Army Triptych](docs/assets/ghost-triptych.jpg) |
+
+| Western Europe Vector Map | Sonic Warfare Oscilloscope | Investigation Corkboard |
+| :---: | :---: | :---: |
+| ![Ghost Army Map](docs/assets/ghost-map.jpg) | ![Ghost Army Sonic](docs/assets/ghost-sonic.jpg) | ![Ghost Army Corkboard](docs/assets/ghost-corkboard.jpg) |
+
+---
+
+### 2. `AmericaVsIran` — *Geopolitical Explainer* (`1920×1080`, 30fps, 91.36s)
+*Built purely via the AI Director workflow across 13 custom scenes: calibrated satellite maps, transparent drone cutouts, Strait of Hormuz zoom, and animated market charts.*
+
+| Satellite Strike Map & Stamp | Keyed Drone Cutout Over Skyline |
+| :---: | :---: |
+| ![America vs Iran Strikes Map](docs/assets/amir-strikes-map.jpg) | ![America vs Iran Drone Cutout](docs/assets/amir-drone-cutout.jpg) |
+
+| Strait of Hormuz Satellite Zoom | Trading Floor + Trajectory Chart |
+| :---: | :---: |
+| ![Strait of Hormuz Zoom](docs/assets/amir-hormuz-zoom.jpg) | ![Global Economy Chart](docs/assets/amir-economy-chart.jpg) |
+
+---
+
+### 3. `VoxDemo` & `9:16` Vertical Shorts (`1080×1920`, 30fps)
+*Automatic responsive layouts for YouTube Shorts, Reels, and TikTok.*
+
+<div align="center">
+
+| Vertical Parallax Hook | Vertical Broadsheet Clipping | Vertical Tactical Map |
+| :---: | :---: | :---: |
+| <img src="docs/assets/vertical-hook.jpg" width="240" alt="Vertical Hook" /> | <img src="docs/assets/vertical-newspaper.jpg" width="240" alt="Vertical Newspaper" /> | <img src="docs/assets/vertical-map.jpg" width="240" alt="Vertical Map" /> |
+
+</div>
+
+---
+
+## No-Code Creator Guide (Prompts Only)
+
+You **do not** need to know how to code to make videos with this repo. Follow these 7 steps using **ChatGPT**, **Google AI Studio**, and the **AI Agent** inside this folder.
+
+### Step 1 — Find a Documentary Topic (In ChatGPT)
+Paste this into **ChatGPT**:
+
+```text
+Act as a Vox and Johnny Harris documentary producer.
+I want to make a visual, map-and-data-driven documentary video.
+
+First, ask me what general topic, country, history, or niche I like (or offer trending ideas if I'm not sure).
+Then pitch 5 video topic ideas. For each idea, give me:
+1. A 1-sentence hook that connects the story to everyday life
+2. The surprising twist or hidden reason behind it
+3. What visuals would make it awesome (maps, charts, headlines, archival photos)
+4. Whether it fits better as a 16:9 YouTube video or a 9:16 Short
+```
+
+### Step 2 — Write the Script & Voice Direction (In ChatGPT)
+In the same ChatGPT chat, paste this prompt (it asks you for your desired duration before writing):
+
+```text
+Great, let's go with Idea #[NUMBER].
+
+Before writing the script, ask me:
+1. How long should the video be? (e.g., 45 seconds Short, 90 seconds explainer, or 3–5 minutes YouTube video)
+2. Is it horizontal (16:9 YouTube) or vertical (9:16 Shorts/Reels)?
+3. What mood should it have? (serious investigative, fast-paced explainer, or dramatic history)
+
+After I answer, give me ONLY these 3 things:
+
+1) VOICEOVER SCRIPT
+- Write the exact spoken words sized to match my chosen duration.
+- No stage directions, no "[show map]", no sound notes—just clean spoken sentences, one short sentence per line.
+
+2) VOICE STYLE DESCRIPTION (for Text-to-Speech)
+- Write a short paragraph describing the narrator's voice, tone, speed, pauses, and emotion so I can paste it into Google AI Studio.
+
+3) IMAGE CHECKLIST
+- Give me a simple numbered list of 10–18 photos or maps I should download from any website to match every part of the script (mentioning 1–2 items like a plane, ship, person, or object that would look cool with its background removed).
+```
+
+### Step 3 — Generate the Voiceover (In Google AI Studio)
+1. Open **[Google AI Studio](https://aistudio.google.com/)** and select its **Text-to-Speech / Audio Generation** mode.
+2. Paste your **Voice Style Description** into the style/instructions box and your **Voiceover Script** into the text box.
+3. Choose a grounded documentary narrator voice, generate, and download as **`voiceover.wav`** (or `.mp3`).
+
+### Step 4 — Gather Your Images (From Any Website)
+Create one folder (e.g. `my_video/`) and place `voiceover.wav` inside it. Then download high-resolution images from ChatGPT's **Image Checklist** into the same folder:
+- **Photos & Headlines:** Wikimedia Commons, Unsplash, Pexels, public-domain archives, or clean news/chart screenshots.
+- **Maps:** Unlabeled satellite terrain maps (NASA Earth Observatory / Google Earth)—the AI draws animated arrows, pins, and labels on top.
+- **Orientation Tip:** Use wide/landscape images for `16:9` videos, or portrait images for `9:16` Shorts.
+
+### Step 5 — Download This Repo & Let the AI Set It Up
+1. Download or clone this repository and move your `my_video/` folder inside it.
+2. Open the folder in **Antigravity**, **Claude Code**, **Cursor**, or **Codex**.
+3. Paste this setup prompt—the AI handles installation for you:
+
+```text
+I'm not a coder. Please check my computer and set up everything this project needs so we can build documentary videos (check tools, install project dependencies, and verify everything works). Let me know if I need to install anything on my end, and keep the existing example videos intact.
+```
+
+### Step 6 — Direct Your Video (Follows Package Rules Automatically)
+Paste this prompt to the AI agent:
+
+```text
+Follow the package rules and build a 16:9 Vox-style documentary video using all the images and the voiceover file inside my "my_video" folder.
+
+Inspect my assets and audio first, propose a second-by-second Beat Sheet plan, and wait for me to say "go" before building.
+```
+
+*(Change `16:9` to `9:16` for vertical Shorts.)*
+
+1. **Approve the Plan:** Review the AI's second-by-second Beat Sheet table and reply **`go`** (or ask for changes in plain English).
+2. **Automatic Visual QA:** The AI builds the scenes, renders still frames, checks for clipped text or overlapping labels, and fixes them before showing you.
+3. **Watch & Tweak Live:** Open the **`http://localhost:3000`** link the AI gives you and scrub your video with audio. Need edits? Just ask in plain English (e.g., *"Zoom closer on the map at 0:25 and lower the SFX volume"*).
+
+### Step 7 — Export Your Final MP4
+Once you approve the preview, tell the AI:
+
+```text
+Looks great — I approve the preview! Please render the final MP4 video file and tell me where it is saved.
+```
+
+Your finished 1080p MP4 will be exported to `out/final.mp4`, ready for YouTube!
+
+---
+
+## Developer Quickstart
+
+### Prerequisites
+- **Node.js 20+**
+- **Python 3.10+** & **`ffmpeg` / `ffprobe`** on `PATH`
+- *(Optional)* `pip install faster-whisper rembg pillow onnxruntime` for local Whisper word-level transcription and automatic PNG background removal
+
+### Install & Preview Built-in Showcases
+```bash
+git clone https://github.com/Omar-Hosny1/vox-documentary-studio.git
+cd vox-documentary-studio
+npm install
+npm run dev
+```
+Open **http://localhost:3000** and select **`GhostArmy`** (`16:9`) or **`VoxDemo`** (`9:16`).
+
+### Helper Commands
+```bash
+npm run typecheck                                   # Verify TypeScript types (tsc --noEmit)
+npm run inspect                                     # Inspect public/assets/ & public/audio/
+python scripts/analyze_audio.py \
+  --audio public/audio/WW2.wav \
+  --script-file script.txt                          # Generate src/data/timeline.json
+python scripts/remove_bg.py \
+  --input public/assets/raw.jpg \
+  --output public/assets/cutout.png                 # Optional rembg transparent PNG cutout
+npx remotion still src/index.ts GhostArmy out/qa.png --frame=120  # QA keyframe still
+npm run build                                       # Render GhostArmy -> out/final.mp4
+npm run build:demo                                  # Render VoxDemo -> out/demo.mp4
+```
+
+---
+
+## Reusable Vox Motion Primitives
+
+All building blocks live in [`src/components/vox/`](src/components/vox/index.ts):
+
+| Component | Purpose |
+| :--- | :--- |
+| [`FilmPaperOverlay.tsx`](src/components/vox/FilmPaperOverlay.tsx) | Procedural `feTurbulence` grain (`10fps`), paper fibers, gate dust & radial vignette |
+| [`NewspaperHighlightCard.tsx`](src/components/vox/NewspaperHighlightCard.tsx) | Auto-responsive `16:9` broadsheet / `9:16` clipping with red date pill, word reveal & yellow `multiply` highlight |
+| [`HandDrawnAnnotation.tsx`](src/components/vox/HandDrawnAnnotation.tsx) | Animated red SVG `arrow`, `circle`, and `underline` (`strokeDashoffset`) with 10fps stop-motion wiggle |
+| [`ParallaxDepthScene.tsx`](src/components/vox/ParallaxDepthScene.tsx) | Multi-plane 2.5D camera drift across background, display typography, and foreground cutouts |
+| [`EvidenceCorkboard.tsx`](src/components/vox/EvidenceCorkboard.tsx) | Virtual 2D/3D camera across pinned docs, photos, red yarn, rubber stamp slams (`2.2 -> 1.0`) & impact shake |
+| [`VoxDataChart.tsx`](src/components/vox/VoxDataChart.tsx) | Animated `comparison` ratio bars, `timeline` SVG trajectory charts, and kinetic `counter` blocks |
+| [`VoxMapCanvas.tsx`](src/components/vox/VoxMapCanvas.tsx) | Custom SVG cartography canvas with graticule grid, animated route arrows, radar pins, tags & scale bar |
+| [`DocumentaryTransitions.tsx`](src/components/vox/DocumentaryTransitions.tsx) & [`WhipPanTransition.tsx`](src/components/vox/WhipPanTransition.tsx) | `whipPanPresentation`, `shutterWipePresentation`, `paperTearWipePresentation`, `rackFocusPresentation`, `irisCutPresentation` |
+
+---
+
+## Repository Structure
+
+```text
+├── .claude/skills/vox-documentary/   # Portable AI Skill + creative pattern reference
+├── docs/assets/                      # Showcase previews & animated GIFs for README
+├── public/
+│   ├── assets/                       # Archival WWII photos & user visual assets
+│   └── audio/                        # Voiceovers + sfx/ documentary foley
+├── scripts/
+│   ├── inspect_assets.py             # Image dimensions/alpha & audio duration audit
+│   ├── analyze_audio.py              # Audio-first timestamp & timeline.json builder
+│   ├── remove_bg.py                  # Optional rembg foreground cutout helper
+│   └── new_project.mjs               # Composition scaffolder
+├── src/
+│   ├── components/vox/               # Reusable Vox & documentary primitives
+│   ├── compositions/                 # Topic compositions (e.g. AmericaVsIranVideo.tsx)
+│   ├── data/                         # Timeline JSONs & asset manifests
+│   ├── scenes/                       # GhostArmy, VoxDemo & custom topic scenes
+│   ├── GhostArmyVideo.tsx            # 16:9 master showcase composition
+│   ├── VoxDemo.tsx                   # 9:16 vertical starter composition
+│   └── Root.tsx                      # Remotion composition registry
+├── AGENTS.md                         # Universal AI agent director specification
+├── CLAUDE.md                         # Claude Code entrypoint
+└── LICENSE                           # MIT License
+```
+
+---
+
+## License
+
+MIT License — see [`LICENSE`](LICENSE).

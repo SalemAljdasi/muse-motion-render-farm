@@ -32,3 +32,6 @@ naming them while building Remotion/CSS glue is banned.
   unsharded job. render-motion push trigger removed.
 - Zero music main/documentary/religious. -15.0 LUFS, TP <= -1.2.
 - SECRET_SCAN_HITS=0. No credentials, cookies, private memory.
+
+## Documentary route — @voxdoc
+`vox-documentary-studio/` (Omar-Hosny1, MIT, commit f7e3080c) is the primary engine for documentary films, historical stories and journalistic maps: VoxMapCanvas radar pins/routes, VoxDataChart, EvidenceCorkboard, NewspaperHighlightCard, HandDrawnAnnotation, FilmPaperOverlay. Compound requests use @voxdoc as the single main engine plus only necessary helpers; do not load unrelated skills.
