@@ -28,7 +28,6 @@ const Title: React.FC = () => {
       <div style={{margin:'34px auto 0',width:520,height:18,background:'#F4D03F',transform:'rotate(-1deg)'}}/>
       <div style={{fontFamily:font,fontSize:40,fontWeight:700,lineHeight:1.5,color:'#3B352C',marginTop:42}}>قوافل وسدود وطرق تجارة قديمة</div>
     </div>
-    <HandDrawnAnnotation variant="circle" width={620} height={250} startFrame={55} durationFrames={28} style={{position:'absolute',left:650,top:250}}/>
   </AbsoluteFill>;
 };
 const MapScene: React.FC = () => {
@@ -45,7 +44,7 @@ const MapScene: React.FC = () => {
         {x:pins.Aden[0],y:pins.Aden[1],label:'ADEN',labelX:pins.Aden[0]+28,labelY:pins.Aden[1]+28,pulseStartFrame:88},
       ]}
       tags={[{x:1250,y:300,text:'ROUTE',startFrame:95},{x:1250,y:430,text:'EVIDENCE',startFrame:130}]}
-      camera={{startScale:1.15,endScale:1.55,xRange:[80,-80],yRange:[30,-50],durationFrames:210,origin:'38% 58%'}}
+      camera={{startScale:1.02,endScale:1.28,xRange:[30,-10],yRange:[10,-20],durationFrames:210,origin:'38% 58%'}}
       scaleText="YEMEN • REAL GEOJSON"/>
     <div dir="rtl" style={{position:'absolute',top:54,left:70,right:70,textAlign:'center',fontFamily:font,fontSize:64,fontWeight:900,color:'#161616',textShadow:'0 3px 0 #ECE8DF'}}>الخريطة تتكلم</div>
   </AbsoluteFill>;
