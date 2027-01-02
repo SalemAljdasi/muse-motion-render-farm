@@ -283,12 +283,12 @@ const W=[
 ];const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));const lerp=(a,b,p)=>a+(b-a)*p;const ease=p=>1-Math.pow(1-clamp(p),3);const seg=(t,a,b)=>ease((t-a)/(b-a));
 function rr(c,x,y,w,h,r){c.beginPath();c.roundRect(x,y,w,h,r)}
 function txt(c,s,x,y,size,color='#fff',align='center',weight=800){c.save();c.direction='rtl';c.textAlign=align;c.font=weight+' '+size+'px Alexandria';c.fillStyle=color;c.shadowColor='rgba(0,0,0,.35)';c.shadowBlur=18;c.fillText(s,x,y);c.restore()}
-function caption(c,t,y=1680){let cur=W.filter(w=>t>=w.start+.4&&t<w.end+.4)[0];if(!cur)return;let line=W.filter(w=>Math.abs(w.start-cur.start)<2.2).map(w=>w.w).join(' ');rr(c,90,y-72,900,112,36);c.fillStyle='rgba(5,8,18,.72)';c.fill();txt(c,line,540,y,44,'#fff')}
+function caption(c,t,y=1680){let cur=W.filter(w=>t>=w.start+.4&&t<w.end+.4)[0];if(!cur)return;let line=W.filter(w=>Math.abs(w.start-cur.start)<1.4).map(w=>w.w).join(' ');rr(c,90,y-72,900,112,36);c.fillStyle='rgba(5,8,18,.72)';c.fill();txt(c,line,540,y,44,'#fff')}
 
 const cv=document.getElementById('c'),c=cv.getContext('2d');
 function phone(x,y,s,rot,glow){c.save();c.translate(x,y);c.rotate(rot);c.scale(s,s);c.shadowColor=glow;c.shadowBlur=70;rr(c,-190,-390,380,780,58);let g=c.createLinearGradient(-190,-390,190,390);g.addColorStop(0,'#2b174d');g.addColorStop(.55,'#7c3aed');g.addColorStop(1,'#120722');c.fillStyle=g;c.fill();c.shadowBlur=0;c.strokeStyle='rgba(255,255,255,.75)';c.lineWidth=5;c.stroke();rr(c,-155,-330,310,610,38);c.fillStyle='rgba(255,255,255,.10)';c.fill();c.beginPath();c.arc(0,335,28,0,7);c.stroke();txt(c,'UV?',0,-40,92,'#fff');txt(c,'400–700 nm',0,55,42,'#e9d5ff');c.restore()}
 function orb(x,y,r,col){let g=c.createRadialGradient(x-r*.3,y-r*.3,2,x,y,r);g.addColorStop(0,'#fff');g.addColorStop(.35,col);g.addColorStop(1,'rgba(0,0,0,0)');c.fillStyle=g;c.beginPath();c.arc(x,y,r,0,7);c.fill()}
-window.renderFrame=t=>{let cam=lerp(0,5200,seg(t,0,28));let zoom=1+.12*Math.sin(t*.45);c.save();c.translate(540,960);c.scale(zoom,zoom);c.translate(-540+cam*.18,-960);
+window.renderFrame=t=>{let cam=lerp(0,5200,seg(t,0,28));let zoom=1+.12*Math.sin(t*.45);c.save();c.translate(540,960);c.scale(zoom,zoom);c.translate(-540+cam*.015,-960);
 let bg=c.createLinearGradient(0,0,1080,1920);bg.addColorStop(0,'#070312');bg.addColorStop(.5,'#160a33');bg.addColorStop(1,'#03151c');c.fillStyle=bg;c.fillRect(-cam*.18-200,-200,1600,2320);
 for(let i=0;i<90;i++){let x=(i*173-cam*.55)%1300-100,y=(i*271)%1900;orb(x,y,2+(i%4),'rgba(167,139,250,.8)')}
 let scenes=[[0,'هاتفك يخدعك!','الشاشة البنفسجية لا تعقّم'],[7.5,'ضوء مرئي','400–700 نانومتر'],[12,'UV-C الحقيقي','200–280 نانومتر • لا يُرى'],[17,'تحقق بعينك','مؤشر • زمن • مسافة • بلا ظل'],[23,'لونٌ لا تعقيم','جرّبتها لك'],[26,'سالم','']];
