@@ -18,7 +18,7 @@ function s1(t) {
   cam(1.03 + .05 * pr(t, 0, 3.6), 0, 0, rad(-.5 + .8 * t)); sky('ink', [540, 950, 950, glow(.22)]); L(.3); sun(830, 360, 240 * pop(t, 0), 'neon', t);
   L(.8); spr('book', { x: 540, y: 1080 + 700 * (1 - pop(t, .1)), s: 1.05, r: -2 + idle(t, 1), sh: 1.3 });
   L(1.1); spr('scissors', { x: 820 - 500 * pr(t, 1.5, 1.4), y: 760 + 30 * S(t * 9), s: .8, r: -18 + 8 * S(t * 9), sh: 1.2 });
-  L(.45); line(t, 0, 1, { y: 360, size: 170, col: C.white }); line(t, 2, 2, { y: 560, size: 210, col: C.ink, bg: 'neon', r: -2 }); line(t, 3, 3, { y: 1520, size: 190, col: C.neon });
+  L(.45); line(t, 0, 1, { y: 360, size: 170, col: C.white }); line(t, 2, 2, { y: 590, size: 175, col: C.ink, bg: 'neon', r: -2 }); line(t, 3, 3, { y: 1520, size: 190, col: C.neon });
   ribbon(540, 1740, -5, 1.15, 'rib', -50 * t); cue('thump', 2.9, -13, { peak: 1 }); cue('ratchet', 1.55, -18, { d: .3, n: 7 });
 }
 function s2(t) {
@@ -42,7 +42,7 @@ function s3(t) {
 function s4(t) {
   const a = T0(26); cam(1.04 + .05 * pr(t, a, 10)); sky('ink', [540, 950, 1000, glow(.22)]); L(.3); sun(540, 900, 430 * pop(t, a), 'neon', t);
   L(.7); spr('house', { x: 540, y: 1280 + 600 * (1 - pop(t, T0(27))), s: 1.15, r: idle(t, 1.2), sh: 1.25 });
-  L(1); spr('pin', { x: 540, y: 820 - 260 * (1 - pop(t, T0(27) + .25)), s: .8 * pop(t, T0(27) + .25), r: 4 * S(t * 3), sh: 1.1 });
+  L(1); spr('pin', { x: 540, y: 930 - 260 * (1 - pop(t, T0(27) + .25)), s: .8 * pop(t, T0(27) + .25), r: 4 * S(t * 3), sh: 1.1 });
   const svc = [['shield', 32, 210], ['camera', 34, 450], ['phone', 36, 690], ['key', 38, 900]];
   for (const [n, w, x] of svc) { const u = pop(t, T0(w) - .05); if (u > 0) { L(.95); spr(n, { x, y: 1580 + 12 * S(t * 2.5 + x), s: .52 * u, r: 3 * S(t * 2 + x), sh: 1 }); cue('plop', T0(w), -19); } }
   L(.4); line(t, 26, 27, { y: 320, size: 150, col: C.white }); line(t, 28, 31, { y: 520, size: 118, col: C.ink, bg: 'neon', r: -1.5, max: 900 });
@@ -66,7 +66,7 @@ function s5(t) {
 function s6(t) {
   const a = T0(51); cam(1.03 + .07 * pr(t, a, 6)); sky('ink', [540, 900, 1000, glow(.24)]); L(.3); sun(540, 980, 420 * pop(t, a), 'neon', t);
   L(.7); spr('arches', { x: 540, y: 1560, s: 1.35, sh: .9 }); L(1); ground(1760, 'deep', 5, .02); ribbon(540, 1840, -3, 1.1, 'rib', -40 * t);
-  L(.85); bird(t, 820 - 560 * cub(pr(t, a + .3, 4)), 700 + 30 * S(t * 2), .8);
+  L(.85); bird(t, 820 - 560 * cub(pr(t, a + .3, 4)), 860 + 30 * S(t * 2), .8);
   L(.4); line(t, 51, 52, { y: 400, size: 190, col: C.white, max: 920 }); line(t, 53, 55, { y: 640, size: 140, col: C.ink, bg: 'neon', r: -2, max: 900 });
   seal('سالم', 540, 1120, 130, -10, pr(t, T0(53), .5), C.neon); confetti(540, 1000, t, T0(53), 12);
   cue('boom', a + .1, -15, { peak: 1 }); cue('ting', T0(53), -17);

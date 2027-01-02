@@ -95,7 +95,7 @@ jobs:
           CHROME_PATH=$(command -v google-chrome-stable || command -v google-chrome) timeout 600 node scripts/render.mjs piece.html --lint | tee out/lint.txt
           python3 sound.py
           python3 -c "import sys; sys.path.insert(0,'scripts'); from master import master; master(target=-15.0)"
-          ffmpeg -y -v error -i out/silent.mp4 -i audio/mix.wav -map 0:v -map 1:a -c:v copy -af apad -c:a aac -b:a 320k -ar 48000 -t 40.59 -movflags +faststart out/collage-salem.mp4
+          ffmpeg -y -v error -i out/silent.mp4 -i audio/mix.wav -map 0:v -map 1:a -c:v libx264 -crf 20 -preset medium -af apad -c:a aac -b:a 320k -ar 48000 -t 40.59 -movflags +faststart out/collage-salem.mp4
           ffmpeg -hide_banner -i out/collage-salem.mp4 -af ebur128=peak=true:framelog=quiet -f null - 2>&1 | tail -20 | tee out/audio-report.txt
           ffmpeg -hide_banner -i out/collage-salem.mp4 -vf blackdetect=d=0.05:pix_th=0.02 -an -f null - 2>&1 | grep -i black || echo ZERO_BLACK_FRAMES
           ffprobe -v error -show_entries stream=width,height,r_frame_rate,codec_name,nb_frames -show_entries format=duration,size -of default=nw=1 out/collage-salem.mp4 | tee out/probe.txt
