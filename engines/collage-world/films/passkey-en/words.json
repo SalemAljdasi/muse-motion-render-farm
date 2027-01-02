@@ -1,0 +1,327 @@
+[
+{
+"w": "Always",
+"start": 0.0,
+"end": 0.6
+},
+{
+"w": "forgetting",
+"start": 0.6,
+"end": 1.08
+},
+{
+"w": "your",
+"start": 1.08,
+"end": 1.38
+},
+{
+"w": "password?",
+"start": 1.38,
+"end": 1.82
+},
+{
+"w": "Try",
+"start": 2.46,
+"end": 2.68
+},
+{
+"w": "a",
+"start": 2.68,
+"end": 2.94
+},
+{
+"w": "passkey.",
+"start": 2.94,
+"end": 3.46
+},
+{
+"w": "A",
+"start": 4.04,
+"end": 4.12
+},
+{
+"w": "passkey",
+"start": 4.12,
+"end": 4.68
+},
+{
+"w": "is",
+"start": 4.68,
+"end": 4.92
+},
+{
+"w": "your",
+"start": 4.92,
+"end": 5.06
+},
+{
+"w": "fingerprint",
+"start": 5.06,
+"end": 5.46
+},
+{
+"w": "or",
+"start": 5.46,
+"end": 5.9
+},
+{
+"w": "your",
+"start": 5.9,
+"end": 6.06
+},
+{
+"w": "face.",
+"start": 6.06,
+"end": 6.46
+},
+{
+"w": "Nothing",
+"start": 6.94,
+"end": 7.24
+},
+{
+"w": "to",
+"start": 7.24,
+"end": 7.48
+},
+{
+"w": "type,",
+"start": 7.48,
+"end": 7.76
+},
+{
+"w": "and",
+"start": 7.76,
+"end": 8.12
+},
+{
+"w": "nothing",
+"start": 8.12,
+"end": 8.48
+},
+{
+"w": "for",
+"start": 8.48,
+"end": 8.78
+},
+{
+"w": "phishing",
+"start": 8.78,
+"end": 9.06
+},
+{
+"w": "to",
+"start": 9.06,
+"end": 9.24
+},
+{
+"w": "steal.",
+"start": 9.24,
+"end": 9.5
+},
+{
+"w": "Turn",
+"start": 10.22,
+"end": 10.42
+},
+{
+"w": "it",
+"start": 10.42,
+"end": 10.58
+},
+{
+"w": "on",
+"start": 10.58,
+"end": 10.76
+},
+{
+"w": "in",
+"start": 10.76,
+"end": 10.98
+},
+{
+"w": "your",
+"start": 10.98,
+"end": 11.12
+},
+{
+"w": "account",
+"start": 11.12,
+"end": 11.4
+},
+{
+"w": "settings:",
+"start": 11.4,
+"end": 11.76
+},
+{
+"w": "Security,",
+"start": 12.32,
+"end": 12.66
+},
+{
+"w": "then",
+"start": 13.1,
+"end": 13.38
+},
+{
+"w": "Passkeys,",
+"start": 13.38,
+"end": 13.98
+},
+{
+"w": "then",
+"start": 14.36,
+"end": 14.58
+},
+{
+"w": "Create",
+"start": 14.58,
+"end": 14.96
+},
+{
+"w": "a",
+"start": 14.96,
+"end": 15.22
+},
+{
+"w": "passkey.",
+"start": 15.22,
+"end": 15.7
+},
+{
+"w": "After",
+"start": 16.22,
+"end": 16.46
+},
+{
+"w": "that,",
+"start": 16.46,
+"end": 16.72
+},
+{
+"w": "sign",
+"start": 16.96,
+"end": 17.3
+},
+{
+"w": "in",
+"start": 17.3,
+"end": 17.5
+},
+{
+"w": "with",
+"start": 17.5,
+"end": 17.68
+},
+{
+"w": "one",
+"start": 17.68,
+"end": 17.96
+},
+{
+"w": "touch,",
+"start": 17.96,
+"end": 18.3
+},
+{
+"w": "faster",
+"start": 18.74,
+"end": 19.12
+},
+{
+"w": "and",
+"start": 19.12,
+"end": 19.5
+},
+{
+"w": "safer",
+"start": 19.5,
+"end": 19.82
+},
+{
+"w": "than",
+"start": 19.82,
+"end": 20.1
+},
+{
+"w": "a",
+"start": 20.1,
+"end": 20.2
+},
+{
+"w": "password.",
+"start": 20.2,
+"end": 20.52
+},
+{
+"w": "Try",
+"start": 21.12,
+"end": 21.38
+},
+{
+"w": "it",
+"start": 21.38,
+"end": 21.52
+},
+{
+"w": "today,",
+"start": 21.52,
+"end": 21.76
+},
+{
+"w": "and",
+"start": 21.76,
+"end": 22.26
+},
+{
+"w": "tell",
+"start": 22.26,
+"end": 22.46
+},
+{
+"w": "me",
+"start": 22.46,
+"end": 22.6
+},
+{
+"w": "in",
+"start": 22.6,
+"end": 22.7
+},
+{
+"w": "the",
+"start": 22.7,
+"end": 22.76
+},
+{
+"w": "comments:",
+"start": 22.76,
+"end": 23.06
+},
+{
+"w": "did",
+"start": 23.6,
+"end": 23.7
+},
+{
+"w": "you",
+"start": 23.7,
+"end": 23.84
+},
+{
+"w": "turn",
+"start": 23.84,
+"end": 24.06
+},
+{
+"w": "it",
+"start": 24.06,
+"end": 24.18
+},
+{
+"w": "on?",
+"start": 24.18,
+"end": 24.32
+}
+]

@@ -1,0 +1,83 @@
+<!doctype html><html lang="ar"><meta charset="utf-8"><title>مفتاح المرور — كولاج سوسو</title>
+<style>
+@font-face{font-family:KEY;src:url(fonts/KEY.ttf)}
+@font-face{font-family:CAP;src:url(fonts/CAP.ttf)}
+html,body{margin:0;background:#000}canvas{height:100vh;display:block;margin:auto}
+</style><canvas></canvas>
+<script src="data.js"></script>
+<script>
+window.THEME = { accent: '#C9963E', ink: '#0E1F18', char: '#1E3329', paper: '#F4EFE3' };
+const W = 1080, H = 1920, FPS = 30, LOGO = '', END = 1.7, NF = Math.round((DATA.dur + END) * FPS);
+</script>
+<script src="world.js"></script>
+<script>
+const idle = (t, k = 1, s = 0) => S(t * 1.7 + s) * k;
+const pop = (t, a, d = .5) => back(pr(t, a, d), 1.5);
+function bird(t, x, y, s) { const f = S(t * 18) > 0; spr(f ? 'birdUp' : 'birdDown', { x, y: y + 14 * S(t * 18), s, r: 3 * S(t * 2), sh: 1 }); }
+function s1(t) {
+  cam(1.03 + .05 * pr(t, 0, 3.8), 0, 0, rad(-.6 + .7 * t)); sky('ink', [540, 980, 980, glow(.22)]); L(.3); sun(800, 380, 250 * pop(t, 0), 'neon', t);
+  L(.85); spr('padlock', { x: 540, y: 1120 + 640 * (1 - pop(t, .05)), s: 1.1, r: -3 + idle(t, 1.2), sh: 1.3 });
+  L(1.1); spr('key', { x: 150 + 620 * cub(pr(t, T0(5), 1.1)), y: 780 - 90 * pr(t, T0(5), 1.1) + 26 * S(t * 6), s: .8 * pop(t, T0(5) - .05), r: -24 + 30 * pr(t, T0(5), 1.1), sh: 1.2 });
+  L(.45); line(t, 0, 1, { y: 330, size: 165, col: C.white, max: 920 }); line(t, 2, 3, { y: 540, size: 150, col: C.ink, bg: 'neon', r: -2, max: 920 });
+  line(t, 4, 6, { y: 1500, size: 165, col: C.neon, max: 940 });
+  ribbon(540, 1790, -4, 1.1, 'rib', -55 * t); cue('thump', .15, -14, { peak: 1 }); cue('swish3', T0(5), -18, { peak: 1 }); cue('ting', T0(6), -16);
+}
+function s2(t) {
+  const a = T0(7); cam(1.04 + .05 * pr(t, a, 3.2)); sky('white', [540, 920, 1050, 'rgba(255,255,255,.45)']); L(.25); sun(540, 1000, 400 * pop(t, a), 'neon', t, C.ink);
+  L(.8); spr('phone', { x: 540, y: 1180 + 560 * (1 - pop(t, a + .1)), s: 1.05, r: 2 + idle(t, 1), sh: 1.3 });
+  L(1); spr('shield', { x: 770, y: 830 + 20 * S(t * 2.2), s: .72 * pop(t, T0(10)), r: 6 + idle(t, 1.6, 2), sh: 1.2 });
+  seal('بصمتك', 300, 900, 118, -11, pr(t, T0(10), .45), C.ink); burst(300, 900, t, T0(10), C.neon, 240, 18);
+  L(.45); line(t, 7, 9, { y: 320, size: 145, col: C.ink, max: 920 }); line(t, 10, 10, { y: 540, size: 175, col: C.white, bg: 'ink', r: -1.5, max: 920 });
+  line(t, 11, 12, { y: 1500, size: 145, col: C.ink, bg: 'neon', r: 2, max: 900 });
+  cue('swish4', a + .3, -19, { peak: 1 }); cue('ting', T0(10), -16);
+}
+function s3(t) {
+  const a = T0(13); cam(1.03 + .06 * pr(t, a, 3.6), -20 + 40 * pr(t, a, 3.6)); sky('deep', [540, 940, 1000, glow(.2)]); L(.3); sun(260, 430, 235 * pop(t, a), 'neon', t);
+  L(.8); spr('magnifier', { x: 700 - 300 * pr(t, a + .4, 2.6), y: 1080 + 30 * S(t * 2.4), s: .95 * pop(t, a), r: -9 + 5 * S(t * 2), sh: 1.2 });
+  L(.95); spr('scissors', { x: 300 + 240 * pr(t, T0(19), .8), y: 1420 + 24 * S(t * 9), s: .8 * pop(t, T0(18)), r: -16 + 9 * S(t * 9), sh: 1.2 });
+  L(.85); bird(t, 880 - 640 * cub(pr(t, a + .5, 3)), 700 + 36 * S(t * 2.2), .8);
+  L(.45); line(t, 13, 15, { y: 330, size: 160, col: C.white, max: 920 }); line(t, 16, 19, { y: 560, size: 150, col: C.ink, bg: 'neon', r: -2, max: 940 });
+  ribbon(540, 1780, 4, 1.1, 'rib2', -48 * t); cue('ratchet', T0(19), -18, { d: .3, n: 7 }); cue('swish2', a + .4, -19, { peak: 1 });
+}
+function s4(t) {
+  const a = T0(20); cam(1.04 + .05 * pr(t, a, 7.2)); sky('white', [540, 900, 1080, 'rgba(255,255,255,.4)']); L(.25); sun(820, 360, 240 * pop(t, a), 'neon', t, C.ink);
+  L(.7); spr('phone', { x: 300, y: 1220 + 520 * (1 - pop(t, a + .1)), s: .9, r: -4 + idle(t, 1), sh: 1.2 });
+  L(.9); spr('key', { x: 800, y: 700 + 22 * S(t * 2), s: .7 * pop(t, T0(29)), r: 14 + idle(t, 2, 1), sh: 1.2 });
+  seal('✓', 800, 1080, 105, 8, pr(t, T0(24), .4), C.ink); seal('✓', 800, 1300, 105, -8, pr(t, T0(26), .4), C.ink); seal('✓', 800, 1520, 105, 6, pr(t, T0(29), .4), C.ink);
+  burst(800, 1520, t, T0(29), C.neon, 250, 18); confetti(640, 1150, t, T0(29), 8);
+  L(.45); line(t, 20, 23, { y: 320, size: 140, col: C.ink, max: 940 });
+  line(t, 24, 24, { y: 1080, size: 150, col: C.white, bg: 'ink', r: -1.5, max: 560 });
+  line(t, 25, 27, { y: 1300, size: 140, col: C.ink, bg: 'neon', r: 1.5, max: 620 });
+  line(t, 28, 31, { y: 1520, size: 140, col: C.white, bg: 'ink', r: -1.5, max: 700 });
+  cue('tick', T0(24), -15); cue('tick', T0(26), -15); cue('ting', T0(29), -15);
+}
+function s5(t) {
+  const a = T0(32); cam(1.05 + .06 * pr(t, a, 5.2), 0, 0, rad(.5 - .6 * pr(t, a, 5))); sky('ink', [540, 950, 1000, glow(.24)]); L(.3); sun(540, 980, 420 * pop(t, a), 'neon', t);
+  L(.85); spr('padlock', { x: 540, y: 1140 + 600 * (1 - pop(t, a + .05)), s: 1.12, r: -2 + 7 * pr(t, T0(35), .7) + idle(t, .8), sh: 1.3 });
+  L(1.1); spr('key', { x: 540, y: 800 + 130 * pr(t, T0(35), .8), s: .85 * pop(t, T0(34)), r: -30 + 55 * pr(t, T0(35), .8), sh: 1.2 });
+  burst(540, 1080, t, T0(36), C.neon, 300, 22); confetti(540, 980, t, T0(36), 10);
+  L(.45); line(t, 32, 34, { y: 320, size: 150, col: C.white, max: 940 }); line(t, 35, 37, { y: 545, size: 170, col: C.ink, bg: 'neon', r: -2, max: 940 });
+  line(t, 38, 41, { y: 1500, size: 145, col: C.neon, max: 940 });
+  cue('ratchet', T0(35), -17, { d: .35, n: 8 }); cue('boom', T0(36), -15, { peak: 1 }); cue('ting', T0(38), -16);
+}
+function s6(t) {
+  const a = T0(42); cam(1.03 + .07 * pr(t, a, 4.2)); sky('white', [540, 920, 1060, 'rgba(255,255,255,.45)']); L(.25); sun(540, 1000, 390 * pop(t, a), 'neon', t, C.ink);
+  L(.6); spr('arches', { x: 540, y: 1560 + 380 * (1 - pop(t, a + .1)), s: 1.3, sh: .9 }); L(.9); ground(1730, 'deep', 8, -.02);
+  L(.85); bird(t, 150 + 700 * cub(pr(t, a + .3, 3.4)), 780 + 34 * S(t * 2.2), .9);
+  L(1); spr('key', { x: 540, y: 1120 + 20 * S(t * 1.8), s: .9 * pop(t, a + .2), r: 8 + idle(t, 1.6), sh: 1.25 });
+  seal('فعّله', 540, 1320, 120, -9, pr(t, T0(48), .45), C.ink); burst(540, 1320, t, T0(48), C.neon, 260, 20);
+  L(.45); line(t, 42, 43, { y: 320, size: 165, col: C.ink, max: 920 }); line(t, 44, 47, { y: 545, size: 140, col: C.white, bg: 'ink', r: -1.5, max: 940 });
+  line(t, 48, 49, { y: 1520, size: 160, col: C.ink, bg: 'neon', r: 2, max: 900 });
+  ribbon(540, 1830, -3, 1.1, 'rib', -42 * t); cue('swish4', a + .3, -19, { peak: 1 }); cue('ting', T0(48), -15);
+}
+const endAt = DATA.dur + .1, end = t => { sky('ink', [540, 920, 980, glow(.2)]); flat(); const u = back(pr(t, endAt + .1, .45), 1.4); sun(540, 920, 320 * u, 'neon', t); L(.9); spr('key', { x: 540, y: 920, s: .95 * u, r: 6, sh: 1.2 }); L(.45); line(t, 5, 6, { y: 1400, size: 165, col: C.neon, max: 920 }); cue('boom', endAt + .12, -16); };
+start([
+  { at: 0, fn: s1 },
+  { at: T0(7) - .04, fn: s2, tr: 'tear', d: .5 },
+  { at: T0(13) - .04, fn: s3, tr: 'stamps', d: .55 },
+  { at: T0(20) - .04, fn: s4, tr: 'ribbon', d: .55 },
+  { at: T0(32) - .04, fn: s5, tr: 'iris', d: .55, x: 540, y: 950 },
+  { at: T0(42) - .04, fn: s6, tr: 'tear', d: .5 },
+  { at: endAt, fn: end, tr: 'iris', d: .36 }
+], { logo: LOGO });
+</script></html>
