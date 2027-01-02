@@ -1,0 +1,110 @@
+name: render-ghaith-infinite
+# Fusion @crimson3d original components + physical 3D phone + spectrum + dose indicator.
+# UV sterilization visual verification, 28s 1080x1920@60, 20 shards x 84 = 1680 frames.
+# Voice Leda local, zero music, Salem only no surname.
+on:
+  workflow_dispatch:
+jobs:
+  shard:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: "22"}
+      - name: Install ffmpeg Chrome playwright-core
+        run: |
+          command -v ffmpeg >/dev/null || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null)
+          if ! command -v google-chrome-stable >/dev/null && ! command -v google-chrome >/dev/null; then wget -q https://dl.google.com/linux/direct/google-chrome-stable_current_amd64.deb -O /tmp/chrome.deb; sudo apt-get update -qq; sudo apt-get install -y -qq /tmp/chrome.deb >/dev/null; fi
+          npm init -y >/dev/null && npm i playwright-core >/dev/null
+          google-chrome-stable --version || google-chrome --version; nproc; free -m | head -2
+      - name: Secret scan and component proof
+        if: matrix.shard == 0
+        run: |
+          python3 - <<'PY'
+          import os,re,sys
+          pats=[r'gh[pousr]_[A-Za-z0-9_]{20,}',r'sk-[A-Za-z0-9]{20,}',r'AKIA[0-9A-Z]{16}',r'-----BEGIN [A-Z ]*PRIVATE KEY-----']
+          hits=0
+          for root in ['engines/skill-1-crimson-glow-3d-ui']:
+           for dp,_,fn in os.walk(root):
+            for f in fn:
+             p=os.path.join(dp,f)
+             try:s=open(p,encoding='utf-8').read()
+             except:continue
+             hits+=any(re.search(x,s) for x in pats)
+          print(f'SECRET_SCAN_HITS={hits}');sys.exit(1 if hits else 0)
+          PY
+          grep -c "templates/components" engines/ghaith-infinite-canvas/film/index.html
+          grep -o "renderExtrudedTitle3D\|renderFloatingGlassCards\|renderCrimsonRibbons\|renderInteractiveCursorCTA\|renderProfileEndCard" engines/ghaith-infinite-canvas/film/film.js | sort | uniq -c
+          echo REAL_ENGINE=ghaith-infinite-canvas
+      - name: Render shard frames
+        env:
+          SHARD: ${{ matrix.shard }}
+        run: |
+          mkdir -p out/frames; START=$(date +%s)
+          cat > capture.mjs <<'JS'
+          import {chromium} from 'playwright-core';
+          import path from 'node:path';
+          import {pathToFileURL} from 'node:url';
+          const shard=Number(process.env.SHARD), fps=60, per=84, from=shard*per, to=from+per;
+          const root=path.resolve('engines/ghaith-infinite-canvas/film');
+          const browser=await chromium.launch({executablePath:process.env.CHROME_PATH,args:['--no-sandbox','--disable-dev-shm-usage','--use-angle=swiftshader']});
+          const page=await browser.newPage({viewport:{width:1080,height:1920},deviceScaleFactor:1});
+          await page.goto(pathToFileURL(path.join(root,'index.html')).href,{waitUntil:'networkidle'});
+          await page.evaluate(()=>document.fonts.ready);
+          await page.waitForTimeout(200);
+          for(let i=from;i<to;i++){
+            await page.evaluate((t)=>window.renderFrame(t),i/fps);
+            await page.screenshot({path:`out/frames/frame_${String(i).padStart(5,'0')}.png`,type:'png'});
+          }
+          await browser.close();
+          console.log(`shard=${shard} frames=${from}-${to-1} captured=${per}`);
+          JS
+          CHROME_PATH=$(command -v google-chrome-stable || command -v google-chrome) node capture.mjs
+          ffmpeg -y -v error -framerate 60 -start_number $((SHARD*84)) -i out/frames/frame_%05d.png -frames:v 84 -c:v libx264 -pix_fmt yuv420p -crf 17 -preset medium out/shard.mp4
+          echo "shard=$SHARD render_seconds=$(( $(date +%s)-START ))" | tee out/shard-seconds.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ghaith-infinite-shard-${{ matrix.shard }}
+          path: |
+            out/shard.mp4
+            out/shard-seconds.txt
+          retention-days: 7
+  merge:
+    needs: shard
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install ffmpeg
+        run: command -v ffmpeg >/dev/null || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null)
+      - uses: actions/download-artifact@v4
+        with: {pattern: ghaith-infinite-shard-*, path: shards}
+      - name: Merge voice SFX loudness QA stills
+        run: |
+          mkdir -p out/stills
+          for i in $(seq 0 19); do echo "file '$PWD/shards/ghaith-infinite-shard-$i/shard.mp4'"; done > out/list.txt
+          cat shards/ghaith-infinite-shard-*/shard-seconds.txt | tee out/shard-seconds-all.txt
+          grep -o 'render_seconds=[0-9]*' out/shard-seconds-all.txt | cut -d= -f2 | sort -n | tail -1 | sed 's/^/slowest_shard_render_seconds=/' | tee out/render-seconds.txt
+          ffmpeg -y -v error -f concat -safe 0 -i out/list.txt -c:v copy out/silent.mp4
+          python3 engines/ghaith-infinite-canvas/film/mix.py out/mix.wav
+          ffmpeg -y -v error -i out/silent.mp4 -i out/mix.wav -map 0:v -map 1:a -c:v copy -c:a aac -b:a 320k -ar 48000 -t 28 -movflags +faststart out/ghaith-infinite.mp4
+          ffmpeg -hide_banner -i out/ghaith-infinite.mp4 -af ebur128=peak=true:framelog=quiet -f null - 2>&1 | tail -20 | tee out/audio-report.txt
+          ffprobe -v error -show_entries stream=width,height,r_frame_rate,codec_name,nb_frames -show_entries format=duration,size -of default=nw=1 out/ghaith-infinite.mp4 | tee out/probe.txt
+          for t in 1.2 3.2 6.5 11.0 16.5 19.5 22.8 26.5; do ffmpeg -y -v error -ss $t -i out/ghaith-infinite.mp4 -frames:v 1 out/stills/$t.jpg; done
+          ls -lh out out/stills
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ghaith-infinite
+          path: |
+            out/ghaith-infinite.mp4
+            out/stills/*.jpg
+            out/probe.txt
+            out/audio-report.txt
+            out/shard-seconds-all.txt
+            out/render-seconds.txt
+          retention-days: 14

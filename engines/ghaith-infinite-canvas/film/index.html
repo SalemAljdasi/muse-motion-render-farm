@@ -1,0 +1,305 @@
+<!doctype html><meta charset=utf-8><style>@font-face{font-family:Alexandria;src:url(../../../assets/fonts/Alexandria-ExtraBold.ttf)}*{margin:0}canvas{width:1080px;height:1920px;display:block}</style><canvas id=c width=1080 height=1920></canvas><script>
+const W=[
+ {
+  "w": "هاتفك",
+  "start": 0.0,
+  "end": 0.82
+ },
+ {
+  "w": "يخدعك!",
+  "start": 0.82,
+  "end": 1.48
+ },
+ {
+  "w": "الشاشة",
+  "start": 1.62,
+  "end": 2.04
+ },
+ {
+  "w": "البنفسجية",
+  "start": 2.04,
+  "end": 2.72
+ },
+ {
+  "w": "لا",
+  "start": 2.72,
+  "end": 2.88
+ },
+ {
+  "w": "تعقّم",
+  "start": 2.88,
+  "end": 3.36
+ },
+ {
+  "w": "شيئاً.",
+  "start": 3.36,
+  "end": 3.9
+ },
+ {
+  "w": "ضوء",
+  "start": 3.9,
+  "end": 4.26
+ },
+ {
+  "w": "هاتفك",
+  "start": 4.26,
+  "end": 4.72
+ },
+ {
+  "w": "مرئي،",
+  "start": 4.72,
+  "end": 5.22
+ },
+ {
+  "w": "بين",
+  "start": 5.22,
+  "end": 5.44
+ },
+ {
+  "w": "أربعمئة",
+  "start": 5.44,
+  "end": 6.14
+ },
+ {
+  "w": "وسبعمئة",
+  "start": 6.14,
+  "end": 6.9
+ },
+ {
+  "w": "نانومتر.",
+  "start": 6.9,
+  "end": 7.52
+ },
+ {
+  "w": "أما",
+  "start": 7.76,
+  "end": 7.94
+ },
+ {
+  "w": "التعقيم",
+  "start": 7.94,
+  "end": 8.38
+ },
+ {
+  "w": "الحقيقي",
+  "start": 8.38,
+  "end": 8.88
+ },
+ {
+  "w": "فيحتاج",
+  "start": 8.88,
+  "end": 9.46
+ },
+ {
+  "w": "أشعةً",
+  "start": 9.46,
+  "end": 10.02
+ },
+ {
+  "w": "فوق",
+  "start": 10.02,
+  "end": 10.26
+ },
+ {
+  "w": "بنفسجية",
+  "start": 10.26,
+  "end": 10.92
+ },
+ {
+  "w": "من",
+  "start": 10.92,
+  "end": 11.14
+ },
+ {
+  "w": "نوع",
+  "start": 11.14,
+  "end": 11.34
+ },
+ {
+  "w": "سي،",
+  "start": 11.34,
+  "end": 11.84
+ },
+ {
+  "w": "لا",
+  "start": 11.84,
+  "end": 12.06
+ },
+ {
+  "w": "تراها",
+  "start": 12.06,
+  "end": 12.42
+ },
+ {
+  "w": "عينك",
+  "start": 12.42,
+  "end": 12.76
+ },
+ {
+  "w": "أصلاً.",
+  "start": 12.76,
+  "end": 13.36
+ },
+ {
+  "w": "فكيف",
+  "start": 13.38,
+  "end": 13.68
+ },
+ {
+  "w": "تتحقق",
+  "start": 13.68,
+  "end": 14.22
+ },
+ {
+  "w": "بعينك؟",
+  "start": 14.22,
+  "end": 14.96
+ },
+ {
+  "w": "مؤشر",
+  "start": 14.96,
+  "end": 15.34
+ },
+ {
+  "w": "جرعةً",
+  "start": 15.34,
+  "end": 15.88
+ },
+ {
+  "w": "يتغير",
+  "start": 15.88,
+  "end": 16.34
+ },
+ {
+  "w": "لونه،",
+  "start": 16.34,
+  "end": 16.94
+ },
+ {
+  "w": "وزمنٌ",
+  "start": 16.94,
+  "end": 17.4
+ },
+ {
+  "w": "كافٍ،",
+  "start": 17.4,
+  "end": 17.98
+ },
+ {
+  "w": "ومسافةٌ",
+  "start": 17.98,
+  "end": 18.56
+ },
+ {
+  "w": "قريبة،",
+  "start": 18.56,
+  "end": 19.22
+ },
+ {
+  "w": "وسطحٌ",
+  "start": 19.22,
+  "end": 19.7
+ },
+ {
+  "w": "بلا",
+  "start": 19.7,
+  "end": 20.0
+ },
+ {
+  "w": "ظل.",
+  "start": 20.0,
+  "end": 20.28
+ },
+ {
+  "w": "بلا",
+  "start": 20.52,
+  "end": 20.8
+ },
+ {
+  "w": "مؤشر،",
+  "start": 20.8,
+  "end": 21.46
+ },
+ {
+  "w": "أنت",
+  "start": 21.46,
+  "end": 21.66
+ },
+ {
+  "w": "ترى",
+  "start": 21.66,
+  "end": 21.9
+ },
+ {
+  "w": "لوناً",
+  "start": 21.9,
+  "end": 22.3
+ },
+ {
+  "w": "لا",
+  "start": 22.3,
+  "end": 22.66
+ },
+ {
+  "w": "تعقماً.",
+  "start": 22.66,
+  "end": 23.34
+ },
+ {
+  "w": "جرّبتها",
+  "start": 23.5,
+  "end": 23.96
+ },
+ {
+  "w": "لك،",
+  "start": 23.96,
+  "end": 24.36
+ },
+ {
+  "w": "وقلت",
+  "start": 24.36,
+  "end": 24.72
+ },
+ {
+  "w": "لك",
+  "start": 24.72,
+  "end": 24.94
+ },
+ {
+  "w": "ما",
+  "start": 24.94,
+  "end": 25.06
+ },
+ {
+  "w": "رأيت.",
+  "start": 25.06,
+  "end": 25.44
+ },
+ {
+  "w": "سالم.",
+  "start": 25.72,
+  "end": 25.98
+ }
+];const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));const lerp=(a,b,p)=>a+(b-a)*p;const ease=p=>1-Math.pow(1-clamp(p),3);const seg=(t,a,b)=>ease((t-a)/(b-a));
+function rr(c,x,y,w,h,r){c.beginPath();c.roundRect(x,y,w,h,r)}
+function txt(c,s,x,y,size,color='#fff',align='center',weight=800){c.save();c.direction='rtl';c.textAlign=align;c.font=weight+' '+size+'px Alexandria';c.fillStyle=color;c.shadowColor='rgba(0,0,0,.35)';c.shadowBlur=18;c.fillText(s,x,y);c.restore()}
+function caption(c,t,y=1680){let cur=W.filter(w=>t>=w.start+.4&&t<w.end+.4)[0];if(!cur)return;let line=W.filter(w=>Math.abs(w.start-cur.start)<2.2).map(w=>w.w).join(' ');rr(c,90,y-72,900,112,36);c.fillStyle='rgba(5,8,18,.72)';c.fill();txt(c,line,540,y,44,'#fff')}
+
+const cv=document.getElementById('c'),c=cv.getContext('2d');
+function phone(x,y,s,rot,glow){c.save();c.translate(x,y);c.rotate(rot);c.scale(s,s);c.shadowColor=glow;c.shadowBlur=70;rr(c,-190,-390,380,780,58);let g=c.createLinearGradient(-190,-390,190,390);g.addColorStop(0,'#2b174d');g.addColorStop(.55,'#7c3aed');g.addColorStop(1,'#120722');c.fillStyle=g;c.fill();c.shadowBlur=0;c.strokeStyle='rgba(255,255,255,.75)';c.lineWidth=5;c.stroke();rr(c,-155,-330,310,610,38);c.fillStyle='rgba(255,255,255,.10)';c.fill();c.beginPath();c.arc(0,335,28,0,7);c.stroke();txt(c,'UV?',0,-40,92,'#fff');txt(c,'400–700 nm',0,55,42,'#e9d5ff');c.restore()}
+function orb(x,y,r,col){let g=c.createRadialGradient(x-r*.3,y-r*.3,2,x,y,r);g.addColorStop(0,'#fff');g.addColorStop(.35,col);g.addColorStop(1,'rgba(0,0,0,0)');c.fillStyle=g;c.beginPath();c.arc(x,y,r,0,7);c.fill()}
+window.renderFrame=t=>{let cam=lerp(0,5200,seg(t,0,28));let zoom=1+.12*Math.sin(t*.45);c.save();c.translate(540,960);c.scale(zoom,zoom);c.translate(-540+cam*.18,-960);
+let bg=c.createLinearGradient(0,0,1080,1920);bg.addColorStop(0,'#070312');bg.addColorStop(.5,'#160a33');bg.addColorStop(1,'#03151c');c.fillStyle=bg;c.fillRect(-cam*.18-200,-200,1600,2320);
+for(let i=0;i<90;i++){let x=(i*173-cam*.55)%1300-100,y=(i*271)%1900;orb(x,y,2+(i%4),'rgba(167,139,250,.8)')}
+let scenes=[[0,'هاتفك يخدعك!','الشاشة البنفسجية لا تعقّم'],[7.5,'ضوء مرئي','400–700 نانومتر'],[12,'UV-C الحقيقي','200–280 نانومتر • لا يُرى'],[17,'تحقق بعينك','مؤشر • زمن • مسافة • بلا ظل'],[23,'لونٌ لا تعقيم','جرّبتها لك'],[26,'سالم','']];
+scenes.forEach((s,i)=>{let p=seg(t,s[0],s[0]+1.2)*(1-seg(t,s[0]+4.2,s[0]+5));if(p<=0)return;c.save();c.globalAlpha=p;c.translate(0,(1-p)*90);txt(c,s[1],540,300,86,'#fff');txt(c,s[2],540,390,44,'#c4b5fd');c.restore()});
+let px=540+Math.sin(t*.7)*90,py=1020+Math.cos(t*.55)*55;for(let k=5;k>0;k--)phone(px-k*22,py+k*8,.92-k*.015,-.08+k*.012,'rgba(124,58,237,.25)');phone(px,py,.95,Math.sin(t*.7)*.06,'rgba(168,85,247,.95)');
+// spectrum traveling band
+let sp=seg(t,6,13);rr(c,130,1450,820,54,27);let sg=c.createLinearGradient(130,0,950,0);sg.addColorStop(0,'#7c3aed');sg.addColorStop(.45,'#22d3ee');sg.addColorStop(.7,'#facc15');sg.addColorStop(1,'#ef4444');c.fillStyle=sg;c.fill();orb(lerp(180,900,sp),1477,55,'#a78bfa');txt(c,'200',170,1415,34,'#ddd6fe');txt(c,'700 nm',900,1415,34,'#ddd6fe');
+// dose indicator morph
+let d=seg(t,17,22);rr(c,390,1210,300,120,60);c.fillStyle=d>.55?'#22c55e':'#8b5cf6';c.shadowColor=c.fillStyle;c.shadowBlur=45;c.fill();txt(c,d>.55?'جرعة كافية':'مؤشر الجرعة',540,1288,42,'#fff');
+// traveling hero orb morphs across scenes
+let ox=lerp(180,900,(t%7)/7),oy=760+Math.sin(t*2)*80;orb(ox,oy,70,'#f0abfc');orb(ox,oy,28,'#fff');
+caption(c,t);c.restore()};
+renderFrame(0);
+</script>
