@@ -12,6 +12,6 @@ for f,_,_ in CUES: cmd+=["-i",f"{SFX}/{f}"]
 parts=["[0:a]adelay=400|400,apad=whole_dur=28[vo]"]; labels=["[vo]"]
 for i,(_,at,g) in enumerate(CUES,1):
     ms=int(at*1000); parts.append(f"[{i}:a]volume={g}dB,adelay={ms}|{ms}[s{i}]"); labels.append(f"[s{i}]")
-parts.append("".join(labels)+f"amix=inputs={len(labels)}:normalize=0,loudnorm=I=-13.9:TP=-1.2:LRA=11[a]")
+parts.append("".join(labels)+f"amix=inputs={len(labels)}:normalize=0,loudnorm=I=-14.3:TP=-1.2:LRA=11[a]")
 cmd+=["-filter_complex",";".join(parts),"-map","[a]","-t","28","-ar","48000","-ac","2",sys.argv[1]]
 subprocess.run(cmd,check=True); print("MIX_OK cues=",len(CUES))
