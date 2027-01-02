@@ -47,9 +47,9 @@ export const Collage: React.FC = () => {
         const s = spring({frame: f - c.d, fps, config: {damping: 11, stiffness: 120, mass: 0.8}});
         const wig = Math.sin((f - c.d) / 9) * 1.2;
         return (
-          <div key={i} style={{position: 'absolute', left: c.x, top: c.y, width: 430, height: 300, background: '#f7f2e4', clipPath: 'polygon(2% 6%,97% 0,100% 92%,94% 100%,4% 97%,0 88%)', boxShadow: '0 34px 60px rgba(0,0,0,.35)', transform: `translateY(${(1 - s) * 700}px) rotate(${c.r + wig}deg) scale(${0.7 + s * 0.3})`, padding: 36}}>
+          <div key={i} style={{position: 'absolute', left: c.x, top: c.y, width: 500, height: 360, background: '#f7f2e4', clipPath: 'polygon(2% 6%,97% 0,100% 92%,94% 100%,4% 97%,0 88%)', boxShadow: '0 34px 60px rgba(0,0,0,.35)', transform: `translateY(${(1 - s) * 700}px) rotate(${c.r + wig}deg) scale(${0.7 + s * 0.3})`, padding: 36}}>
             <div style={{width: 120, height: 34, background: 'rgba(244,208,63,.75)', transform: 'rotate(-4deg)', margin: '0 auto'}} />
-            <div dir="rtl" style={{fontFamily: 'Amiri', fontSize: 92, color: c.c, textAlign: 'center', marginTop: 34}}>{c.t}</div>
+            <div dir="rtl" style={{fontFamily: 'Amiri', fontSize: 110, color: c.c, textAlign: 'center', marginTop: 34}}>{c.t}</div>
             <div style={{height: 8, background: '#161616', opacity: 0.18, margin: '18px 30px'}} /><div style={{height: 8, background: '#161616', opacity: 0.12, margin: '10px 60px'}} />
           </div>
         );
@@ -72,7 +72,7 @@ function yemenPath(w: number, h: number): string {
   return coords.map((ring) => ring.map(([x, y], i) => `${i ? 'L' : 'M'}${px(x).toFixed(1)},${py(y).toFixed(1)}`).join('') + 'Z').join('');
 }
 const CITIES = [
-  {n: 'صنعاء', x: 0.30, y: 0.42, d: 60}, {n: 'مأرب', x: 0.45, y: 0.40, d: 130}, {n: 'عدن', x: 0.34, y: 0.86, d: 200}, {n: 'حضرموت', x: 0.68, y: 0.55, d: 260},
+  {n: 'صنعاء', x: 0.27, y: 0.46, d: 60}, {n: 'مأرب', x: 0.47, y: 0.36, d: 130}, {n: 'عدن', x: 0.34, y: 0.86, d: 200}, {n: 'حضرموت', x: 0.68, y: 0.55, d: 260},
 ];
 
 /* B — Documentary */
@@ -105,11 +105,11 @@ export const Documentary: React.FC = () => {
           })}
         </svg>
       </div>
-      <div dir="rtl" style={{position: 'absolute', top: 64, right: 80, fontFamily: 'Amiri', fontSize: 96, color: '#fdf6e3', textShadow: '0 6px 30px #000', transform: `translateX(${interpolate(f, [0, 45], [500, 0], {easing: Easing.out(Easing.cubic), ...clamp})}px)`}}>اليمن… خريطةٌ تتكلّم</div>
+      <div dir="rtl" style={{position: 'absolute', top: 54, right: 70, fontFamily: 'Amiri', fontSize: 72, color: '#fdf6e3', textShadow: '0 6px 30px #000', transform: `translateX(${interpolate(f, [0, 45], [500, 0], {easing: Easing.out(Easing.cubic), ...clamp})}px)`}}>اليمن… خريطةٌ تتكلّم</div>
       <div style={{position: 'absolute', left: 80, bottom: 170, display: 'flex', gap: 18, alignItems: 'flex-end'}}>
         {[0.45, 0.7, 1].map((v, i) => <div key={i} style={{width: 64, height: 220 * v * interpolate(f, [220 + i * 18, 290 + i * 18], [0, 1], clamp), background: i === 2 ? '#f4c542' : '#d9933b', borderRadius: '10px 10px 0 0'}} />)}
       </div>
-      <div dir="rtl" style={{position: 'absolute', left: 80, bottom: 120, color: '#fdf6e3', fontSize: 40}}>بيانات موثّقة • Natural Earth</div>
+      <div dir="rtl" style={{position: 'absolute', left: 80, bottom: 190, color: '#fdf6e3', fontSize: 34}}>بيانات موثّقة • Natural Earth</div>
       <Grain /><Caption words={WORDS} />
     </AbsoluteFill>
   );
