@@ -12,7 +12,19 @@
     "types": [
       "react",
       "react-dom"
-    ]
+    ],
+    "baseUrl": ".",
+    "paths": {
+      "react": [
+        "./node_modules/@types/react"
+      ],
+      "react/jsx-runtime": [
+        "./node_modules/@types/react/jsx-runtime"
+      ],
+      "remotion": [
+        "./node_modules/remotion"
+      ]
+    }
   },
   "include": [
     "src",
