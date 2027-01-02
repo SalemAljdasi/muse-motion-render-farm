@@ -57,8 +57,8 @@ const YEMEN_PTS=(()=>{const nums=(mapPaths as any).Yemen.match(/-?\d+\.?\d*/g).m
  return pts;})();
 // 26 mines along the south Red Sea axis Bab el-Mandeb -> north
 const MINES=(()=>{const r=rng(26);return Array.from({length:26},(_,i)=>{
- const lat=12.9+i*0.16,axisLon=43.3-(lat-12.6)*0.42;
- return {lon:axisLon+(r()-0.5)*1.3,lat:lat+(r()-0.5)*0.24};});})();
+ const lat=12.85+i*0.155,axisLon=43.3-(lat-12.6)*0.42;
+ return {lon:axisLon+(i%2?0.52:-0.52)+(r()-0.5)*0.3,lat:lat+(r()-0.5)*0.12};});})();
 const PORTS:{lon:number;lat:number;label?:string;side:1|-1;dy?:number}[]=[
  {lon:34.9,lat:29.3,side:1},{lon:35.5,lat:27.9,label:"ضباء",side:1},
  {lon:38.0,lat:24.0,label:"ينبع",side:-1,dy:-36},{lon:39.0,lat:22.8,label:"رابغ",side:1,dy:-22},
@@ -143,7 +143,7 @@ const Counter:React.FC<{t:number;start:number;until:number;to:number;unit:string
 const Donut:React.FC<{t:number;start:number;until:number}> =({t,start,until})=>{
  if(t<start||t>until)return null;const p=smooth(ease(t,start,start+1.4));const s=springAt("pop",t,start);
  const R=104,C=2*Math.PI*R;
- return <div style={{position:"absolute",left:760,top:1245,zIndex:44,transform:`translate(-50%,-50%) scale(${.8+.2*s})`,
+ return <div style={{position:"absolute",left:775,top:1245,zIndex:44,transform:`translate(-50%,-50%) scale(${.8+.2*s})`,
   display:"flex",flexDirection:"column",alignItems:"center",gap:8}}>
   <svg width={270} height={270} viewBox="0 0 270 270" style={{filter:"drop-shadow(0 20px 40px rgba(0,0,0,.8))"}}>
    <circle cx={135} cy={135} r={R} fill="rgba(30,41,59,.92)" stroke={SLATE} strokeWidth={34}/>
@@ -151,7 +151,7 @@ const Donut:React.FC<{t:number;start:number;until:number}> =({t,start,until})=>{
     strokeDasharray={`${C*0.2*p} ${C}`} transform="rotate(-90 135 135)"/>
    <text x={135} y={158} textAnchor="middle" fontFamily="KEY" fontSize={72} fill={GOLD}>20%</text>
   </svg>
-  <div dir="rtl" style={{fontFamily:"KEY",fontSize:52,color:WHITE,whiteSpace:"nowrap",textShadow:"0 6px 22px rgba(0,0,0,.8)"}}>خُمس نفط العالم وغازه</div>
+  <div dir="rtl" style={{fontFamily:"KEY",fontSize:44,color:WHITE,whiteSpace:"nowrap",textShadow:"0 6px 22px rgba(0,0,0,.8)"}}>خُمس نفط العالم وغازه</div>
  </div>;};
 
 const PageSweep:React.FC<{t:number;at:number}> =({t,at})=>{const p=ease(t,at-0.3,at+0.3);if(p<=0||p>=1)return null;
@@ -167,7 +167,7 @@ export const Investigative:React.FC=()=>{
  const paths=mapPaths as Record<string,string>;
  const desat=1-0.85*smooth(ease(t,37.4,39.2)); // finale desaturate, question stays white
  const land=(n:string)=>n==="Yemen"?"#6d5516":n==="Iran"?"#3a3f52":n==="Saudi Arabia"?"#3d4c66":"#2b3a52";
- const iranGlow=t>=23.36?0.35+0.3*Math.sin((t-23.36)*3.2):0;
+ const iranGlow=t>=23.36?0.55+0.25*Math.sin((t-23.36)*3.2):0;
  // tanker Bab el-Mandeb -> Jazan, moves then stops at the word جازان (20.2)
  const tankerP=(()=>{const p=ease(t,18.08,20.2);return 1-Math.pow(1-p,2);})();
  const tankerPos=quad([PX(43.3),PY(12.6)],[PX(41.2),PY(15.2)],[PX(42.5),PY(16.9)],tankerP);
@@ -201,7 +201,7 @@ export const Investigative:React.FC=()=>{
       const pulse=((t-born)%1.2)/1.2,s=springAt("pop",t,born);
       return <g key={i}>
        <circle cx={PX(m.lon)} cy={PY(m.lat)} r={12+32*pulse} fill="none" stroke={RED} strokeWidth={3} opacity={.65*(1-pulse)}/>
-       <circle cx={PX(m.lon)} cy={PY(m.lat)} r={11.5*Math.max(.01,s)} fill={RED} stroke={WHITE} strokeWidth={2.5}/>
+       <circle cx={PX(m.lon)} cy={PY(m.lat)} r={8.5*Math.max(.01,s)} fill={RED} stroke={WHITE} strokeWidth={2.5}/>
       </g>;})}
      {/* S2: runway X slam at ضُرب (10.32) + ban arc */}
      {t>=10.32&&t<15.6&&(()=>{const s=springAt("stamp",t,10.32),x=PX(44.2),y=PY(15.35);
@@ -228,7 +228,7 @@ export const Investigative:React.FC=()=>{
      </g>}
      {t>=18.08&&t<21.9&&<Arrow t={t} start={18.08} dur={1.8} a={[43.3,12.6]} b={[39.2,21.5]} sag={-165} color={GOLD}/>}
      {/* tanker moves, then stops at Jazan; burst at مقذوف (20.66) */}
-     {t>=18.08&&t<21.9&&<g transform={`translate(${tankerPos.x},${tankerPos.y}) rotate(${tankerPos.ang})`}>
+     {t>=18.08&&t<21.9&&<g transform={`translate(${tankerPos.x},${tankerPos.y}) rotate(${tankerPos.ang}) scale(1.3)`}>
       <path d="M-62,12 L46,12 L68,-5 L-46,-5 Z" fill={SLATE} stroke={WHITE} strokeWidth={3.5}/>
       <rect x={-46} y={-24} width={24} height={20} fill={GOLD} stroke={BG} strokeWidth={3}/>
       <rect x={-8} y={-16} width={34} height={12} fill={RED} stroke={BG} strokeWidth={3}/>
@@ -286,8 +286,8 @@ export const Investigative:React.FC=()=>{
     <Stamp t={t} start={13.76} until={15.6} text="حظر بحري" x={760} y={1452} size={72}/>
     <Counter t={t} start={16.46} until={21.9} to={7} unit="موانئ" x={760} y={1245} size={120}/>
     <Stamp t={t} start={20.66} until={21.9} text="مقذوف مجهول ؟" x={760} y={1452} size={60}/>
-    <Stamp t={t} start={23.36} until={26.34} text="ضربات على إيران" x={760} y={1330} size={62}/>
-    <Stamp t={t} start={26.34} until={29.34} text="تهديد لناقلات هرمز" x={760} y={1330} size={60}/>
+    <Stamp t={t} start={23.36} until={26.34} text="ضربات على إيران" x={760} y={1330} size={56}/>
+    <Stamp t={t} start={26.34} until={29.34} text="تهديد لناقلات هرمز" x={772} y={1330} size={50}/>
     <Donut t={t} start={29.34} until={31.2}/>
     <Counter t={t} start={32.62} until={37.4} to={22} unit="مليون يمني" x={540} y={1330} size={160} width={520}/>
    </div>
