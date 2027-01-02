@@ -287,7 +287,7 @@ function caption(c,t,y=1680){let cur=W.filter(w=>t>=w.start+.4&&t<w.end+.4)[0];i
 
 const cv=document.getElementById('c'),c=cv.getContext('2d');
 function card(x,y,w,h,title,sub,p,col){c.save();c.translate(x,y+(1-p)*120);c.globalAlpha=p;c.rotate((1-p)*.04);rr(c,-w/2,-h/2,w,h,42);c.fillStyle='#fff';c.shadowColor='rgba(15,23,42,.18)';c.shadowBlur=35;c.fill();rr(c,-w/2,-h/2,18,h,9);c.fillStyle=col;c.fill();txt(c,title,0,-15,58,'#111827');txt(c,sub,0,58,36,'#64748b');c.restore()}
-window.renderFrame=t=>{c.fillStyle='#f4f1ea';c.fillRect(0,0,1080,1920);c.fillStyle='#111827';c.beginPath();c.arc(920,180,260,0,7);c.fill();txt(c,'Motion Starter',540,180,54,'#111827');txt(c,'هاتفك يخدعك؟',540,330,92,'#111827');
+window.renderFrame=t=>{c.clearRect(0,0,1080,1920);c.fillStyle='#f4f1ea';c.fillRect(0,0,1080,1920);c.fillStyle='#111827';c.beginPath();c.arc(920,180,260,0,7);c.fill();txt(c,'Motion Starter',540,180,54,'#111827');txt(c,'هاتفك يخدعك؟',540,330,92,'#111827');
 let cards=[['الشاشة البنفسجية','ضوء مرئي 400–700 nm','#7c3aed'],['التعقيم الحقيقي','UV-C من 200–280 nm','#0891b2'],['التحقق','مؤشر جرعة وزمن ومسافة','#16a34a']];
 cards.forEach((a,i)=>card(540,620+i*300,820,220,a[0],a[1],seg(t,3+i*6,4+i*6),a[2]));
 let n=t<3?3-Math.floor(t):0;if(n)txt(c,n,540,1030,220,'#7c3aed');
