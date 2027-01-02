@@ -27,7 +27,7 @@ export const RemotionRoot: React.FC = () => {
         width={VOX_CANVAS.width}
         height={VOX_CANVAS.height}
       />
-      <Composition id="SalemDocTest" component={SalemDocTest} durationInFrames={SALEM_DOC_FRAMES} fps={30} width={1080} height={1920} />
+      <Composition id="SalemDocTest" component={SalemDocTest} durationInFrames={SALEM_DOC_FRAMES} fps={30} width={1920} height={1080} />
       <Composition
         id="VoxDemo"
         component={VoxDemo}

@@ -82,7 +82,7 @@ jobs:
           s=open('out/loudnorm.json').read(); m=re.search(r'\{[^{}]*"input_i"[^{}]*\}',s,re.S); d=json.loads(m.group(0)); print('INPUT_LUFS',d['input_i'])
           open('out/filter.txt','w').write(f"loudnorm=I=-15:TP=-1.2:LRA=11:measured_I={d['input_i']}:measured_TP={d['input_tp']}:measured_LRA={d['input_lra']}:measured_thresh={d['input_thresh']}:offset={d['target_offset']}:linear=true")
           PY
-          ffmpeg -y -v error -i out/merged.mp4 -af "$(cat out/filter.txt)" -c:v copy -c:a aac -b:a 320k -ar 48000 -movflags +faststart out/voxdoc-salem.mp4
+          ffmpeg -y -v error -i out/merged.mp4 -af "$(cat out/filter.txt)" -c:v copy -video_track_timescale 30 -c:a aac -b:a 320k -ar 48000 -movflags +faststart out/voxdoc-salem.mp4
           ffmpeg -hide_banner -i out/voxdoc-salem.mp4 -af ebur128=peak=true:framelog=quiet -f null - 2>&1 | tail -20 | tee out/audio-report.txt
           ffmpeg -hide_banner -i out/voxdoc-salem.mp4 -vf blackdetect=d=0.05:pix_th=0.02 -an -f null - 2>&1 | grep -i black || echo ZERO_BLACK_FRAMES
           ffprobe -v error -show_entries stream=width,height,r_frame_rate,codec_name,nb_frames -show_entries format=duration,size -of default=nw=1 out/voxdoc-salem.mp4 | tee out/probe.txt
