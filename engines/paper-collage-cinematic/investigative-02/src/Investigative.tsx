@@ -149,9 +149,9 @@ export const Investigative:React.FC=()=>{
    <Headline t={t} start={15.6} until={21.9}>سبعة موانئ… وناقلة مصابة</Headline>
    {/* scene 4: Hormuz */}
    <Photo t={t} start={21.9} until={31.2} src="img/strait.jpg" x={305} y={1150} w={470} rotate={4}/>
-   <Pin t={t} start={25.88} until={31.2} lon={51.4} lat={35.7} label="إيران" side={-1}/>
+   <Pin t={t} start={25.88} until={31.2} lon={53.5} lat={32.2} label="إيران" side={-1}/>
    <Pin t={t} start={27.84} until={31.2} lon={56.3} lat={26.6} label="هرمز" color={GOLD} side={1}/>
-   <StringLine t={t} start={26.34} a={[51.4,35.7]} b={[56.3,26.6]} sag={70}/>
+   <StringLine t={t} start={26.34} a={[53.5,32.2]} b={[56.3,26.6]} sag={70}/>
    <Stamp t={t} start={29.34} until={31.2} text="خُمس نفط العالم" x={775} y={1010} color={GOLD} size={78}/>
    <Headline t={t} start={21.9} until={31.2}>واتسعت الخريطة إلى هرمز</Headline>
    {/* scene 5: finale */}
