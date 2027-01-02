@@ -1,0 +1,115 @@
+name: render-collage-cinematic-b
+# @collage-cinematic B: Dayword Paper components + Darkshanu RK4 springs + collage-world identity, Charon, all Ihsan CC0 SFX, 20 shards, -15 LUFS.
+on:
+  workflow_dispatch:
+jobs:
+  shard:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: "22"}
+      - name: Install ffmpeg
+        run: command -v ffmpeg >/dev/null || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg)
+      - name: Secret scan typecheck darkshanu tests QA stills
+        if: matrix.shard == 0
+        working-directory: engines/paper-collage-cinematic/benchmark-b
+        run: |
+          python3 - <<'PY'
+          import os,re,sys
+          pats=[r'gh[pousr]_[A-Za-z0-9_]{20,}',r'sk-[A-Za-z0-9]{20,}',r'AKIA[0-9A-Z]{16}',r'-----BEGIN [A-Z ]*PRIVATE KEY-----']
+          hits=0
+          for dp,_,fs in os.walk('..'):
+           if 'node_modules' in dp: continue
+           for f in fs:
+            try:s=open(os.path.join(dp,f),encoding='utf-8').read()
+            except:continue
+            hits+=any(re.search(x,s) for x in pats)
+          print(f'SECRET_SCAN_HITS={hits}');sys.exit(1 if hits else 0)
+          PY
+          echo REAL_DAYWORD=vendor/dayword-paper-collage-skill/template/src/components/Paper.tsx
+          grep -n "PaperBg" src/SalemB.tsx | head -3
+          python3 ../tools/spring_frames.py
+          cd ../vendor/darkshanu-motion-graphics-skills && PYTHONPATH=src python3 -m unittest discover -s tests 2>&1 | tail -3
+          cd ../../benchmark-b
+          npm ci --no-audit --no-fund
+          npm run typecheck
+          mkdir -p out/qa
+          for f in 45 120 210 330 480 600 720 840 960; do npx remotion still src/index.ts SalemB out/qa/$f.png --frame=$f; done
+          ls -lh out/qa
+      - uses: actions/upload-artifact@v4
+        if: matrix.shard == 0
+        with:
+          name: collage-cinematic-qa
+          path: engines/paper-collage-cinematic/benchmark-b/out/qa/*.png
+          retention-days: 14
+      - name: Render shard
+        env: {SHARD: "${{ matrix.shard }}"}
+        working-directory: engines/paper-collage-cinematic/benchmark-b
+        run: |
+          npm ci --no-audit --no-fund
+          mkdir -p out
+          START=$((SHARD*52)); END=$((START+51)); if [ $END -gt 1038 ]; then END=1038; fi
+          T0=$(date +%s)
+          echo "shard=$SHARD frames=$START-$END"
+          npx remotion render src/index.ts SalemB out/shard.mp4 --frames=$START-$END --concurrency=4 --crf=18 --overwrite
+          echo "shard=$SHARD render_seconds=$(( $(date +%s)-T0 ))" | tee out/shard-seconds.txt
+          ffprobe -v error -show_entries stream=width,height,r_frame_rate,codec_name,nb_frames -show_entries format=duration,size -of default=nw=1 out/shard.mp4
+      - uses: actions/upload-artifact@v4
+        with:
+          name: collage-cinematic-shard-${{ matrix.shard }}
+          path: |
+            engines/paper-collage-cinematic/benchmark-b/out/shard.mp4
+            engines/paper-collage-cinematic/benchmark-b/out/shard-seconds.txt
+          retention-days: 7
+  merge:
+    needs: shard
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install ffmpeg python deps
+        run: |
+          command -v ffmpeg >/dev/null || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg)
+          pip install -q numpy scipy
+      - uses: actions/download-artifact@v4
+        with: {pattern: collage-cinematic-shard-*, path: shards}
+      - name: Merge mix loudnorm -15 QA
+        working-directory: engines/paper-collage-cinematic/benchmark-b
+        run: |
+          mkdir -p out/stills
+          for i in $(seq 0 19); do echo "file '$GITHUB_WORKSPACE/shards/collage-cinematic-shard-$i/shard.mp4'"; done > out/list.txt
+          cat $GITHUB_WORKSPACE/shards/collage-cinematic-shard-*/shard-seconds.txt | tee out/shard-seconds-all.txt
+          ffmpeg -y -v error -f concat -safe 0 -i out/list.txt -c:v copy out/silent.mp4
+          python3 mix.py | tee out/sfx-report.txt
+          ffmpeg -y -v error -i out/mix-raw.wav -af loudnorm=I=-15:TP=-1.2:LRA=11:print_format=json -f null - 2> out/loudnorm1.txt; tail -15 out/loudnorm1.txt
+          MI=$(grep -o '"input_i" : "[^"]*"' out/loudnorm1.txt | cut -d'"' -f4)
+          MTP=$(grep -o '"input_tp" : "[^"]*"' out/loudnorm1.txt | cut -d'"' -f4)
+          MLRA=$(grep -o '"input_lra" : "[^"]*"' out/loudnorm1.txt | cut -d'"' -f4)
+          MTH=$(grep -o '"input_thresh" : "[^"]*"' out/loudnorm1.txt | cut -d'"' -f4)
+          MOFF=$(grep -o '"target_offset" : "[^"]*"' out/loudnorm1.txt | cut -d'"' -f4)
+          ffmpeg -y -v error -i out/silent.mp4 -i out/mix-raw.wav -map 0:v -map 1:a -c:v libx264 -crf 20 -preset medium -af "loudnorm=I=-15:TP=-1.2:LRA=11:measured_I=$MI:measured_TP=$MTP:measured_LRA=$MLRA:measured_thresh=$MTH:offset=$MOFF:linear=true,apad" -c:a aac -b:a 320k -ar 48000 -t 34.63 -movflags +faststart out/collage-cinematic-b.mp4
+          ffmpeg -hide_banner -i out/collage-cinematic-b.mp4 -af ebur128=peak=true:framelog=quiet -f null - 2>&1 | tail -20 | tee out/audio-report.txt
+          ffmpeg -hide_banner -i out/collage-cinematic-b.mp4 -vf blackdetect=d=0.05:pix_th=0.02 -an -f null - 2>&1 | grep -i black || echo ZERO_BLACK_FRAMES
+          ffprobe -v error -show_entries stream=width,height,r_frame_rate,codec_name,nb_frames -show_entries format=duration,size -of default=nw=1 out/collage-cinematic-b.mp4 | tee out/probe.txt
+          for t in 1.5 4.0 7.0 11.0 16.0 20.0 24.0 28.0 32.0; do ffmpeg -y -v error -ss $t -i out/collage-cinematic-b.mp4 -frames:v 1 out/stills/$t.jpg; done
+          ffmpeg -y -v error -i out/collage-cinematic-b.mp4 -vf "fps=1/4,scale=270:480,tile=3x3" -frames:v 1 out/contact.jpg
+          ls -lh out out/stills
+      - uses: actions/upload-artifact@v4
+        with:
+          name: collage-cinematic-product
+          path: |
+            engines/paper-collage-cinematic/benchmark-b/out/collage-cinematic-b.mp4
+            engines/paper-collage-cinematic/benchmark-b/out/contact.jpg
+            engines/paper-collage-cinematic/benchmark-b/out/stills/*.jpg
+            engines/paper-collage-cinematic/benchmark-b/out/probe.txt
+            engines/paper-collage-cinematic/benchmark-b/out/audio-report.txt
+            engines/paper-collage-cinematic/benchmark-b/out/sfx-report.txt
+            engines/paper-collage-cinematic/benchmark-b/out/cues.json
+            engines/paper-collage-cinematic/benchmark-b/out/shard-seconds-all.txt
+          retention-days: 14
