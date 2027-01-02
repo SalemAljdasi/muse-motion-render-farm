@@ -1,0 +1,2 @@
+Modern SFX downloaded 2027-01-02 from SoundKit (soundza.com/soundkit), CC0 1.0, licence https://raw.githubusercontent.com/soundza/soundkit/main/LICENSE-AUDIO
+page.wav=paper-3, whoosh.wav=sliding-trailer-whoosh, glitch.wav=glitch-transition-fx, shutter.wav=olympus-camera-shutter-click, pop.wav=low-bubble-pop, impact.wav=deep-sub-drop, riser.wav=reverse-impact-riser. SHA256 verified against GOLDEN_SFX manifest.
