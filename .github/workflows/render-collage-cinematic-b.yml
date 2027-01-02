@@ -87,12 +87,16 @@ jobs:
           cat $GITHUB_WORKSPACE/shards/collage-cinematic-shard-*/shard-seconds.txt | tee out/shard-seconds-all.txt
           ffmpeg -y -v error -f concat -safe 0 -i out/list.txt -c:v copy out/silent.mp4
           python3 mix.py | tee out/sfx-report.txt
-          ffmpeg -y -v error -i out/mix-raw.wav -af loudnorm=I=-15:TP=-1.2:LRA=11:print_format=json -f null - 2> out/loudnorm1.txt; tail -15 out/loudnorm1.txt
-          MI=$(grep -o '"input_i" : "[^"]*"' out/loudnorm1.txt | cut -d'"' -f4)
-          MTP=$(grep -o '"input_tp" : "[^"]*"' out/loudnorm1.txt | cut -d'"' -f4)
-          MLRA=$(grep -o '"input_lra" : "[^"]*"' out/loudnorm1.txt | cut -d'"' -f4)
-          MTH=$(grep -o '"input_thresh" : "[^"]*"' out/loudnorm1.txt | cut -d'"' -f4)
-          MOFF=$(grep -o '"target_offset" : "[^"]*"' out/loudnorm1.txt | cut -d'"' -f4)
+          ffmpeg -y -i out/mix-raw.wav -af loudnorm=I=-15:TP=-1.2:LRA=11:print_format=json -f null - 2> out/loudnorm1.txt; tail -15 out/loudnorm1.txt
+          eval $(python3 - <<'PYEOF'
+          import re
+          s=open('out/loudnorm1.txt').read()
+          def g(k):
+              m=re.search(r'"'+k+r'"\s*:\s*"([^"]*)"',s); return m.group(1) if m else ''
+          print(f"MI={g('input_i')} MTP={g('input_tp')} MLRA={g('input_lra')} MTH={g('input_thresh')} MOFF={g('target_offset')}")
+          PYEOF
+          )
+          echo "measured I=$MI TP=$MTP LRA=$MLRA TH=$MTH OFF=$MOFF"
           ffmpeg -y -v error -i out/silent.mp4 -i out/mix-raw.wav -map 0:v -map 1:a -c:v libx264 -crf 20 -preset medium -af "loudnorm=I=-15:TP=-1.2:LRA=11:measured_I=$MI:measured_TP=$MTP:measured_LRA=$MLRA:measured_thresh=$MTH:offset=$MOFF:linear=true,apad" -c:a aac -b:a 320k -ar 48000 -t 34.63 -movflags +faststart out/collage-cinematic-b.mp4
           ffmpeg -hide_banner -i out/collage-cinematic-b.mp4 -af ebur128=peak=true:framelog=quiet -f null - 2>&1 | tail -20 | tee out/audio-report.txt
           ffmpeg -hide_banner -i out/collage-cinematic-b.mp4 -vf blackdetect=d=0.05:pix_th=0.02 -an -f null - 2>&1 | grep -i black || echo ZERO_BLACK_FRAMES
