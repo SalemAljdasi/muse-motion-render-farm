@@ -127,7 +127,7 @@ const Stamp:React.FC<{t:number;start:number;until:number;text:string;x:number;y:
 
 const Headline:React.FC<{t:number;start:number;until:number;kicker:string;align?:"center"|"right"|"left";children:React.ReactNode}> =({t,start,until,kicker,align="center",children})=>{
  if(t<start||t>until)return null;const s=springAt("soft",t,start);const out=1-ease(t,until-0.3,until);
- return <div dir="rtl" style={{position:"absolute",top:150,left:64,right:64,zIndex:46,textAlign:align,opacity:out,transform:`translateY(${(1-s)*36}px)`}}>
+ return <div dir="rtl" style={{position:"absolute",top:92,left:64,right:64,zIndex:46,textAlign:align,opacity:out,transform:`translateY(${(1-s)*36}px)`}}>
   <div style={{fontFamily:"CAP",fontSize:30,letterSpacing:1,color:GOLD,marginBottom:6}}>{kicker}</div>
   <div style={{fontFamily:"KEY",fontSize:66,lineHeight:1.25,color:WHITE,textShadow:"0 6px 26px rgba(0,0,0,.8)"}}>{children}</div>
   <div style={{width:170,height:6,background:GOLD,borderRadius:3,marginTop:12,transform:`scaleX(${s})`,
@@ -172,7 +172,7 @@ export const Investigative:React.FC=()=>{
  const capIn=phrase?springAt("pop",t,phrase.start):1;
  const paths=mapPaths as Record<string,string>;
  const desat=1-0.85*smooth(ease(t,37.4,39.2)); // finale desaturate, question stays white
- const land=(n:string)=>n==="Yemen"?"#7A6220":n==="Iran"?"#39424F":n==="Saudi Arabia"?"#46536B":"#323E52";
+ const land=(n:string)=>n==="Yemen"?"#5E5326":n==="Iran"?"#39424F":n==="Saudi Arabia"?"#46536B":"#323E52";
  const iranGlow=t>=23.36?0.55+0.25*Math.sin((t-23.36)*3.2):0;
  // tanker Bab el-Mandeb -> Jazan, moves then stops at the word جازان (20.2)
  const tankerP=(()=>{const p=ease(t,18.08,20.2);return 1-Math.pow(1-p,2);})();
@@ -201,7 +201,7 @@ export const Investigative:React.FC=()=>{
      </g>
      {Object.entries(paths).map(([n,dd])=><path key={n} d={dd} fill={land(n)} stroke="rgba(245,245,245,.38)" strokeWidth={2.2}/>)}
      <path d={paths.Yemen} fill="none" stroke={GOLD} strokeWidth={4} opacity={.9}/>
-     {t>=23.36&&t<31.2&&<path d={paths.Iran} fill={ORANGE} opacity={Math.max(0,iranGlow)} stroke={ORANGE} strokeWidth={5}/>}
+     {t>=23.36&&t<31.2&&<path d={paths.Iran} fill={RED} opacity={Math.max(0,iranGlow*0.45)} stroke={RED} strokeWidth={5}/>}
      {/* S1: 26 pulsing mines at the word لغماً (1.1) */}
      {t>=1.1&&t<8.5&&MINES.map((m,i)=>{const born=1.1+i*0.045;if(t<born)return null;
       const pulse=((t-born)%1.2)/1.2,s=springAt("pop",t,born);
