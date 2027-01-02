@@ -27,8 +27,8 @@ const PX=(lon:number)=>(lon-30)/35*1080, PY=(lat:number)=>(38-lat)/30*1250;
 const PLANE_W=980,PLANE_H=940,PLANE_CY=748;
 // camera keys [t, centerX, centerY, viewWidth] in path space; zoom 1080->820 = 1.32x at Hormuz
 const CAM:[number,number,number,number][]=[
- [0,540,590,1080],[8.34,540,590,1080],[10.3,470,740,980],[15.46,470,740,980],
- [17.1,430,650,1020],[21.72,430,650,1020],[24,620,520,980],[27.2,700,470,820],
+ [0,430,820,920],[8.34,430,820,920],[10.3,450,780,920],[15.46,450,780,920],
+ [17.1,360,640,860],[21.72,360,640,860],[24,620,520,980],[27.2,700,470,820],
  [31.04,700,470,820],[33.2,540,590,1080],[39.9,540,590,1080]];
 const camAt=(t:number)=>{let i=0;while(i<CAM.length-2&&t>CAM[i+1][0])i++;
  const a=CAM[i],b=CAM[i+1],p=smooth((t-a[0])/(b[0]-a[0]||1));
@@ -57,12 +57,12 @@ const YEMEN_PTS=(()=>{const nums=(mapPaths as any).Yemen.match(/-?\d+\.?\d*/g).m
  return pts;})();
 // 26 mines along the south Red Sea axis Bab el-Mandeb -> north
 const MINES=(()=>{const r=rng(26);return Array.from({length:26},(_,i)=>{
- const lat=12.9+i*0.135,axisLon=43.3-(lat-12.6)*0.42;
- return {lon:axisLon+(r()-0.5)*0.9,lat:lat+(r()-0.5)*0.22};});})();
-const PORTS:{lon:number;lat:number;label?:string;side:1|-1}[]=[
- {lon:35.5,lat:27.9,label:"ضباء",side:1},{lon:38.0,lat:24.0,label:"ينبع",side:-1},
- {lon:39.0,lat:22.8,label:"رابغ",side:1},{lon:38.55,lat:22.3,side:-1},
- {lon:39.2,lat:21.5,label:"جدة",side:-1},{lon:41.1,lat:19.1,side:1},
+ const lat=12.9+i*0.16,axisLon=43.3-(lat-12.6)*0.42;
+ return {lon:axisLon+(r()-0.5)*1.3,lat:lat+(r()-0.5)*0.24};});})();
+const PORTS:{lon:number;lat:number;label?:string;side:1|-1;dy?:number}[]=[
+ {lon:34.9,lat:29.3,side:1},{lon:35.5,lat:27.9,label:"ضباء",side:1},
+ {lon:38.0,lat:24.0,label:"ينبع",side:-1,dy:-36},{lon:39.0,lat:22.8,label:"رابغ",side:1,dy:-22},
+ {lon:39.2,lat:21.5,label:"جدة",side:-1,dy:28},{lon:41.1,lat:19.1,side:1},
  {lon:42.5,lat:16.9,label:"جازان",side:1}];
 
 const Pin:React.FC<{t:number;start:number;until?:number;lon:number;lat:number;view:View;label?:string;color?:string;side?:1|-1;dy?:number}> =
@@ -73,7 +73,7 @@ const Pin:React.FC<{t:number;start:number;until?:number;lon:number;lat:number;vi
   <div style={{position:"absolute",left:-40,top:-40,width:80,height:80,borderRadius:"50%",border:`3px solid ${color}`,opacity:.55*(1-pulse),transform:`scale(${.45+pulse*.9})`}}/>
   <div style={{position:"absolute",left:-8,top:-8,width:16,height:16,borderRadius:"50%",background:WHITE,boxShadow:`0 0 0 6px ${color},0 0 28px ${color}`}}/>
   {label&&<div dir="rtl" style={{position:"absolute",top:-30+dy,left:side*30,
-   transform:`${side===1?"translateX(0)":"translateX(-100%)"} rotateX(-42deg) scale(${.7+.3*s})`,transformOrigin:"center",
+   transform:`${side===1?"translateX(0)":"translateX(-100%)"} scale(${.7+.3*s},${(.7+.3*s)*1.38})`,transformOrigin:"center",
    fontFamily:"CAP",fontSize:36,color:WHITE,background:"rgba(10,15,29,.94)",border:`2px solid ${color}`,
    padding:"2px 20px 9px",borderRadius:12,whiteSpace:"nowrap",boxShadow:SHADOW}}>{label}</div>}
  </div>;};
@@ -166,7 +166,7 @@ export const Investigative:React.FC=()=>{
  const capIn=phrase?springAt("pop",t,phrase.start):1;
  const paths=mapPaths as Record<string,string>;
  const desat=1-0.85*smooth(ease(t,37.4,39.2)); // finale desaturate, question stays white
- const land=(n:string)=>n==="Yemen"?"#6d5516":n==="Iran"?"#5e3428":n==="Saudi Arabia"?"#3d4c66":"#2b3a52";
+ const land=(n:string)=>n==="Yemen"?"#6d5516":n==="Iran"?"#3a3f52":n==="Saudi Arabia"?"#3d4c66":"#2b3a52";
  const iranGlow=t>=23.36?0.35+0.3*Math.sin((t-23.36)*3.2):0;
  // tanker Bab el-Mandeb -> Jazan, moves then stops at the word جازان (20.2)
  const tankerP=(()=>{const p=ease(t,18.08,20.2);return 1-Math.pow(1-p,2);})();
@@ -200,15 +200,15 @@ export const Investigative:React.FC=()=>{
      {t>=1.1&&t<8.5&&MINES.map((m,i)=>{const born=1.1+i*0.045;if(t<born)return null;
       const pulse=((t-born)%1.2)/1.2,s=springAt("pop",t,born);
       return <g key={i}>
-       <circle cx={PX(m.lon)} cy={PY(m.lat)} r={10+26*pulse} fill="none" stroke={RED} strokeWidth={3} opacity={.65*(1-pulse)}/>
-       <circle cx={PX(m.lon)} cy={PY(m.lat)} r={9*Math.max(.01,s)} fill={RED} stroke={WHITE} strokeWidth={2.5}/>
+       <circle cx={PX(m.lon)} cy={PY(m.lat)} r={12+32*pulse} fill="none" stroke={RED} strokeWidth={3} opacity={.65*(1-pulse)}/>
+       <circle cx={PX(m.lon)} cy={PY(m.lat)} r={11.5*Math.max(.01,s)} fill={RED} stroke={WHITE} strokeWidth={2.5}/>
       </g>;})}
      {/* S2: runway X slam at ضُرب (10.32) + ban arc */}
      {t>=10.32&&t<15.6&&(()=>{const s=springAt("stamp",t,10.32),x=PX(44.2),y=PY(15.35);
       return <g transform={`translate(${x},${y}) scale(${2.4-1.4*s})`} opacity={clamp01(s*2)}>
-       <line x1={-46} y1={-46} x2={46} y2={46} stroke={RED} strokeWidth={17} strokeLinecap="round"/>
-       <line x1={46} y1={-46} x2={-46} y2={46} stroke={RED} strokeWidth={17} strokeLinecap="round"/>
-       <line x1={-46} y1={-46} x2={46} y2={46} stroke={WHITE} strokeWidth={5} strokeLinecap="round" opacity={.85}/>
+       <line x1={-38} y1={-38} x2={38} y2={38} stroke={RED} strokeWidth={15} strokeLinecap="round"/>
+       <line x1={38} y1={-38} x2={-38} y2={38} stroke={RED} strokeWidth={15} strokeLinecap="round"/>
+       <line x1={-38} y1={-38} x2={38} y2={38} stroke={WHITE} strokeWidth={5} strokeLinecap="round" opacity={.85}/>
       </g>;})()}
      {t>=13.76&&t<15.6&&<circle cx={PX(43.3)} cy={PY(12.6)} r={95+10*Math.sin(t*4)} fill="rgba(201,28,28,.16)"
       stroke={RED} strokeWidth={6} strokeDasharray="18 12" strokeDashoffset={-(t*40)%30}/>}
@@ -219,17 +219,17 @@ export const Investigative:React.FC=()=>{
        strokeWidth={6} strokeDasharray="15 11" strokeDashoffset={-(t*46)%26} opacity={.9}/>
       {PORTS.map((p,i)=>{const born=17.08+i*0.12;if(t<born)return null;const s=springAt("pop",t,born);
        return <g key={i} transform={`translate(${PX(p.lon)},${PY(p.lat)}) scale(${Math.max(.01,s)})`}>
-        <circle r={27} fill={BG} stroke={RED} strokeWidth={5}/>
+        <circle r={23} fill={BG} stroke={RED} strokeWidth={5}/>
         <g stroke={WHITE} strokeWidth={4.5} fill="none" strokeLinecap="round">
          <circle cy={-11} r={5.5}/><line x1={0} y1={-5} x2={0} y2={15}/>
          <line x1={-11} y1={2} x2={11} y2={2}/>
          <path d="M-14,7 Q-13,17 0,17 Q13,17 14,7"/></g>
        </g>;})}
      </g>}
-     {t>=18.08&&t<21.9&&<Arrow t={t} start={18.08} dur={1.8} a={[43.3,12.6]} b={[39.2,21.5]} sag={-70} color={GOLD}/>}
+     {t>=18.08&&t<21.9&&<Arrow t={t} start={18.08} dur={1.8} a={[43.3,12.6]} b={[39.2,21.5]} sag={-165} color={GOLD}/>}
      {/* tanker moves, then stops at Jazan; burst at مقذوف (20.66) */}
      {t>=18.08&&t<21.9&&<g transform={`translate(${tankerPos.x},${tankerPos.y}) rotate(${tankerPos.ang})`}>
-      <path d="M-52,10 L38,10 L56,-4 L-38,-4 Z" fill={WHITE} stroke={BG} strokeWidth={3}/>
+      <path d="M-62,12 L46,12 L68,-5 L-46,-5 Z" fill={SLATE} stroke={WHITE} strokeWidth={3.5}/>
       <rect x={-46} y={-24} width={24} height={20} fill={GOLD} stroke={BG} strokeWidth={3}/>
       <rect x={-8} y={-16} width={34} height={12} fill={RED} stroke={BG} strokeWidth={3}/>
      </g>}
@@ -253,13 +253,13 @@ export const Investigative:React.FC=()=>{
     {/* pins named at their word */}
     <Pin t={t} start={4.92} until={8.5} lon={42.8} lat={13.5} view={view} label="جنوب البحر الأحمر" side={1}/>
     <Pin t={t} start={11.8} until={15.6} lon={44.2} lat={15.35} view={view} label="صنعاء" side={1} dy={-52}/>
-    <Pin t={t} start={13.76} until={15.6} lon={43.3} lat={12.6} view={view} label="باب المندب" color={GOLD} side={-1}/>
+    <Pin t={t} start={13.76} until={15.6} lon={43.3} lat={12.6} view={view} label="باب المندب" color={GOLD} side={-1} dy={-52}/>
     {PORTS.filter(p=>p.label).map((p,i)=><Pin key={p.label} t={t} start={17.08+i*0.12} until={21.9}
-     lon={p.lon} lat={p.lat} view={view} label={p.label} side={p.side}/>)}
+     lon={p.lon} lat={p.lat} view={view} label={p.label} side={p.side} dy={p.dy||0}/>)}
     {/* Iran pin clamped well below top edge (v2 flaw fix: projected y ~545) */}
     <Pin t={t} start={25.88} until={31.2} lon={53.5} lat={32.2} view={view} label="إيران" side={-1}/>
     <Pin t={t} start={27.84} until={31.2} lon={56.3} lat={26.6} view={view} label="هرمز" color={GOLD} side={1}/>
-    <Pin t={t} start={32.0} lon={43.3} lat={12.6} view={view} label="باب المندب" color={GOLD} side={-1}/>
+    <Pin t={t} start={32.0} lon={43.3} lat={12.6} view={view} label="باب المندب" color={GOLD} side={-1} dy={-52}/>
     <Pin t={t} start={32.2} lon={56.3} lat={26.6} view={view} label="هرمز" color={GOLD} side={1}/>
     <Pin t={t} start={34.28} lon={44.0} lat={15.0} view={view} label="اليمن" side={1} dy={46}/>
    </div>
@@ -277,15 +277,16 @@ export const Investigative:React.FC=()=>{
     <Counter t={t} start={0.1} until={8.5} to={26} unit="لغماً منجرفاً" x={760} y={1245} size={140}/>
     <Stamp t={t} start={2.92} until={8.5} text="يقول التحالف" x={760} y={1432} size={58}/>
     <Stamp t={t} start={6.88} until={8.5} text="ينفون زرعها" x={760} y={1506} color={WHITE} size={52}/>
-    {t>=9.64&&t<15.6&&<div dir="rtl" style={{position:"absolute",left:760,top:1245,zIndex:44,width:430,
-     transform:`translate(-50%,-50%) scale(${.8+.2*springAt("pop",t,9.64)})`,display:"flex",flexDirection:"column",
+    {t>=8.5&&t<15.6&&<div dir="rtl" style={{position:"absolute",left:760,top:1245,zIndex:44,width:430,
+     transform:`translate(-50%,-50%) scale(${.8+.2*springAt("pop",t,8.5)})`,display:"flex",flexDirection:"column",
      alignItems:"center",background:"rgba(30,41,59,.92)",border:`3px solid ${GOLD}`,borderRadius:26,
      padding:"18px 20px 22px",boxShadow:SHADOW}}>
      <div style={{fontFamily:"KEY",fontSize:120,lineHeight:1.15,color:GOLD}}>يوليو</div>
-     <div style={{fontFamily:"KEY",fontSize:50,color:WHITE}}>مدرج مطار صنعاء</div></div>}
+     <div style={{fontFamily:"KEY",fontSize:46,color:WHITE,whiteSpace:"nowrap",textAlign:"center"}}>مدرج مطار صنعاء</div></div>}
     <Stamp t={t} start={13.76} until={15.6} text="حظر بحري" x={760} y={1452} size={72}/>
-    <Counter t={t} start={17.08} until={21.9} to={7} unit="موانئ" x={760} y={1245} size={120}/>
+    <Counter t={t} start={16.46} until={21.9} to={7} unit="موانئ" x={760} y={1245} size={120}/>
     <Stamp t={t} start={20.66} until={21.9} text="مقذوف مجهول ؟" x={760} y={1452} size={60}/>
+    <Stamp t={t} start={23.36} until={26.34} text="ضربات على إيران" x={760} y={1330} size={62}/>
     <Stamp t={t} start={26.34} until={29.34} text="تهديد لناقلات هرمز" x={760} y={1330} size={60}/>
     <Donut t={t} start={29.34} until={31.2}/>
     <Counter t={t} start={32.62} until={37.4} to={22} unit="مليون يمني" x={540} y={1330} size={160} width={520}/>

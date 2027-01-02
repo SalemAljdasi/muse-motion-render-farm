@@ -41,7 +41,7 @@ jobs:
           npm install --no-audit --no-fund
           npm run typecheck
           mkdir -p out/qa
-          for f in 60 180 330 480 600 780 930 1080 1170; do npx remotion still src/index.ts Investigative out/qa/$f.png --frame=$f; done
+          for f in 60 180 330 540 600 810 915 1080 1170; do npx remotion still src/index.ts Investigative out/qa/$f.png --frame=$f; done
           ls -lh out/qa
       - uses: actions/upload-artifact@v4
         with:
