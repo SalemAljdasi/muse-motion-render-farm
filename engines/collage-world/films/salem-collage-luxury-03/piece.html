@@ -21,8 +21,8 @@ L(.4);line(t,14,16,{y:320,size:140,col:C.ink,max:900});line(t,17,19,{y:540,size:
 line(t,20,21,{y:1510,size:145,col:C.ink,bg:'neon',r:2,max:880});
 cue('page',a+.05,-6,{peak:1});cue('shutter',T0(16),-7);cue('pop',T0(17),-7);cue('ting',T0(21),-7);cue('impact',T0(21),-8)}
 function s4(t){const a=T0(22);cam(1.04+.06*pr(t,a,8.5));sky('ink',[540,950,1000,glow(.23)]);L(.25);sun(250,410,235*pop(t,a),'neon',t);
-const svc=[['camera',24,150,.72],['house',26,350,.62],['birdUp',28,545,.5],['key',29,725,.66],['scissors',31,905,.6]];
-for(const[n,w,x,k]of svc){const u=pop(t,T0(w)-.05);if(u>0){L(.9);spr(n,{x,y:1220+14*S(t*2.5+x),s:k*u,r:3*S(t*2+x),sh:1.15});cue(n==='camera'?'shutter':n==='birdUp'?'whoosh':n==='scissors'?'ratchet':'pop',T0(w),-7)}}
+const svc=[['camera',24,1.05],['house',26,.95],['birdUp',28,.8],['key',29,1.0],['scissors',31,.85]];
+for(const[n,w,k]of svc){const age=t-T0(w);if(age>=0&&age<1.9){L(.9);spr(n,{x:540,y:1180+14*S(t*2.5),s:k*pop(t,T0(w)-.05),r:3*S(t*2),sh:1.2,a:age>1.5?1-(age-1.5)/.4:1});cue(n==='camera'?'shutter':n==='birdUp'?'whoosh':n==='scissors'?'ratchet':'pop',T0(w),-7)}}
 L(.65);spr('arches',{x:540,y:1660+420*(1-pop(t,T0(26))),s:1.25,sh:.9});
 L(.4);line(t,22,24,{y:320,size:140,col:C.white,max:900});line(t,25,25,{y:535,size:145,col:C.neon,max:760});
 if(t<T0(29))line(t,26,28,{y:720,size:135,col:C.ink,bg:'white',r:-1.5,max:900});else line(t,29,32,{y:720,size:130,col:C.ink,bg:'neon',r:1.5,max:900});
