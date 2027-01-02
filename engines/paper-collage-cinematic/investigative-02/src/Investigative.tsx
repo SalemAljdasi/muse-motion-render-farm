@@ -27,7 +27,7 @@ const Pin:React.FC<{t:number;start:number;until?:number;lon:number;lat:number;la
    <div style={{width:44,height:44,borderRadius:"50%",background:`radial-gradient(circle at 32% 28%,#ffffffcc,${color} 52%,#00000055 115%)`,border:"3px solid rgba(0,0,0,.45)",margin:"0 auto"}}/>
    <div style={{width:5,height:66,background:"linear-gradient(#e8e8e8,#8a8a8a)",margin:"-3px auto 0",transform:"rotate(7deg)"}}/>
   </div>
-  {label&&<div dir="rtl" style={{position:"absolute",top:-34,left:side*26,transform:side===1?"translateX(0)":"translateX(-100%)",fontFamily:"CAP",fontSize:36,color:"#fff",background:"rgba(8,20,30,.92)",border:`2px solid ${color}`,padding:"1px 18px 8px",borderRadius:12,whiteSpace:"nowrap",boxShadow:"8px 10px 18px rgba(0,0,0,.5)"}}>{label}</div>}
+  {label&&<div dir="rtl" style={{position:"absolute",top:-34,left:side*26,transform:side===1?"translateX(0)":"translateX(-100%)",fontFamily:"CAP",fontSize:32,color:"#fff",background:"rgba(8,20,30,.92)",border:`2px solid ${color}`,padding:"1px 18px 8px",borderRadius:12,whiteSpace:"nowrap",boxShadow:"8px 10px 18px rgba(0,0,0,.5)"}}>{label}</div>}
  </div>;};
 
 const StringLine:React.FC<{t:number;start:number;dur?:number;a:[number,number];b:[number,number];sag?:number;color?:string}> =({t,start,dur=1.2,a,b,sag=90,color=RED})=>{
@@ -37,7 +37,10 @@ const StringLine:React.FC<{t:number;start:number;dur?:number;a:[number,number];b
   <path d={`M${A.x},${A.y} Q${mx},${my} ${B.x},${B.y}`} fill="none" stroke={color} strokeWidth={8} strokeLinecap="round"
    pathLength={100} strokeDasharray={100} strokeDashoffset={100-100*p} style={{filter:"drop-shadow(6px 10px 6px rgba(0,0,0,.55))"}}/>
   <path d={`M${A.x},${A.y} Q${mx},${my} ${B.x},${B.y}`} fill="none" stroke="#ffffff88" strokeWidth={2} strokeLinecap="round"
-   pathLength={100} strokeDasharray={100} strokeDashoffset={100-100*p}/></svg>;};
+   pathLength={100} strokeDasharray={100} strokeDashoffset={100-100*p}/>
+  {p>=1&&<path d={`M${A.x},${A.y} Q${mx},${my} ${B.x},${B.y}`} fill="none" stroke="#ffd98a" strokeWidth={4} strokeLinecap="round" strokeDasharray="1.5 4" strokeDashoffset={-((t*14)%5.5)} pathLength={100}/>}
+  {p>0.92&&<g transform={`translate(${B.x},${B.y}) rotate(${Math.atan2(B.y-my,B.x-mx)*180/Math.PI})`}><path d="M0,0 L-30,-13 L-22,0 L-30,13 Z" fill={color} stroke="#fff3" strokeWidth={2}/></g>}
+ </svg>;};
 
 // Semantic evidence photo: image only, no caption label of any kind
 const Photo:React.FC<{t:number;start:number;until:number;src:string;x:number;y:number;w:number;rotate:number}> =({t,start,until,src,x,y,w,rotate})=>{
@@ -60,8 +63,8 @@ const Stamp:React.FC<{t:number;start:number;until:number;text:string;x:number;y:
 
 const Headline:React.FC<{t:number;start:number;until:number;children:React.ReactNode}> =({t,start,until,children})=>{
  if(t<start||t>until)return null; const s=springAt("soft",t,start); const out=1-ease(t,until-0.3,until);
- return <div dir="rtl" style={{position:"absolute",top:118,left:60,right:60,zIndex:46,textAlign:"center",opacity:out,transform:`translateY(${(1-s)*56}px)`}}>
-  <div style={{fontFamily:"KEY",fontSize:76,lineHeight:1.35,color:CREAM,textShadow:"0 6px 26px rgba(0,0,0,.75)"}}>{children}</div>
+ return <div dir="rtl" style={{position:"absolute",top:132,left:60,right:60,zIndex:46,textAlign:"center",opacity:out,transform:`translateY(${(1-s)*56}px)`}}>
+  <div style={{fontFamily:"KEY",fontSize:70,lineHeight:1.35,color:CREAM,textShadow:"0 6px 26px rgba(0,0,0,.75)"}}>{children}</div>
   <div style={{width:190,height:7,background:`linear-gradient(90deg,transparent,${GOLD},transparent)`,margin:"14px auto 0",borderRadius:4,transform:`scaleX(${s})`}}/>
  </div>;};
 
@@ -82,7 +85,7 @@ export const Investigative:React.FC=()=>{
  const frame=useCurrentFrame(); const {fps}=useVideoConfig(); const t=frame/fps;
  const beats=[0,8.34,15.46,21.72,31.04]; const bi=Math.max(0,beats.filter(b=>t>=b).length-1);
  const local=t-beats[bi];
- const cam=interpolate(local,[0,7],[1.03,1.11],{extrapolateRight:"clamp"});
+ const cam=interpolate(local,[0,7],[1.0,1.05],{extrapolateRight:"clamp"});
  const focus=[[40,-10],[-30,20],[30,30],[-50,-30],[0,0]][bi];
  const camX=interpolate(local,[0,7],[0,focus[0]],{extrapolateRight:"clamp"})+Math.sin(t*0.3)*10;
  const camY=interpolate(local,[0,7],[0,focus[1]],{extrapolateRight:"clamp"})+Math.cos(t*0.26)*7;
@@ -98,7 +101,7 @@ export const Investigative:React.FC=()=>{
    <div style={{position:"absolute",right:40,top:980,width:300,height:420,background:"#1d3a4f",transform:"rotate(8deg)",boxShadow:"30px 40px 60px rgba(0,0,0,.6)"}}/>
    <div style={{position:"absolute",left:120,bottom:260,width:380,height:300,background:"#16303f",transform:"rotate(5deg)"}}/>
   </div>
-  <div style={{position:"absolute",inset:-70,transform:`scale(${cam}) translate(${camX}px,${camY}px)`}}>
+  <div style={{position:"absolute",inset:-36,transform:`scale(${cam}) translate(${camX}px,${camY}px)`}}>
    {/* raised 3D map slab: extrusion layers + sea + land + graticule */}
    <div style={{position:"absolute",left:46,right:46,top:308,height:1304,background:"#06121c",borderRadius:26,transform:"translate(26px,34px)",opacity:.85}}/>
    <div style={{position:"absolute",left:46,right:46,top:308,height:1304,background:"#0a1e2e",borderRadius:26,transform:"translate(13px,17px)"}}/>
@@ -140,6 +143,7 @@ export const Investigative:React.FC=()=>{
    <Pin t={t} start={17.32} until={21.9} lon={39.0} lat={22.8} label="رابغ" side={1}/>
    <Pin t={t} start={17.44} until={21.9} lon={35.5} lat={27.9} label="نيوم" side={1}/>
    <Pin t={t} start={17.56} until={21.9} lon={42.5} lat={16.9} label="جازان" side={1}/>
+   <StringLine t={t} start={18.08} dur={1.6} a={[43.3,12.6]} b={[39.2,21.5]} sag={-70} color={GOLD}/>
    <Counter t={t} start={17.08} until={21.9} to={7} unit="موانئ" x={775} y={680}/>
    <Stamp t={t} start={20.66} until={21.9} text="مقذوف مجهول ؟" x={780} y={1080} size={74}/>
    <Headline t={t} start={15.6} until={21.9}>سبعة موانئ… وناقلة مصابة</Headline>
